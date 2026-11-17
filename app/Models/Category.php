@@ -2,32 +2,18 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasUniqueSlug;
+use Database\Factories\CategoryFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Support\Str;
 
 class Category extends Model
 {
-    /** @use HasFactory<\Database\Factories\CategoryFactory> */
-    use HasFactory;
+    /** @use HasFactory<CategoryFactory> */
+    use HasFactory, HasUniqueSlug; // slug follows the name: "Main Course" -> /recipes?category=main-course
 
-    protected $fillable = ['name', 'slug'];
-
-    protected static function booted(): void
-    {
-        static::saving(function (Category $category) {
-            if (blank($category->slug)) {
-                $category->slug = Str::slug($category->name);
-            }
-        });
-    }
-
-    /** Use the slug in URLs: /categories/breakfast instead of /categories/1. */
-    public function getRouteKeyName(): string
-    {
-        return 'slug';
-    }
+    protected $fillable = ['name'];
 
     public function recipes(): HasMany
     {

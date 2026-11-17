@@ -7,7 +7,6 @@ use App\Models\Category;
 use App\Models\Recipe;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
 
 /** Admin list of every recipe. Editing reuses the normal edit page (admins may edit any recipe). */
@@ -22,7 +21,7 @@ class RecipeController extends Controller
         $recipes = Recipe::query()
             ->with(['user', 'category'])
             ->withStats()
-            ->when($search, fn ($q) => $q->where('title', 'like', "%{$search}%"))
+            ->search($search)
             ->when($category, fn ($q) => $q->whereBelongsTo($category))
             ->latest()
             ->paginate(20)
@@ -33,10 +32,7 @@ class RecipeController extends Controller
 
     public function destroy(Recipe $recipe): RedirectResponse
     {
-        if ($recipe->image) {
-            Storage::disk('public')->delete($recipe->image);
-        }
-        $recipe->delete();
+        $recipe->delete(); // also deletes the photo file (see Recipe::booted)
 
         return back()->with('success', "\"{$recipe->title}\" was deleted.");
     }

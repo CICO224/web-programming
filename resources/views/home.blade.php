@@ -20,6 +20,8 @@
 
                 <div class="mt-6 flex flex-wrap gap-3 text-sm">
                     <a href="{{ route('recipes.index') }}" class="font-semibold text-brand-700 hover:text-brand-800">Browse all recipes →</a>
+                    <span class="text-gray-300" aria-hidden="true">|</span>
+                    <a href="{{ route('what-can-i-cook') }}" class="font-semibold text-brand-700 hover:text-brand-800">What can I cook with what I have? →</a>
                     @guest
                         <span class="text-gray-300" aria-hidden="true">|</span>
                         <a href="{{ route('register') }}" class="font-semibold text-gray-700 hover:text-gray-900">Create a free account</a>

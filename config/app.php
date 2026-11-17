@@ -86,6 +86,19 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Demo Account Password
+    |--------------------------------------------------------------------------
+    |
+    | Password for the demo accounts created by the database seeder
+    | (admin@mealmate.test, user@mealmate.test, ...). Set DEMO_PASSWORD
+    | to something private on the hosted site.
+    |
+    */
+
+    'demo_password' => env('DEMO_PASSWORD', 'password'),
+
+    /*
+    |--------------------------------------------------------------------------
     | Encryption Key
     |--------------------------------------------------------------------------
     |

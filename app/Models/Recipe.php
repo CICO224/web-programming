@@ -3,6 +3,8 @@
 namespace App\Models;
 
 use App\Enums\Difficulty;
+use App\Models\Concerns\HasUniqueSlug;
+use Database\Factories\RecipeFactory;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -11,12 +13,11 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Facades\Storage;
-use Illuminate\Support\Str;
 
 class Recipe extends Model
 {
-    /** @use HasFactory<\Database\Factories\RecipeFactory> */
-    use HasFactory;
+    /** @use HasFactory<RecipeFactory> */
+    use HasFactory, HasUniqueSlug;
 
     protected $fillable = [
         'category_id',
@@ -39,35 +40,19 @@ class Recipe extends Model
         ];
     }
 
+    /** The slug is made from the title once, and kept if the title changes, so shared links keep working. */
+    protected string $slugFrom = 'title';
+
+    protected bool $slugFollowsSource = false;
+
     protected static function booted(): void
     {
-        // Build the URL slug from the title when a recipe is first created.
-        static::creating(function (Recipe $recipe) {
-            if (blank($recipe->slug)) {
-                $recipe->slug = static::uniqueSlug($recipe->title);
+        // Delete the photo file together with the recipe.
+        static::deleted(function (Recipe $recipe) {
+            if ($recipe->image) {
+                Storage::disk('public')->delete($recipe->image);
             }
         });
-    }
-
-    /** "Nasi Goreng" -> "nasi-goreng", or "nasi-goreng-2" if that is taken. */
-    public static function uniqueSlug(string $title): string
-    {
-        $base = Str::slug($title) ?: 'recipe';
-        $slug = $base;
-        $i = 2;
-
-        while (static::where('slug', $slug)->exists()) {
-            $slug = "{$base}-{$i}";
-            $i++;
-        }
-
-        return $slug;
-    }
-
-    /** Use the slug in URLs: /recipes/nasi-goreng instead of /recipes/1. */
-    public function getRouteKeyName(): string
-    {
-        return 'slug';
     }
 
     // ---------------------------------------------------------------

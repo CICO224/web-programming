@@ -9,6 +9,7 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\RecipeController;
 use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\ShoppingListController;
+use App\Http\Controllers\WhatCanICookController;
 use Illuminate\Support\Facades\Route;
 
 // ---------------------------------------------------------------------
@@ -17,6 +18,7 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', HomeController::class)->name('home');
 Route::get('/recipes', [RecipeController::class, 'index'])->name('recipes.index');
 Route::get('/cooks/{user}', [CookController::class, 'show'])->name('cooks.show');
+Route::get('/what-can-i-cook', WhatCanICookController::class)->name('what-can-i-cook');
 
 // Breeze sends people to "dashboard" after logging in; for now that is the home page.
 Route::redirect('/dashboard', '/')->name('dashboard');
@@ -51,6 +53,7 @@ Route::middleware('auth')->group(function () {
 
     // Shopping list built from the week's meal plan.
     Route::get('/shopping-list', [ShoppingListController::class, 'index'])->name('shopping-list.index');
+    Route::get('/shopping-list/pdf', [ShoppingListController::class, 'pdf'])->name('shopping-list.pdf');
     Route::post('/shopping-list/toggle', [ShoppingListController::class, 'toggle'])->name('shopping-list.toggle');
     Route::post('/shopping-list/reset', [ShoppingListController::class, 'reset'])->name('shopping-list.reset');
 

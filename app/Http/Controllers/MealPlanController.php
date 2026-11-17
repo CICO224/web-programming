@@ -92,27 +92,38 @@ class MealPlanController extends Controller
         return redirect()->route('planner.index', ['week' => $week]);
     }
 
-    /** Copy every meal from the previous week into this week. */
+    /**
+     * Copy every meal from the previous week into this week. Meals that are
+     * already there are skipped, so clicking twice doesn't double the plan.
+     */
     public function copyPreviousWeek(Request $request): RedirectResponse
     {
+        $user = $request->user();
         $weekStart = Week::start($request->input('week'));
-        $previous = $request->user()->mealPlans()
-            ->inWeek($weekStart->subWeek())
-            ->get();
+        $slotKey = fn (MealPlan $p) => $p->recipe_id.'|'.$p->date->toDateString().'|'.$p->meal_type->value;
+
+        $existing = $user->mealPlans()->inWeek($weekStart)->get()->map($slotKey);
+        $previous = $user->mealPlans()->inWeek($weekStart->subWeek())->get();
+        $copied = 0;
 
         foreach ($previous as $plan) {
-            $request->user()->mealPlans()->create([
-                'recipe_id' => $plan->recipe_id,
-                'date' => $plan->date->copy()->addWeek(),
-                'meal_type' => $plan->meal_type,
-                'servings' => $plan->servings,
-            ]);
+            $copy = $plan->replicate(['created_at', 'updated_at']);
+            $copy->date = $plan->date->copy()->addWeek();
+
+            if (! $existing->contains($slotKey($copy))) {
+                $copy->save();
+                $copied++;
+            }
         }
 
+        $message = match (true) {
+            $previous->isEmpty() => 'Last week was empty, so there was nothing to copy.',
+            $copied === 0 => 'Everything from last week is already in this week.',
+            default => "Copied {$copied} ".str('meal')->plural($copied).' from last week.',
+        };
+
         return redirect()->route('planner.index', ['week' => $weekStart->toDateString()])
-            ->with('success', $previous->isEmpty()
-                ? 'Last week was empty, so there was nothing to copy.'
-                : "Copied {$previous->count()} meals from last week.");
+            ->with('success', $message);
     }
 
     /** Remove every meal in the given week. */

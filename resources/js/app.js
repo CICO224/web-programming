@@ -21,7 +21,7 @@ function formatNumber(value) {
     return value >= 10 ? String(Math.round(value)) : String(value);
 }
 
-window.formatQuantity = function (quantity, unit) {
+function formatQuantity(quantity, unit) {
     if (quantity === null || quantity === undefined) {
         return '';
     }
@@ -32,7 +32,7 @@ window.formatQuantity = function (quantity, unit) {
     const unitText = quantity > 1 && PLURAL_UNITS.includes(unit) ? plural : unit;
 
     return formatNumber(quantity) + ' ' + unitText;
-};
+}
 
 /*
  * Ingredient + step rows on the recipe form. Rows can be added,
@@ -82,7 +82,7 @@ Alpine.data('servingsScaler', (baseServings) => ({
 
     scaled(quantity, unit) {
         if (quantity === null) return '';
-        return window.formatQuantity((quantity * this.servings) / this.base, unit);
+        return formatQuantity((quantity * this.servings) / this.base, unit);
     },
     change(by) {
         this.servings = Math.min(50, Math.max(1, this.servings + by));
@@ -163,6 +163,29 @@ Alpine.data('shoppingList', ({ week, checked, url }) => ({
     },
     get doneCount() {
         return Object.values(this.checked).filter(Boolean).length;
+    },
+}));
+
+/*
+ * "What can I cook?" ingredient box: type a name and press Enter (or
+ * comma) to turn it into a tag. Each tag is sent as have[]=... .
+ */
+Alpine.data('ingredientTags', (initial) => ({
+    tags: initial,
+    draft: '',
+
+    add() {
+        const name = this.draft.replace(/,/g, '').trim();
+        if (name && !this.tags.some((tag) => tag.toLowerCase() === name.toLowerCase()) && this.tags.length < 20) {
+            this.tags.push(name);
+        }
+        this.draft = '';
+    },
+    remove(index) {
+        this.tags.splice(index, 1);
+    },
+    removeLastIfEmpty() {
+        if (this.draft === '') this.tags.pop();
     },
 }));
 

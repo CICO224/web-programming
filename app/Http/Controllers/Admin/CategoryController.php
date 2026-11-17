@@ -25,7 +25,7 @@ class CategoryController extends Controller
             'name' => ['required', 'string', 'max:50', 'unique:categories,name'],
         ]);
 
-        Category::create(['name' => $data['name'], 'slug' => $this->uniqueSlug($data['name'])]);
+        Category::create($data); // the slug is made automatically (HasUniqueSlug)
 
         return back()->with('success', "Category \"{$data['name']}\" added.");
     }
@@ -36,7 +36,7 @@ class CategoryController extends Controller
             'name' => ['required', 'string', 'max:50', Rule::unique('categories', 'name')->ignore($category)],
         ]);
 
-        $category->update(['name' => $data['name'], 'slug' => $this->uniqueSlug($data['name'], $category)]);
+        $category->update($data);
 
         return back()->with('success', 'Category renamed.');
     }
@@ -49,18 +49,5 @@ class CategoryController extends Controller
 
         return back()->with('success', "Category \"{$category->name}\" deleted."
             .($count ? " Its {$count} ".Str::plural('recipe', $count).' now have no category.' : ''));
-    }
-
-    private function uniqueSlug(string $name, ?Category $ignore = null): string
-    {
-        $base = Str::slug($name) ?: 'category';
-        $slug = $base;
-        $i = 2;
-
-        while (Category::where('slug', $slug)->when($ignore, fn ($q) => $q->whereKeyNot($ignore->id))->exists()) {
-            $slug = "{$base}-".$i++;
-        }
-
-        return $slug;
     }
 }

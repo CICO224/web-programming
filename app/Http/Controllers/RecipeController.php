@@ -11,7 +11,6 @@ use App\Models\Ingredient;
 use App\Models\Recipe;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
 
@@ -142,11 +141,7 @@ class RecipeController extends Controller
 
     public function destroy(Recipe $recipe): RedirectResponse
     {
-        if ($recipe->image) {
-            Storage::disk('public')->delete($recipe->image);
-        }
-
-        $recipe->delete();
+        $recipe->delete(); // also deletes the photo file (see Recipe::booted)
 
         return redirect()->route('recipes.mine')
             ->with('success', "\"{$recipe->title}\" was deleted.");

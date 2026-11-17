@@ -3,12 +3,13 @@
 namespace Database\Factories;
 
 use App\Enums\MealType;
+use App\Models\MealPlan;
 use App\Models\Recipe;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\MealPlan>
+ * @extends Factory<MealPlan>
  */
 class MealPlanFactory extends Factory
 {

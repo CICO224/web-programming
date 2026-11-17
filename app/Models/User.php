@@ -4,6 +4,7 @@ namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 use App\Enums\Role;
+use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
@@ -14,7 +15,7 @@ use Illuminate\Support\Facades\Storage;
 
 class User extends Authenticatable
 {
-    /** @use HasFactory<\Database\Factories\UserFactory> */
+    /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
 
     /**
@@ -55,6 +56,20 @@ class User extends Authenticatable
             'password' => 'hashed',
             'role' => Role::class,
         ];
+    }
+
+    protected static function booted(): void
+    {
+        // The database removes a deleted user's recipes by itself (cascade), which
+        // skips Recipe's own clean-up, so delete their uploaded photos here.
+        static::deleting(function (User $user) {
+            $files = $user->recipes()->whereNotNull('image')->pluck('image')
+                ->push($user->avatar)
+                ->filter()
+                ->all();
+
+            Storage::disk('public')->delete($files);
+        });
     }
 
     public function isAdmin(): bool

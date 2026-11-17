@@ -7,7 +7,6 @@ use App\Http\Controllers\Controller;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
@@ -50,11 +49,8 @@ class UserController extends Controller
             return back()->with('error', "You can't delete your own account from here. Use Account settings instead.");
         }
 
-        // Their recipes, reviews and plans are removed by the database (cascade),
-        // but uploaded photos need deleting by hand.
-        $files = $user->recipes()->whereNotNull('image')->pluck('image')->push($user->avatar)->filter();
+        // Their recipes, reviews, plans and photos go too (see User::booted).
         $user->delete();
-        Storage::disk('public')->delete($files->all());
 
         return back()->with('success', "{$user->name} and their recipes were deleted.");
     }

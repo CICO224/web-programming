@@ -4,38 +4,32 @@ namespace App\Http\Controllers;
 
 use App\Services\ShoppingListBuilder;
 use App\Support\Week;
+use Barryvdh\DomPDF\Facade\Pdf;
+use Carbon\CarbonImmutable;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 
 class ShoppingListController extends Controller
 {
-    public function index(Request $request, ShoppingListBuilder $builder): View
+    public function __construct(private ShoppingListBuilder $builder) {}
+
+    public function index(Request $request): View
     {
-        $user = $request->user();
-        $weekStart = Week::start($request->query('week'));
+        return view('shopping-list.index', $this->listData($request));
+    }
 
-        $plans = $user->mealPlans()
-            ->with('recipe.ingredients')
-            ->inWeek($weekStart)
-            ->orderBy('date')
-            ->get();
+    /** The same list as a PDF file to download, print or send to your phone. */
+    public function pdf(Request $request): Response
+    {
+        $data = $this->listData($request);
 
-        $checked = DB::table('shopping_list_checks')
-            ->where('user_id', $user->id)
-            ->where('week_start', $weekStart->toDateString())
-            ->pluck('item_key')
-            ->all();
-
-        return view('shopping-list.index', [
-            'weekStart' => $weekStart,
-            'weekLabel' => Week::label($weekStart),
-            'items' => $builder->build($plans),
-            'checked' => $checked,
-            'mealCount' => $plans->count(),
-            'recipeTitles' => $plans->pluck('recipe.title')->unique()->sort()->values(),
-        ]);
+        return Pdf::loadView('shopping-list.pdf', $data)
+            ->setPaper('a4')
+            ->download('shopping-list-'.$data['weekStart']->toDateString().'.pdf');
     }
 
     /** Tick or untick one item. Called in the background by the checkbox. */
@@ -63,15 +57,40 @@ class ShoppingListController extends Controller
     }
 
     /** Untick everything for the week. */
-    public function reset(Request $request)
+    public function reset(Request $request): RedirectResponse
     {
         $weekStart = Week::start($request->input('week'));
 
-        DB::table('shopping_list_checks')
-            ->where('user_id', $request->user()->id)
-            ->where('week_start', $weekStart->toDateString())
-            ->delete();
+        $this->checksQuery($request, $weekStart)->delete();
 
         return redirect()->route('shopping-list.index', ['week' => $weekStart->toDateString()]);
+    }
+
+    /** Everything the page and the PDF show for the week in ?week=. */
+    private function listData(Request $request): array
+    {
+        $weekStart = Week::start($request->query('week'));
+
+        $plans = $request->user()->mealPlans()
+            ->with('recipe.ingredients')
+            ->inWeek($weekStart)
+            ->orderBy('date')
+            ->get();
+
+        return [
+            'weekStart' => $weekStart,
+            'weekLabel' => Week::label($weekStart),
+            'items' => $this->builder->build($plans),
+            'checked' => $this->checksQuery($request, $weekStart)->pluck('item_key')->all(),
+            'mealCount' => $plans->count(),
+            'recipeTitles' => $plans->pluck('recipe.title')->unique()->sort()->values(),
+        ];
+    }
+
+    private function checksQuery(Request $request, CarbonImmutable $weekStart)
+    {
+        return DB::table('shopping_list_checks')
+            ->where('user_id', $request->user()->id)
+            ->where('week_start', $weekStart->toDateString());
     }
 }
