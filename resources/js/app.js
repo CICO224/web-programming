@@ -2,6 +2,92 @@ import './bootstrap';
 
 import Alpine from 'alpinejs';
 
+/*
+ * Friendly amounts: 0.5 -> "½", (3, "clove") -> "3 cloves".
+ * Same rules as app/Support/Quantity.php; keep the two in sync.
+ */
+const FRACTIONS = { '0.25': '¼', '0.33': '⅓', '0.5': '½', '0.67': '⅔', '0.75': '¾' };
+const PLURAL_UNITS = ['clove', 'slice', 'can', 'cup', 'pinch'];
+
+function formatNumber(value) {
+    value = Math.round(value * 100) / 100;
+    const whole = Math.floor(value);
+    const rest = String(Math.round((value - whole) * 100) / 100);
+
+    if (FRACTIONS[rest]) {
+        return (whole || '') + FRACTIONS[rest];
+    }
+
+    return value >= 10 ? String(Math.round(value)) : String(value);
+}
+
+window.formatQuantity = function (quantity, unit) {
+    if (quantity === null || quantity === undefined) {
+        return '';
+    }
+    if (!unit) {
+        return formatNumber(quantity);
+    }
+    const unitText = quantity > 1 && PLURAL_UNITS.includes(unit) ? unit + 's' : unit;
+
+    return formatNumber(quantity) + ' ' + unitText;
+};
+
+/*
+ * Ingredient + step rows on the recipe form. Rows can be added,
+ * removed and moved without reloading the page.
+ */
+let keyCounter = 0;
+const nextKey = () => ++keyCounter;
+
+Alpine.data('recipeForm', ({ ingredients, steps, errors }) => ({
+    ingredients: ingredients.length
+        ? ingredients.map((row) => ({ key: nextKey(), ...row }))
+        : [{ key: nextKey(), name: '', quantity: '', unit: 'g', note: '' }],
+    steps: (steps.length ? steps : ['']).map((text) => ({ key: nextKey(), text })),
+    errors,
+
+    addIngredient() {
+        this.ingredients.push({ key: nextKey(), name: '', quantity: '', unit: 'g', note: '' });
+        this.$nextTick(() => this.$refs.ingredientList.querySelector('li:last-child input')?.focus());
+    },
+    removeIngredient(index) {
+        this.ingredients.splice(index, 1);
+    },
+    addStep() {
+        this.steps.push({ key: nextKey(), text: '' });
+        this.$nextTick(() => this.$refs.stepList.querySelector('li:last-child textarea')?.focus());
+    },
+    removeStep(index) {
+        this.steps.splice(index, 1);
+    },
+    moveStep(index, direction) {
+        const target = index + direction;
+        if (target < 0 || target >= this.steps.length) return;
+        [this.steps[index], this.steps[target]] = [this.steps[target], this.steps[index]];
+    },
+    error(field) {
+        return this.errors[field]?.[0] ?? null;
+    },
+}));
+
+/*
+ * Servings scaler on the recipe page: change 4 servings to 2 and
+ * every amount is halved.
+ */
+Alpine.data('servingsScaler', (baseServings) => ({
+    base: baseServings,
+    servings: baseServings,
+
+    scaled(quantity, unit) {
+        if (quantity === null) return '';
+        return window.formatQuantity((quantity * this.servings) / this.base, unit);
+    },
+    change(by) {
+        this.servings = Math.min(50, Math.max(1, this.servings + by));
+    },
+}));
+
 window.Alpine = Alpine;
 
 Alpine.start();
