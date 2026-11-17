@@ -2,7 +2,42 @@
 
 use App\Models\User;
 use Database\Seeders\DatabaseSeeder;
+use Illuminate\Support\ConfigurationUrlParser;
 use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\DB;
+
+/*
+ * php artisan mealmate:check-db
+ *
+ * Shows which database the app will use (never the password) and tries to
+ * connect. Runs on start-up on the hosted site so setup mistakes are obvious.
+ */
+Artisan::command('mealmate:check-db', function () {
+    $name = config('database.default');
+    // Read DB_URL the same way Laravel does, so the host shown is the real one.
+    $config = (new ConfigurationUrlParser)->parseConfiguration(config("database.connections.{$name}"));
+
+    $this->line(sprintf(
+        'Database: %s on %s:%s as "%s"',
+        $config['database'] ?? '?', $config['host'] ?? '?', $config['port'] ?? '?', $config['username'] ?? '?'
+    ));
+
+    try {
+        DB::connection()->getPdo();
+        $this->info('Database connection OK.');
+
+        return 0;
+    } catch (Throwable $e) {
+        $this->error('Cannot connect: '.$e->getMessage());
+
+        if (in_array($config['host'] ?? '', ['127.0.0.1', 'localhost'], true)) {
+            $this->warn('The host is this server itself, so DB_URL (or DB_HOST) is missing.');
+            $this->warn('On Railway set DB_URL=${{MySQL.MYSQL_URL}} and remove DB_HOST / DB_DATABASE copied from your local .env.');
+        }
+
+        return 1;
+    }
+})->purpose('Check the database settings and connection');
 
 /*
  * php artisan mealmate:seed-demo

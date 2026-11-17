@@ -16,6 +16,18 @@ php artisan storage:link --force >/dev/null 2>&1 || true
 # because it needs the real environment variables.
 php artisan optimize
 
+# Wait for the database (it may still be starting), up to 60 seconds.
+tries=0
+until php artisan mealmate:check-db; do
+    tries=$((tries + 1))
+    if [ "$tries" -ge 12 ]; then
+        echo "Giving up: the database is unreachable. Check the variables above (see DEPLOYMENT.md)."
+        exit 1
+    fi
+    echo "Waiting for the database... (attempt $tries of 12)"
+    sleep 5
+done
+
 # Create or update the database tables.
 php artisan migrate --force
 

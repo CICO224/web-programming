@@ -112,7 +112,8 @@ New migrations run by themselves on start-up. The database and the photo volume 
 |---|---|
 | Build fails at `composer install` | Make sure `composer.lock` is committed and pushed |
 | **500 error** on every page | Check the logs. Usually `APP_KEY` is missing or the database variables are wrong |
-| `SQLSTATE[HY000] [2002]` | The app can't reach MySQL: check `DB_URL=${{MySQL.MYSQL_URL}}` and that both services are in the same project |
+| `SQLSTATE[HY000] [2002] Connection refused` and the log says `Database: mealmate on 127.0.0.1` | `DB_URL` isn't set, so the app looks for MySQL on its own server. In the app's **Variables**, delete `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD` (copied from your local `.env`) and set `DB_URL` with **+ New Variable → Add Reference → MySQL → `MYSQL_URL`** |
+| `SQLSTATE[HY000] [2002]` with a `railway.internal` host | MySQL isn't running yet, or is in a different project/environment. Check the MySQL service shows **Active** |
 | Page loads without styling, or links are `http://` | Set `APP_URL` to the `https://` address and redeploy |
 | **419 Page Expired** after logging in | `APP_URL` doesn't match the address you're using |
 | Photos disappear after a deploy | Attach the volume (step 6) |
