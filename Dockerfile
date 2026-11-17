@@ -33,7 +33,9 @@ RUN apt-get update \
 # needs "prefork"; some base images also switch on "event", which stops Apache
 # with "More than one MPM loaded". Keep only prefork.
 RUN rm -f /etc/apache2/mods-enabled/mpm_*.load /etc/apache2/mods-enabled/mpm_*.conf \
-    && a2enmod mpm_prefork
+    && a2enmod mpm_prefork \
+    && echo "ServerName localhost" > /etc/apache2/conf-available/servername.conf \
+    && a2enconf servername
 
 # Serve the public/ folder, and allow Laravel's .htaccess rewrites.
 ENV APACHE_DOCUMENT_ROOT=/var/www/html/public
