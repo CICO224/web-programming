@@ -2,6 +2,14 @@
 # Runs every time the container starts, before the web server.
 set -e
 
+# Safety net for "More than one MPM loaded": only Apache's prefork MPM may be on.
+for mpm in /etc/apache2/mods-enabled/mpm_*.load; do
+    case "$mpm" in
+        */mpm_prefork.load) ;;
+        *) rm -f "$mpm" "${mpm%.load}.conf" ;;
+    esac
+done
+
 # Railway tells the app which port to use in $PORT.
 PORT="${PORT:-8080}"
 sed -i "s/^Listen .*/Listen ${PORT}/" /etc/apache2/ports.conf

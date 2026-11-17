@@ -29,6 +29,12 @@ RUN apt-get update \
     && a2enmod rewrite headers \
     && rm -rf /var/lib/apt/lists/*
 
+# Apache may only run one "MPM" (how it handles visitors). PHP's Apache module
+# needs "prefork"; some base images also switch on "event", which stops Apache
+# with "More than one MPM loaded". Keep only prefork.
+RUN rm -f /etc/apache2/mods-enabled/mpm_*.load /etc/apache2/mods-enabled/mpm_*.conf \
+    && a2enmod mpm_prefork
+
 # Serve the public/ folder, and allow Laravel's .htaccess rewrites.
 ENV APACHE_DOCUMENT_ROOT=/var/www/html/public
 RUN sed -ri 's!/var/www/html!${APACHE_DOCUMENT_ROOT}!g' /etc/apache2/sites-available/*.conf /etc/apache2/conf-available/*.conf \
