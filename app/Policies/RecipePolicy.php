@@ -20,4 +20,10 @@ class RecipePolicy
     {
         return $this->update($user, $recipe);
     }
+
+    /** You can review anyone's recipe except your own. */
+    public function review(User $user, Recipe $recipe): bool
+    {
+        return $user->id !== $recipe->user_id;
+    }
 }

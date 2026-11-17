@@ -119,25 +119,53 @@ class Recipe extends Model
     // Query scopes
     // ---------------------------------------------------------------
 
-    /** Adds reviews_avg_rating, reviews_count and favorited_by_count. */
-    public function scopeWithStats(Builder $query): Builder
+    /**
+     * Adds reviews_avg_rating, reviews_count and favorited_by_count.
+     * Pass the logged-in user to also get is_favorited (true/false) for them.
+     */
+    public function scopeWithStats(Builder $query, ?User $viewer = null): Builder
     {
-        return $query
-            ->withAvg('reviews', 'rating')
+        $query->withAvg('reviews', 'rating')
             ->withCount(['reviews', 'favoritedBy']);
+
+        if ($viewer) {
+            $query->withExists(['favoritedBy as is_favorited' => fn (Builder $q) => $q->whereKey($viewer->id)]);
+        }
+
+        return $query;
     }
 
-    /** Search by title or description. */
+    /** Search by title, description or ingredient name ("chicken" finds Soto Ayam). */
     public function scopeSearch(Builder $query, ?string $term): Builder
     {
         if (blank($term)) {
             return $query;
         }
 
-        return $query->where(function (Builder $q) use ($term) {
-            $q->where('title', 'like', "%{$term}%")
-                ->orWhere('description', 'like', "%{$term}%");
+        $like = '%'.str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], $term).'%';
+
+        return $query->where(function (Builder $q) use ($like) {
+            $q->where('title', 'like', $like)
+                ->orWhere('description', 'like', $like)
+                ->orWhereHas('ingredients', fn (Builder $i) => $i->where('name', 'like', $like));
         });
+    }
+
+    /** Only recipes that take at most this many minutes in total. */
+    public function scopeMaxTime(Builder $query, ?int $minutes): Builder
+    {
+        return $minutes ? $query->whereRaw('prep_time + cook_time <= ?', [$minutes]) : $query;
+    }
+
+    /** Sort by one of the options on the Browse page. Needs withStats() first. */
+    public function scopeSortBy(Builder $query, ?string $sort): Builder
+    {
+        return match ($sort) {
+            'top-rated' => $query->orderByDesc('reviews_avg_rating')->orderByDesc('reviews_count'),
+            'popular' => $query->orderByDesc('favorited_by_count')->latest(),
+            'quickest' => $query->orderByRaw('prep_time + cook_time')->latest(),
+            default => $query->latest()->orderByDesc('id'),
+        };
     }
 
     // ---------------------------------------------------------------

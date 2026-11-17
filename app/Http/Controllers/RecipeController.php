@@ -12,29 +12,93 @@ use App\Models\Recipe;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 use Illuminate\View\View;
 
 class RecipeController extends Controller
 {
+    /** Sort options on the Browse page: URL value => label. */
+    public const SORTS = [
+        'newest' => 'Newest',
+        'top-rated' => 'Top rated',
+        'popular' => 'Most saved',
+        'quickest' => 'Quickest',
+    ];
+
+    /** Browse page: search, filter, sort and paginate all recipes. */
+    public function index(Request $request): View
+    {
+        // Read the filters from the URL. Unknown values (e.g. ?sort=abc) are ignored.
+        $categories = Category::orderBy('name')->get();
+        $category = $categories->firstWhere('slug', $request->query('category'));
+        $maxTime = (int) $request->query('max_time');
+
+        $filters = [
+            'q' => Str::limit(trim((string) $request->query('q')), 100, ''),
+            'category' => $category?->slug,
+            'difficulty' => Difficulty::tryFrom((string) $request->query('difficulty'))?->value,
+            'max_time' => in_array($maxTime, [15, 30, 60], true) ? $maxTime : null,
+            'sort' => array_key_exists((string) $request->query('sort'), self::SORTS) ? $request->query('sort') : 'newest',
+        ];
+
+        $recipes = Recipe::query()
+            ->with('category')
+            ->withStats($request->user())
+            ->search($filters['q'])
+            ->when($category, fn ($q) => $q->whereBelongsTo($category))
+            ->when($filters['difficulty'], fn ($q, $difficulty) => $q->where('difficulty', $difficulty))
+            ->maxTime($filters['max_time'])
+            ->sortBy($filters['sort'])
+            ->paginate(12)
+            ->withQueryString(); // keep the filters in the page links
+
+        return view('recipes.index', [
+            'recipes' => $recipes,
+            'categories' => $categories,
+            'difficulties' => Difficulty::cases(),
+            'sorts' => self::SORTS,
+            'filters' => $filters,
+            'hasFilters' => collect($filters)->except('sort')->filter()->isNotEmpty(),
+        ]);
+    }
+
     /** The logged-in user's own recipes. */
     public function mine(Request $request): View
     {
         $recipes = $request->user()->recipes()
             ->with('category')
-            ->withStats()
+            ->withStats($request->user())
             ->latest()
             ->paginate(12);
 
         return view('recipes.mine', compact('recipes'));
     }
 
-    public function show(Recipe $recipe): View
+    public function show(Request $request, Recipe $recipe): View
     {
-        $recipe->load(['user', 'category', 'ingredients', 'steps'])
+        $viewer = $request->user();
+
+        $recipe->load(['user', 'category', 'ingredients', 'steps', 'reviews.user'])
             ->loadAvg('reviews', 'rating')
             ->loadCount(['reviews', 'favoritedBy']);
 
-        return view('recipes.show', compact('recipe'));
+        // How many reviews gave 5 stars, 4 stars, ... for the rating breakdown bars.
+        $ratingBreakdown = collect([5, 4, 3, 2, 1])
+            ->mapWithKeys(fn ($stars) => [$stars => $recipe->reviews->where('rating', $stars)->count()]);
+
+        return view('recipes.show', [
+            'recipe' => $recipe,
+            'ratingBreakdown' => $ratingBreakdown,
+            'myReview' => $viewer ? $recipe->reviews->firstWhere('user_id', $viewer->id) : null,
+            'isFavorited' => $viewer?->hasFavorited($recipe) ?? false,
+            'moreRecipes' => Recipe::with('category')
+                ->withStats($viewer)
+                ->whereKeyNot($recipe->id)
+                ->when($recipe->category_id, fn ($q) => $q->where('category_id', $recipe->category_id))
+                ->inRandomOrder()
+                ->take(4)
+                ->get(),
+        ]);
     }
 
     public function create(): View

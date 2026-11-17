@@ -18,14 +18,19 @@
 
                     <h1 class="text-3xl font-bold leading-tight text-gray-900 sm:text-4xl">{{ $recipe->title }}</h1>
 
-                    <x-star-rating :rating="$recipe->reviews_avg_rating" :count="$recipe->reviews_count" />
+                    <a href="#reviews" class="self-start">
+                        <x-star-rating :rating="$recipe->reviews_avg_rating" :count="$recipe->reviews_count" />
+                    </a>
 
                     <p class="text-gray-700">{{ $recipe->description }}</p>
 
-                    <p class="text-sm text-gray-500">
-                        By <span class="font-medium text-gray-800">{{ $recipe->user->name }}</span>
-                        &middot; {{ $recipe->created_at->format('j M Y') }}
-                    </p>
+                    <a href="{{ route('cooks.show', $recipe->user) }}" class="flex items-center gap-3 self-start rounded-lg pr-3 hover:bg-white">
+                        <x-avatar :user="$recipe->user" />
+                        <span class="text-sm">
+                            <span class="block font-medium text-gray-900">{{ $recipe->user->name }}</span>
+                            <span class="block text-gray-500">Posted {{ $recipe->created_at->format('j M Y') }}</span>
+                        </span>
+                    </a>
 
                     <dl class="grid grid-cols-3 gap-3 rounded-xl bg-white p-4 text-center shadow-sm ring-1 ring-gray-200">
                         <div>
@@ -42,14 +47,16 @@
                         </div>
                     </dl>
 
-                    @can('update', $recipe)
-                        <div class="flex gap-2">
+                    <div class="flex flex-wrap gap-2">
+                        <x-favorite-button :recipe="$recipe" :favorited="$isFavorited" :count="$recipe->favorited_by_count" variant="full" />
+
+                        @can('update', $recipe)
                             <a href="{{ route('recipes.edit', $recipe) }}"
                                class="inline-flex items-center rounded-md border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 shadow-sm hover:bg-gray-50">
                                 Edit recipe
                             </a>
-                        </div>
-                    @endcan
+                        @endcan
+                    </div>
                 </div>
             </div>
 
@@ -102,6 +109,21 @@
                     </ol>
                 </section>
             </div>
+
+            @include('recipes.partials.reviews')
+
+            @if ($moreRecipes->isNotEmpty())
+                <section class="mt-16" aria-labelledby="more-heading">
+                    <h2 id="more-heading" class="text-xl font-bold text-gray-900">
+                        More {{ $recipe->category ? Str::lower($recipe->category->name) : '' }} recipes
+                    </h2>
+                    <div class="mt-4 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+                        @foreach ($moreRecipes as $other)
+                            <x-recipe-card :recipe="$other" />
+                        @endforeach
+                    </div>
+                </section>
+            @endif
         </div>
     </div>
 </x-app-layout>

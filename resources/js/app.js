@@ -88,6 +88,34 @@ Alpine.data('servingsScaler', (baseServings) => ({
     },
 }));
 
+/*
+ * Heart button: saves/unsaves a recipe in the background, without
+ * reloading the page. The heart fills in straight away and flips back
+ * if the request fails.
+ */
+Alpine.data('favoriteButton', ({ favorited, count, url }) => ({
+    favorited,
+    count,
+    busy: false,
+
+    async toggle() {
+        if (this.busy) return;
+        this.busy = true;
+        const wasFavorited = this.favorited;
+        this.favorited = !wasFavorited;
+
+        try {
+            const response = await window.axios({ method: wasFavorited ? 'delete' : 'post', url });
+            this.favorited = response.data.favorited;
+            this.count = response.data.count;
+        } catch (error) {
+            this.favorited = wasFavorited;
+        } finally {
+            this.busy = false;
+        }
+    },
+}));
+
 window.Alpine = Alpine;
 
 Alpine.start();

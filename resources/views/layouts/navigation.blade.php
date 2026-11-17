@@ -4,22 +4,25 @@
         <div class="flex justify-between h-16">
             <div class="flex">
                 <!-- Logo -->
-                <a href="{{ url('/') }}" class="shrink-0 flex items-center gap-2">
+                <a href="{{ route('home') }}" class="shrink-0 flex items-center gap-2">
                     <x-application-logo class="block h-9 w-auto fill-current text-brand-600" />
                     <span class="text-lg font-bold text-gray-900">{{ config('app.name') }}</span>
                 </a>
 
                 <!-- Navigation Links -->
-                @auth
-                    <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
-                        <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
-                            {{ __('Dashboard') }}
+                <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
+                    <x-nav-link :href="route('recipes.index')" :active="request()->routeIs('recipes.index')">
+                        {{ __('Browse') }}
+                    </x-nav-link>
+                    @auth
+                        <x-nav-link :href="route('favorites.index')" :active="request()->routeIs('favorites.index')">
+                            {{ __('Favorites') }}
                         </x-nav-link>
                         <x-nav-link :href="route('recipes.mine')" :active="request()->routeIs('recipes.mine')">
                             {{ __('My Recipes') }}
                         </x-nav-link>
-                    </div>
-                @endauth
+                    @endauth
+                </div>
             </div>
 
             <div class="hidden sm:flex sm:items-center sm:gap-4 sm:ms-6">
@@ -45,8 +48,11 @@
                         </x-slot>
 
                         <x-slot name="content">
+                            <x-dropdown-link :href="route('cooks.show', Auth::user())">
+                                {{ __('My public profile') }}
+                            </x-dropdown-link>
                             <x-dropdown-link :href="route('profile.edit')">
-                                {{ __('Profile') }}
+                                {{ __('Account settings') }}
                             </x-dropdown-link>
 
                             <!-- Authentication -->
@@ -83,8 +89,11 @@
     <div :class="{'block': open, 'hidden': ! open}" class="hidden sm:hidden">
         @auth
             <div class="pt-2 pb-3 space-y-1">
-                <x-responsive-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
-                    {{ __('Dashboard') }}
+                <x-responsive-nav-link :href="route('recipes.index')" :active="request()->routeIs('recipes.index')">
+                    {{ __('Browse') }}
+                </x-responsive-nav-link>
+                <x-responsive-nav-link :href="route('favorites.index')" :active="request()->routeIs('favorites.index')">
+                    {{ __('Favorites') }}
                 </x-responsive-nav-link>
                 <x-responsive-nav-link :href="route('recipes.mine')" :active="request()->routeIs('recipes.mine')">
                     {{ __('My Recipes') }}
@@ -120,6 +129,7 @@
             </div>
         @else
             <div class="pt-2 pb-3 space-y-1">
+                <x-responsive-nav-link :href="route('recipes.index')" :active="request()->routeIs('recipes.index')">{{ __('Browse') }}</x-responsive-nav-link>
                 <x-responsive-nav-link :href="route('login')">{{ __('Log in') }}</x-responsive-nav-link>
                 <x-responsive-nav-link :href="route('register')">{{ __('Sign up') }}</x-responsive-nav-link>
             </div>
