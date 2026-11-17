@@ -48,6 +48,7 @@
                     </dl>
 
                     <div class="flex flex-wrap gap-2">
+                        <x-add-to-plan :recipe="$recipe" />
                         <x-favorite-button :recipe="$recipe" :favorited="$isFavorited" :count="$recipe->favorited_by_count" variant="full" />
 
                         @can('update', $recipe)

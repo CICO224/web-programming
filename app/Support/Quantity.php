@@ -49,7 +49,7 @@ class Quantity
 
         $unitText = $unit->value;
         if ($quantity > 1 && in_array($unit, self::PLURAL_UNITS, true)) {
-            $unitText .= 's';
+            $unitText .= $unit === Unit::Pinch ? 'es' : 's';
         }
 
         return self::number($quantity).' '.$unitText;

@@ -3,6 +3,8 @@
 namespace App\Models;
 
 use App\Enums\MealType;
+use Carbon\CarbonInterface;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -22,6 +24,14 @@ class MealPlan extends Model
             'meal_type' => MealType::class,
             'servings' => 'integer',
         ];
+    }
+
+    /** Meals from Monday $weekStart to the Sunday after it. */
+    public function scopeInWeek(Builder $query, CarbonInterface $weekStart): Builder
+    {
+        return $query
+            ->whereDate('date', '>=', $weekStart->toDateString())
+            ->whereDate('date', '<=', $weekStart->copy()->addDays(6)->toDateString());
     }
 
     public function user(): BelongsTo

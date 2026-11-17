@@ -1,4 +1,4 @@
-<nav x-data="{ open: false }" class="bg-white border-b border-gray-100">
+<nav x-data="{ open: false }" class="bg-white border-b border-gray-100 print:hidden">
     <!-- Primary Navigation Menu -->
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex justify-between h-16">
@@ -10,11 +10,17 @@
                 </a>
 
                 <!-- Navigation Links -->
-                <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
+                <div class="hidden space-x-6 lg:-my-px lg:ms-10 lg:flex">
                     <x-nav-link :href="route('recipes.index')" :active="request()->routeIs('recipes.index')">
                         {{ __('Browse') }}
                     </x-nav-link>
                     @auth
+                        <x-nav-link :href="route('planner.index')" :active="request()->routeIs('planner.*')">
+                            {{ __('Meal Planner') }}
+                        </x-nav-link>
+                        <x-nav-link :href="route('shopping-list.index')" :active="request()->routeIs('shopping-list.*')">
+                            {{ __('Shopping List') }}
+                        </x-nav-link>
                         <x-nav-link :href="route('favorites.index')" :active="request()->routeIs('favorites.index')">
                             {{ __('Favorites') }}
                         </x-nav-link>
@@ -25,7 +31,7 @@
                 </div>
             </div>
 
-            <div class="hidden sm:flex sm:items-center sm:gap-4 sm:ms-6">
+            <div class="hidden lg:flex lg:items-center lg:gap-4 lg:ms-6">
                 @auth
                     <a href="{{ route('recipes.create') }}"
                        class="inline-flex items-center gap-1 rounded-md bg-brand-600 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-brand-700 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2">
@@ -54,6 +60,11 @@
                             <x-dropdown-link :href="route('profile.edit')">
                                 {{ __('Account settings') }}
                             </x-dropdown-link>
+                            @if (Auth::user()->isAdmin())
+                                <x-dropdown-link :href="route('admin.dashboard')">
+                                    {{ __('Admin panel') }}
+                                </x-dropdown-link>
+                            @endif
 
                             <!-- Authentication -->
                             <form method="POST" action="{{ route('logout') }}">
@@ -74,7 +85,7 @@
             </div>
 
             <!-- Hamburger -->
-            <div class="-me-2 flex items-center sm:hidden">
+            <div class="-me-2 flex items-center lg:hidden">
                 <button @click="open = ! open" aria-label="Menu" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 focus:text-gray-500 transition duration-150 ease-in-out">
                     <svg class="h-6 w-6" stroke="currentColor" fill="none" viewBox="0 0 24 24">
                         <path :class="{'hidden': open, 'inline-flex': ! open }" class="inline-flex" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
@@ -86,11 +97,17 @@
     </div>
 
     <!-- Responsive Navigation Menu -->
-    <div :class="{'block': open, 'hidden': ! open}" class="hidden sm:hidden">
+    <div :class="{'block': open, 'hidden': ! open}" class="hidden lg:hidden">
         @auth
             <div class="pt-2 pb-3 space-y-1">
                 <x-responsive-nav-link :href="route('recipes.index')" :active="request()->routeIs('recipes.index')">
                     {{ __('Browse') }}
+                </x-responsive-nav-link>
+                <x-responsive-nav-link :href="route('planner.index')" :active="request()->routeIs('planner.*')">
+                    {{ __('Meal Planner') }}
+                </x-responsive-nav-link>
+                <x-responsive-nav-link :href="route('shopping-list.index')" :active="request()->routeIs('shopping-list.*')">
+                    {{ __('Shopping List') }}
                 </x-responsive-nav-link>
                 <x-responsive-nav-link :href="route('favorites.index')" :active="request()->routeIs('favorites.index')">
                     {{ __('Favorites') }}
@@ -111,9 +128,17 @@
                 </div>
 
                 <div class="mt-3 space-y-1">
-                    <x-responsive-nav-link :href="route('profile.edit')">
-                        {{ __('Profile') }}
+                    <x-responsive-nav-link :href="route('cooks.show', Auth::user())">
+                        {{ __('My public profile') }}
                     </x-responsive-nav-link>
+                    <x-responsive-nav-link :href="route('profile.edit')">
+                        {{ __('Account settings') }}
+                    </x-responsive-nav-link>
+                    @if (Auth::user()->isAdmin())
+                        <x-responsive-nav-link :href="route('admin.dashboard')">
+                            {{ __('Admin panel') }}
+                        </x-responsive-nav-link>
+                    @endif
 
                     <!-- Authentication -->
                     <form method="POST" action="{{ route('logout') }}">

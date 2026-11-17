@@ -1,3 +1,19 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Hide Alpine pop-ups until Alpine has started, so they don't flash on page load. */
+[x-cloak] {
+    display: none !important;
+}
+
+/* Printing (e.g. the shopping list): no grey page background, no page header bar. */
+@media print {
+    body,
+    .min-h-screen {
+        background: white !important;
+    }
+    header {
+        box-shadow: none !important;
+    }
+}

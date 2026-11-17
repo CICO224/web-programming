@@ -1,11 +1,14 @@
 <?php
 
+use App\Http\Controllers\Admin;
 use App\Http\Controllers\CookController;
 use App\Http\Controllers\FavoriteController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\MealPlanController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\RecipeController;
 use App\Http\Controllers\ReviewController;
+use App\Http\Controllers\ShoppingListController;
 use Illuminate\Support\Facades\Route;
 
 // ---------------------------------------------------------------------
@@ -38,10 +41,50 @@ Route::middleware('auth')->group(function () {
     Route::post('/recipes/{recipe}/reviews', [ReviewController::class, 'store'])->name('reviews.store')->can('review', 'recipe');
     Route::delete('/reviews/{review}', [ReviewController::class, 'destroy'])->name('reviews.destroy')->can('delete', 'review');
 
+    // Weekly meal planner (?week=2026-11-16 picks the week; default is this week).
+    Route::get('/planner', [MealPlanController::class, 'index'])->name('planner.index');
+    Route::post('/planner', [MealPlanController::class, 'store'])->name('planner.store');
+    Route::post('/planner/copy-previous-week', [MealPlanController::class, 'copyPreviousWeek'])->name('planner.copy-previous');
+    Route::post('/planner/clear-week', [MealPlanController::class, 'clearWeek'])->name('planner.clear');
+    Route::patch('/planner/{mealPlan}', [MealPlanController::class, 'update'])->name('planner.update')->can('update', 'mealPlan');
+    Route::delete('/planner/{mealPlan}', [MealPlanController::class, 'destroy'])->name('planner.destroy')->can('delete', 'mealPlan');
+
+    // Shopping list built from the week's meal plan.
+    Route::get('/shopping-list', [ShoppingListController::class, 'index'])->name('shopping-list.index');
+    Route::post('/shopping-list/toggle', [ShoppingListController::class, 'toggle'])->name('shopping-list.toggle');
+    Route::post('/shopping-list/reset', [ShoppingListController::class, 'reset'])->name('shopping-list.reset');
+
     // Favorites
     Route::get('/favorites', [FavoriteController::class, 'index'])->name('favorites.index');
     Route::post('/recipes/{recipe}/favorite', [FavoriteController::class, 'store'])->name('favorites.store');
     Route::delete('/recipes/{recipe}/favorite', [FavoriteController::class, 'destroy'])->name('favorites.destroy');
+});
+
+// ---------------------------------------------------------------------
+// Admin panel: only for users with role "admin" (see EnsureUserIsAdmin).
+// ---------------------------------------------------------------------
+Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
+    Route::get('/', Admin\DashboardController::class)->name('dashboard');
+
+    Route::get('/users', [Admin\UserController::class, 'index'])->name('users.index');
+    Route::patch('/users/{user}/role', [Admin\UserController::class, 'updateRole'])->name('users.role');
+    Route::delete('/users/{user}', [Admin\UserController::class, 'destroy'])->name('users.destroy');
+
+    Route::get('/recipes', [Admin\RecipeController::class, 'index'])->name('recipes.index');
+    Route::delete('/recipes/{recipe}', [Admin\RecipeController::class, 'destroy'])->name('recipes.destroy');
+
+    Route::get('/categories', [Admin\CategoryController::class, 'index'])->name('categories.index');
+    Route::post('/categories', [Admin\CategoryController::class, 'store'])->name('categories.store');
+    Route::put('/categories/{category}', [Admin\CategoryController::class, 'update'])->name('categories.update');
+    Route::delete('/categories/{category}', [Admin\CategoryController::class, 'destroy'])->name('categories.destroy');
+
+    Route::get('/ingredients', [Admin\IngredientController::class, 'index'])->name('ingredients.index');
+    Route::put('/ingredients/{ingredient}', [Admin\IngredientController::class, 'update'])->name('ingredients.update');
+    Route::post('/ingredients/{ingredient}/merge', [Admin\IngredientController::class, 'merge'])->name('ingredients.merge');
+    Route::delete('/ingredients/{ingredient}', [Admin\IngredientController::class, 'destroy'])->name('ingredients.destroy');
+
+    Route::get('/reviews', [Admin\ReviewController::class, 'index'])->name('reviews.index');
+    Route::delete('/reviews/{review}', [Admin\ReviewController::class, 'destroy'])->name('reviews.destroy');
 });
 
 // Must come after /recipes/create so "create" isn't read as a recipe name.

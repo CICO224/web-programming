@@ -28,7 +28,8 @@ window.formatQuantity = function (quantity, unit) {
     if (!unit) {
         return formatNumber(quantity);
     }
-    const unitText = quantity > 1 && PLURAL_UNITS.includes(unit) ? unit + 's' : unit;
+    const plural = unit === 'pinch' ? 'pinches' : unit + 's';
+    const unitText = quantity > 1 && PLURAL_UNITS.includes(unit) ? plural : unit;
 
     return formatNumber(quantity) + ' ' + unitText;
 };
@@ -115,6 +116,60 @@ Alpine.data('favoriteButton', ({ favorited, count, url }) => ({
         }
     },
 }));
+
+/*
+ * Meal planner: the "Add a recipe" pop-up. One pop-up is shared by every
+ * slot; clicking "+ Add" in a slot opens it for that day and meal.
+ */
+Alpine.data('mealPicker', (recipes) => ({
+    recipes,
+    open: false,
+    date: '',
+    meal: '',
+    slotLabel: '',
+    search: '',
+    selected: null,
+    servings: 2,
+
+    show(date, meal, slotLabel) {
+        Object.assign(this, { date, meal, slotLabel, search: '', selected: null, open: true });
+        this.$nextTick(() => this.$refs.search.focus());
+    },
+    choose(recipe) {
+        this.selected = recipe;
+        this.servings = recipe.servings;
+    },
+    get filtered() {
+        const term = this.search.trim().toLowerCase();
+        return term ? this.recipes.filter((r) => r.title.toLowerCase().includes(term)) : this.recipes;
+    },
+}));
+
+/*
+ * Shopping list checkboxes. Ticks are saved in the background so they
+ * are still there when the list is opened on another device.
+ */
+Alpine.data('shoppingList', ({ week, checked, url }) => ({
+    checked: Object.fromEntries(checked.map((key) => [key, true])),
+
+    async toggle(key) {
+        const isChecked = !this.checked[key];
+        this.checked[key] = isChecked;
+        try {
+            await window.axios.post(url, { week, key, checked: isChecked });
+        } catch (error) {
+            this.checked[key] = !isChecked;
+        }
+    },
+    get doneCount() {
+        return Object.values(this.checked).filter(Boolean).length;
+    },
+}));
+
+// Load Chart.js only on pages that show a chart (the admin dashboard).
+if (document.querySelector('canvas[data-chart]')) {
+    import('./charts').then(({ default: renderCharts }) => renderCharts());
+}
 
 window.Alpine = Alpine;
 
