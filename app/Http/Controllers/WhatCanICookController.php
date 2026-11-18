@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Ingredient;
 use App\Services\RecipeMatcher;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -23,7 +22,6 @@ class WhatCanICookController extends Controller
         return view('what-can-i-cook', [
             'have' => $have,
             'results' => $have ? $matcher->match($have, $request->user()) : collect(),
-            'ingredientNames' => Ingredient::orderBy('name')->pluck('name'),
             'pantryBasics' => RecipeMatcher::PANTRY_BASICS,
         ]);
     }

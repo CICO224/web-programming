@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin;
 use App\Http\Controllers\CookController;
 use App\Http\Controllers\FavoriteController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\IngredientSuggestController;
 use App\Http\Controllers\MealPlanController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\RecipeController;
@@ -19,6 +20,7 @@ Route::get('/', HomeController::class)->name('home');
 Route::get('/recipes', [RecipeController::class, 'index'])->name('recipes.index');
 Route::get('/cooks/{user}', [CookController::class, 'show'])->name('cooks.show');
 Route::get('/what-can-i-cook', WhatCanICookController::class)->name('what-can-i-cook')->middleware('throttle:what-can-i-cook');
+Route::get('/ingredients/suggest', IngredientSuggestController::class)->name('ingredients.suggest')->middleware('throttle:ingredients-suggest');
 
 // Breeze sends people to "dashboard" after logging in; for now that is the home page.
 Route::redirect('/dashboard', '/')->name('dashboard');

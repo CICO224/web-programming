@@ -72,8 +72,7 @@ class AppServiceProvider extends ServiceProvider
 
         RateLimiter::for('what-can-i-cook', fn (Request $request) => Limit::perMinute(30)->by($this->clientKey($request)));
 
-        // Not yet wired to a route: ingredients.suggest (see API-Contract.md "Planned contract changes")
-        // doesn't exist yet. Defined now so that route can apply it without touching this file.
+        // Ingredient autocomplete (GET /ingredients/suggest), public.
         RateLimiter::for('ingredients-suggest', fn (Request $request) => Limit::perMinute(60)->by($request->user()?->id ?: $this->clientKey($request)));
     }
 

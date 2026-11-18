@@ -264,6 +264,42 @@ Alpine.data('toastCenter', (initial = []) => ({
     },
 }));
 
+/*
+ * Ingredient autocomplete. Any <input list="..." data-suggest="/ingredients/suggest">
+ * fills its <datalist> from the server as you type (debounced, stale requests
+ * cancelled, answers cached), instead of shipping every ingredient name in the page.
+ */
+const suggestCache = new Map();
+let suggestTimer = null;
+let suggestController = null;
+
+document.addEventListener('input', (event) => {
+    const input = event.target;
+    if (!(input instanceof HTMLInputElement) || !input.dataset.suggest || !input.list) return;
+
+    const term = input.value.trim().slice(0, 50);
+    clearTimeout(suggestTimer);
+    if (term === '') return;
+
+    suggestTimer = setTimeout(async () => {
+        const key = term.toLowerCase();
+        let names = suggestCache.get(key);
+
+        if (!names) {
+            suggestController?.abort();
+            suggestController = new AbortController();
+            try {
+                const response = await window.axios.get(input.dataset.suggest, { params: { q: term }, signal: suggestController.signal });
+                names = response.data.data;
+                suggestCache.set(key, names);
+            } catch (error) {
+                return; // cancelled, offline or rate-limited: just no suggestions this time
+            }
+        }
+
+        input.list.replaceChildren(...names.map((name) => Object.assign(document.createElement('option'), { value: name })));
+    }, 150);
+});
 // Load Chart.js only on pages that show a chart (the admin dashboard).
 if (document.querySelector('canvas[data-chart]')) {
     import('./charts').then(({ default: renderCharts }) => renderCharts());

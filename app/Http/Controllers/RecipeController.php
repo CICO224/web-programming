@@ -164,7 +164,6 @@ class RecipeController extends Controller
             'categories' => Category::orderBy('name')->get(),
             'difficulties' => Difficulty::cases(),
             'units' => Unit::cases(),
-            'ingredientNames' => Ingredient::orderBy('name')->pluck('name'),
             'initialIngredients' => $ingredients,
             'initialSteps' => $recipe->exists ? $recipe->steps->pluck('instruction')->all() : [],
         ];

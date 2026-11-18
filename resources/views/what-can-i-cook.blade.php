@@ -28,17 +28,13 @@
                         </span>
                     </template>
                     {{-- name="have[]" so one ingredient still works without JavaScript --}}
-                    <input id="have-input" type="text" name="have[]" x-model="draft" list="ingredient-names" autocomplete="off"
+                    <input id="have-input" type="text" name="have[]" x-model="draft" list="ingredient-names" data-suggest="{{ route('ingredients.suggest') }}" autocomplete="off"
                            @keydown.enter.prevent="draft.trim() ? add() : $el.form.requestSubmit()"
                            @keydown.comma.prevent="add()" @keydown.backspace="removeLastIfEmpty()"
                            :placeholder="tags.length ? 'Add another…' : 'e.g. chicken, egg, rice'"
                            class="min-h-[44px] min-w-[10rem] flex-1 border-0 bg-transparent px-3 text-callout text-white placeholder:text-white/50 focus:ring-0">
                 </div>
-                <datalist id="ingredient-names">
-                    @foreach ($ingredientNames as $name)
-                        <option value="{{ $name }}"></option>
-                    @endforeach
-                </datalist>
+                <datalist id="ingredient-names">{{-- filled as you type from ingredients.suggest (resources/js/app.js) --}}</datalist>
 
                 <div class="mt-5 flex flex-wrap items-center justify-between gap-3">
                     <p class="max-w-sm text-footnote text-white/60">Always counted as in your kitchen: {{ implode(', ', $pantryBasics) }}.</p>

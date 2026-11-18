@@ -162,11 +162,7 @@
             <x-input-error :messages="$errors->get('ingredients')" class="mb-2 px-1" />
 
             {{-- Suggestions from the shared ingredient list, so names stay consistent. --}}
-            <datalist id="ingredient-names">
-                @foreach ($ingredientNames as $name)
-                    <option value="{{ $name }}"></option>
-                @endforeach
-            </datalist>
+            <datalist id="ingredient-names">{{-- filled as you type from ingredients.suggest (resources/js/app.js) --}}</datalist>
 
             <div class="card overflow-hidden">
                 <div class="hidden items-center gap-3 border-b border-hairline px-4 py-2.5 text-footnote font-semibold uppercase tracking-[.08em] text-ink-tertiary dark:border-hairline-dark dark:text-ink-dark-tertiary md:flex" aria-hidden="true">
@@ -187,7 +183,7 @@
                                     <div class="col-span-12 md:col-span-4">
                                         <label class="sr-only" :for="'ing-name-' + index" x-text="'Ingredient ' + (index + 1)"></label>
                                         <input type="text" :id="'ing-name-' + index" :name="`ingredients[${index}][name]`" x-model="row.name"
-                                               list="ingredient-names" required maxlength="80" placeholder="e.g. Garlic" class="field">
+                                               list="ingredient-names" data-suggest="{{ route('ingredients.suggest') }}" required maxlength="80" placeholder="e.g. Garlic" class="field">
                                     </div>
                                     <div class="col-span-4 md:col-span-2">
                                         <label class="sr-only" :for="'ing-qty-' + index">Amount</label>
