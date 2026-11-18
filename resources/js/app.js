@@ -3,13 +3,50 @@ import './bootstrap';
 import Alpine from 'alpinejs';
 
 /*
- * Dark mode: follows the OS setting (Tailwind's `class` strategy driven by
- * `prefers-color-scheme`, kept live if the OS setting changes mid-session).
+ * Light / dark mode (Tailwind's `class` strategy). The visitor picks
+ * "light", "dark" or "system" (follow the OS) with <x-theme-toggle>; the
+ * choice is kept in localStorage. A tiny script in layouts/partials/head
+ * applies it before the first paint so the page never flashes the wrong theme.
  */
+const THEME_KEY = 'mealmate-theme';
 const media = window.matchMedia('(prefers-color-scheme: dark)');
-const syncTheme = () => document.documentElement.classList.toggle('dark', media.matches);
-syncTheme();
-media.addEventListener('change', syncTheme);
+
+function storedTheme() {
+    try {
+        const value = localStorage.getItem(THEME_KEY);
+        return value === 'light' || value === 'dark' ? value : 'system';
+    } catch (error) {
+        return 'system';
+    }
+}
+
+function applyTheme(mode) {
+    document.documentElement.classList.toggle('dark', mode === 'dark' || (mode === 'system' && media.matches));
+}
+
+Alpine.store('theme', {
+    mode: storedTheme(),
+
+    set(mode) {
+        this.mode = mode;
+        try {
+            mode === 'system' ? localStorage.removeItem(THEME_KEY) : localStorage.setItem(THEME_KEY, mode);
+        } catch (error) {
+            // Private mode / storage blocked: the choice just lasts for this page.
+        }
+        applyTheme(mode);
+    },
+});
+
+applyTheme(Alpine.store('theme').mode);
+// Follow the OS live while on "system"; keep other open tabs in step.
+media.addEventListener('change', () => applyTheme(Alpine.store('theme').mode));
+window.addEventListener('storage', (event) => {
+    if (event.key === THEME_KEY) {
+        Alpine.store('theme').mode = storedTheme();
+        applyTheme(Alpine.store('theme').mode);
+    }
+});
 
 /*
  * Friendly amounts: 0.5 -> "½", (3, "clove") -> "3 cloves".

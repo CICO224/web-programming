@@ -9,5 +9,15 @@
 
 <link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">
 
+{{-- Apply the saved light/dark choice before first paint (no flash). Keep in sync with resources/js/app.js. --}}
+<script nonce="{{ \Illuminate\Support\Facades\Vite::cspNonce() }}">
+    (function () {
+        var mode = null;
+        try { mode = localStorage.getItem('mealmate-theme'); } catch (e) {}
+        var dark = mode === 'dark' || (mode !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.classList.toggle('dark', dark);
+    })();
+</script>
+
 <!-- Scripts -->
 @vite(['resources/css/app.css', 'resources/js/app.js'])

@@ -31,7 +31,11 @@
                 </div>
             </div>
 
-            <div class="hidden lg:flex lg:items-center lg:gap-4 lg:ms-6">
+            <div class="flex items-center gap-3 lg:ms-6">
+                <!-- Light / dark switch: always visible, on phones too -->
+                <x-theme-toggle />
+
+            <div class="hidden lg:flex lg:items-center lg:gap-4">
                 @auth
                     <a href="{{ route('recipes.create') }}"
                        class="focus-ring inline-flex items-center gap-1 rounded-full bg-brand-600 px-4 py-2 text-callout font-semibold text-white shadow-card transition duration-250 ease-apple hover:bg-brand-700 active:scale-97">
@@ -91,6 +95,7 @@
                         <path :class="{'hidden': ! open, 'inline-flex': open }" class="hidden" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
                     </svg>
                 </button>
+            </div>
             </div>
         </div>
     </div>
