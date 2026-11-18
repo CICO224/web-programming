@@ -166,41 +166,48 @@
 
             <div class="card overflow-hidden">
                 <div class="hidden items-center gap-3 border-b border-hairline px-4 py-2.5 text-footnote font-semibold uppercase tracking-[.08em] text-ink-tertiary dark:border-hairline-dark dark:text-ink-dark-tertiary md:flex" aria-hidden="true">
-                    <div class="grid flex-1 grid-cols-12 gap-2">
-                        <span class="col-span-4">Ingredient</span>
-                        <span class="col-span-2">Amount</span>
-                        <span class="col-span-3">Unit</span>
-                        <span class="col-span-3">Note (optional)</span>
+                    <span class="w-6 shrink-0"></span>
+                    <div class="grid flex-1 grid-cols-[minmax(0,1.5fr)_4.5rem_11.5rem_minmax(0,1fr)] gap-2">
+                        <span>Ingredient</span>
+                        <span>Amount</span>
+                        <span>Unit</span>
+                        <span>Note (optional)</span>
                     </div>
                     <span class="w-[8.5rem] shrink-0"></span>
                 </div>
 
                 <ol x-ref="ingredientList">
                     <template x-for="(row, index) in ingredients" :key="row.key">
-                        <li class="px-4 py-3 {{ $rowDivider }}">
+                        <li class="px-4 py-3 transition-colors duration-250 ease-apple {{ $rowDivider }}"
+                            :class="dragging === row.key ? 'bg-black/[.04] dark:bg-white/[.06]' : ''">
                             <div class="flex flex-wrap items-center gap-x-3 gap-y-2 md:flex-nowrap">
-                                <div class="grid min-w-0 basis-full grid-cols-12 gap-2 md:flex-1 md:basis-0">
-                                    <div class="col-span-12 md:col-span-4">
+                                <button type="button" tabindex="-1" aria-hidden="true" title="Drag to reorder"
+                                        class="focus-ring -ms-1 hidden h-11 w-6 shrink-0 cursor-grab touch-none items-center justify-center rounded-control text-ink-tertiary hover:text-ink active:cursor-grabbing dark:text-ink-dark-tertiary dark:hover:text-ink-dark sm:flex"
+                                        @pointerdown="startDrag('ingredients', index, $event)">
+                                    <svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path d="M7 4a1.25 1.25 0 1 1-2.5 0A1.25 1.25 0 0 1 7 4Zm0 6a1.25 1.25 0 1 1-2.5 0A1.25 1.25 0 0 1 7 10Zm-1.25 7.25a1.25 1.25 0 1 0 0-2.5 1.25 1.25 0 0 0 0 2.5ZM15.5 4A1.25 1.25 0 1 1 13 4a1.25 1.25 0 0 1 2.5 0Zm-1.25 7.25a1.25 1.25 0 1 0 0-2.5 1.25 1.25 0 0 0 0 2.5ZM15.5 16a1.25 1.25 0 1 1-2.5 0 1.25 1.25 0 0 1 2.5 0Z"/></svg>
+                                </button>
+                                <div class="grid min-w-0 flex-1 grid-cols-[5rem_minmax(0,1fr)] gap-2 md:grid-cols-[minmax(0,1.5fr)_4.5rem_11.5rem_minmax(0,1fr)]">
+                                    <div class="col-span-2 md:col-span-1">
                                         <label class="sr-only" :for="'ing-name-' + index" x-text="'Ingredient ' + (index + 1)"></label>
                                         <input type="text" :id="'ing-name-' + index" :name="`ingredients[${index}][name]`" x-model="row.name"
                                                list="ingredient-names" data-suggest="{{ route('ingredients.suggest') }}" required maxlength="80" placeholder="e.g. Garlic" class="field">
                                     </div>
-                                    <div class="col-span-4 md:col-span-2">
+                                    <div>
                                         <label class="sr-only" :for="'ing-qty-' + index">Amount</label>
                                         <input type="number" :id="'ing-qty-' + index" :name="`ingredients[${index}][quantity]`" x-model="row.quantity"
                                                step="any" min="0" inputmode="decimal" placeholder="3" class="field">
                                     </div>
-                                    <div class="col-span-4 md:col-span-3">
+                                    <div class="min-w-0">
                                         <label class="sr-only" :for="'ing-unit-' + index">Unit</label>
                                         <select :id="'ing-unit-' + index" :name="`ingredients[${index}][unit]`" x-model="row.unit"
-                                                class="field cursor-pointer pe-8">
+                                                class="field cursor-pointer truncate pe-8">
                                             <option value="">(none)</option>
                                             @foreach ($units as $unit)
                                                 <option value="{{ $unit->value }}">{{ $unit->label() }}</option>
                                             @endforeach
                                         </select>
                                     </div>
-                                    <div class="col-span-4 md:col-span-3">
+                                    <div class="col-span-2 md:col-span-1">
                                         <label class="sr-only" :for="'ing-note-' + index">Note</label>
                                         <input type="text" :id="'ing-note-' + index" :name="`ingredients[${index}][note]`" x-model="row.note"
                                                maxlength="100" placeholder="minced" class="field">
@@ -252,8 +259,14 @@
             <div class="card overflow-hidden">
                 <ol x-ref="stepList">
                     <template x-for="(step, index) in steps" :key="step.key">
-                        <li class="px-4 py-3 {{ $rowDivider }}">
+                        <li class="px-4 py-3 transition-colors duration-250 ease-apple {{ $rowDivider }}"
+                            :class="dragging === step.key ? 'bg-black/[.04] dark:bg-white/[.06]' : ''">
                             <div class="flex flex-wrap items-start gap-x-3 gap-y-2 md:flex-nowrap">
+                                <button type="button" tabindex="-1" aria-hidden="true" title="Drag to reorder"
+                                        class="focus-ring -ms-1 mt-1 hidden h-11 w-6 shrink-0 cursor-grab touch-none items-center justify-center rounded-control text-ink-tertiary hover:text-ink active:cursor-grabbing dark:text-ink-dark-tertiary dark:hover:text-ink-dark sm:flex"
+                                        @pointerdown="startDrag('steps', index, $event)">
+                                    <svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path d="M7 4a1.25 1.25 0 1 1-2.5 0A1.25 1.25 0 0 1 7 4Zm0 6a1.25 1.25 0 1 1-2.5 0A1.25 1.25 0 0 1 7 10Zm-1.25 7.25a1.25 1.25 0 1 0 0-2.5 1.25 1.25 0 0 0 0 2.5ZM15.5 4A1.25 1.25 0 1 1 13 4a1.25 1.25 0 0 1 2.5 0Zm-1.25 7.25a1.25 1.25 0 1 0 0-2.5 1.25 1.25 0 0 0 0 2.5ZM15.5 16a1.25 1.25 0 1 1-2.5 0 1.25 1.25 0 0 1 2.5 0Z"/></svg>
+                                </button>
                                 <span class="mt-2.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-ink text-footnote font-semibold text-white dark:bg-ink-dark dark:text-ink"
                                       x-text="index + 1" aria-hidden="true"></span>
                                 <div class="min-w-0 flex-1 basis-[calc(100%-2.5rem)] md:basis-0">

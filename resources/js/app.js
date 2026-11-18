@@ -113,6 +113,41 @@ Alpine.data('recipeForm', ({ ingredients, steps, errors }) => ({
     removeStep(index) {
         this.steps.splice(index, 1);
     },
+    /*
+     * Drag-to-reorder with a grip handle (pointer events: mouse, pen and touch).
+     * The row under the pointer's vertical position takes the dragged row's
+     * place as it moves. Keyboard users keep the move up/down buttons.
+     */
+    dragging: null,
+    startDrag(list, index, event) {
+        event.preventDefault();
+        const container = event.currentTarget.closest('ol');
+        const key = this[list][index].key;
+        this.dragging = key;
+
+        const move = (e) => {
+            const rows = [...container.children].filter((el) => el.tagName === 'LI');
+            const from = this[list].findIndex((row) => row.key === key);
+            const to = rows.filter((li, i) => {
+                if (i === from) return false;
+                const box = li.getBoundingClientRect();
+                return e.clientY > box.top + box.height / 2;
+            }).length;
+            if (to !== from) {
+                const [row] = this[list].splice(from, 1);
+                this[list].splice(to, 0, row);
+            }
+        };
+        const end = () => {
+            this.dragging = null;
+            window.removeEventListener('pointermove', move);
+            window.removeEventListener('pointerup', end);
+            window.removeEventListener('pointercancel', end);
+        };
+        window.addEventListener('pointermove', move);
+        window.addEventListener('pointerup', end);
+        window.addEventListener('pointercancel', end);
+    },
     moveStep(index, direction) {
         const target = index + direction;
         if (target < 0 || target >= this.steps.length) return;
