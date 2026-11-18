@@ -31,13 +31,14 @@
                     </form>
                     @if ($mealCount)
                         {{-- Clear week: asks for confirmation in a sheet. --}}
-                        <div class="shrink-0" x-data="{ confirmClear: false }" @keydown.escape.window="confirmClear = false">
-                            <button type="button" class="btn-ghost" @click="confirmClear = true"
+                        <div class="shrink-0" x-data="{ confirmClear: false, closeClear() { this.confirmClear = false; this.$refs.clearTrigger.focus() } }" @keydown.escape.window="if (confirmClear) closeClear()">
+                            <button type="button" class="btn-ghost" x-ref="clearTrigger" @click="confirmClear = true; $nextTick(() => $refs.clearCancel.focus())"
                                     aria-haspopup="dialog">Clear week</button>
 
                             <div x-show="confirmClear" x-cloak class="fixed inset-0 z-50 flex items-end justify-center p-0 sm:items-center sm:p-4"
-                                 role="alertdialog" aria-modal="true" aria-labelledby="clear-title" aria-describedby="clear-desc">
-                                <div class="sheet-backdrop absolute inset-0" @click="confirmClear = false" x-show="confirmClear" x-transition.opacity></div>
+                                 role="alertdialog" aria-modal="true" aria-labelledby="clear-title" aria-describedby="clear-desc"
+                                 @keydown.tab="const f = [$refs.clearCancel, $refs.clearConfirm]; if (! f.includes(document.activeElement)) return; $event.preventDefault(); (document.activeElement === f[0] ? f[1] : f[0]).focus()">
+                                <div class="sheet-backdrop absolute inset-0" @click="closeClear()" x-show="confirmClear" x-transition.opacity></div>
 
                                 <form method="POST" action="{{ route('planner.clear') }}" x-show="confirmClear" x-transition
                                       class="sheet relative p-6 sm:max-w-sm">
@@ -46,8 +47,8 @@
                                     <h2 id="clear-title" class="text-title tracking-tight text-ink dark:text-ink-dark">Clear this week?</h2>
                                     <p id="clear-desc" class="mt-2 text-callout text-ink-secondary dark:text-ink-dark-secondary">Remove every meal from this week?</p>
                                     <div class="mt-6 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
-                                        <button type="button" class="btn-ghost" @click="confirmClear = false">Cancel</button>
-                                        <button type="submit" class="btn-ink">Clear week</button>
+                                        <button type="button" class="btn-ghost" x-ref="clearCancel" @click="closeClear()">Cancel</button>
+                                        <button type="submit" class="btn-ink" x-ref="clearConfirm">Clear week</button>
                                     </div>
                                 </form>
                             </div>

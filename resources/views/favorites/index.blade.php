@@ -25,6 +25,7 @@
                     Tap the heart again to remove one. It disappears from this list next time you open it.
                 </p>
 
+                <h2 class="sr-only">Saved recipes</h2>
                 <div class="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                     @foreach ($recipes as $recipe)
                         <x-recipe-card :recipe="$recipe" />

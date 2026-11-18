@@ -35,10 +35,12 @@ export default {
                 ink: {
                     DEFAULT: '#1D1D1F',
                     secondary: '#6E6E73',
-                    tertiary: '#86868B',
+                    // #6E6E73 (not #86868B): 4.5:1 on white and the grey page.
+                    tertiary: '#6E6E73',
                     dark: '#F5F5F7',
                     'dark-secondary': '#98989D',
-                    'dark-tertiary': '#6E6E73',
+                    // #8E8E93 (not #6E6E73): 4.5:1+ on the #1C1C1E cards.
+                    'dark-tertiary': '#8E8E93',
                 },
                 // Background surfaces (light / dark).
                 surface: {

@@ -19,7 +19,7 @@
     {{-- loading: skeleton cards while the next results load. filtersOpen: the phone filter sheet. --}}
     <div class="py-6" x-data="{ loading: false, filtersOpen: false, wide: window.matchMedia('(min-width: 640px)').matches }"
          @resize.window.debounce.150ms="wide = window.matchMedia('(min-width: 640px)').matches"
-         @keydown.escape.window="filtersOpen = false" @pageshow.window="loading = false">
+         @keydown.escape.window="if (filtersOpen) { filtersOpen = false; $refs.filtersTrigger.focus() }" @pageshow.window="loading = false">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <form method="GET" action="{{ route('recipes.index') }}" role="search" class="space-y-4" @submit="loading = true; filtersOpen = false">
                 <div class="glass flex items-center gap-2 rounded-full p-1.5 shadow-card focus-within:ring-2 focus-within:ring-brand-500">
@@ -33,7 +33,7 @@
 
                 <div class="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
                     {{-- Phones: one "Filters" pill that opens a bottom sheet. --}}
-                    <button type="button" class="btn-ghost self-start sm:hidden" @click="filtersOpen = true"
+                    <button type="button" class="btn-ghost self-start sm:hidden" x-ref="filtersTrigger" @click="filtersOpen = true; $nextTick(() => $refs.filtersClose.focus())"
                             aria-haspopup="dialog" aria-expanded="false" :aria-expanded="filtersOpen.toString()" aria-controls="filter-sheet">
                         <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M2.5 5.25A.75.75 0 0 1 3.25 4.5h13.5a.75.75 0 0 1 0 1.5H3.25a.75.75 0 0 1-.75-.75Zm2.5 4.75a.75.75 0 0 1 .75-.75h8.5a.75.75 0 0 1 0 1.5h-8.5A.75.75 0 0 1 5 10Zm2.75 4a.75.75 0 0 0 0 1.5h4.5a.75.75 0 0 0 0-1.5h-4.5Z"/></svg>
                         Filters
@@ -45,16 +45,16 @@
 
                     {{-- The same three selects: a bottom sheet on phones, inline pills from sm up
                          (inline ones apply as soon as they change; the sheet waits for "Show results"). --}}
-                    <div id="filter-sheet"
+                    <div id="filter-sheet" @keydown.tab="if (filtersOpen) { const f = [...$el.querySelectorAll('button, a[href], select')]; if ($event.shiftKey && document.activeElement === f[0]) { $event.preventDefault(); f[f.length - 1].focus() } else if (! $event.shiftKey && document.activeElement === f[f.length - 1]) { $event.preventDefault(); f[0].focus() } }"
                          class="max-sm:fixed max-sm:inset-0 max-sm:z-50 max-sm:hidden max-sm:items-end"
                          :class="filtersOpen ? 'max-sm:!flex' : ''"
                          :role="wide ? null : 'dialog'" :aria-modal="wide ? null : 'true'" aria-labelledby="filter-sheet-title">
-                        <div class="sheet-backdrop absolute inset-0 sm:hidden" @click="filtersOpen = false" aria-hidden="true"></div>
+                        <div class="sheet-backdrop absolute inset-0 sm:hidden" @click="filtersOpen = false; $refs.filtersTrigger.focus()" aria-hidden="true"></div>
 
                         <div class="max-sm:sheet max-sm:relative max-sm:space-y-4 max-sm:p-5 max-sm:pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:flex sm:flex-wrap sm:gap-2">
                             <div class="flex items-center justify-between sm:hidden">
                                 <h2 id="filter-sheet-title" class="text-headline text-ink dark:text-ink-dark">Filters</h2>
-                                <button type="button" class="icon-btn bg-black/5 text-ink dark:bg-white/10 dark:text-ink-dark" @click="filtersOpen = false" aria-label="Close filters">
+                                <button type="button" class="icon-btn bg-black/5 text-ink dark:bg-white/10 dark:text-ink-dark" x-ref="filtersClose" @click="filtersOpen = false; $refs.filtersTrigger.focus()" aria-label="Close filters">
                                     <svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M6.28 5.22a.75.75 0 0 0-1.06 1.06L8.94 10l-3.72 3.72a.75.75 0 1 0 1.06 1.06L10 11.06l3.72 3.72a.75.75 0 1 0 1.06-1.06L11.06 10l3.72-3.72a.75.75 0 0 0-1.06-1.06L10 8.94 6.28 5.22Z"/></svg>
                                 </button>
                             </div>
@@ -146,6 +146,7 @@
                     <a href="{{ route('recipes.index') }}" class="btn-primary mt-6">See all recipes</a>
                 </div>
             @else
+                <h2 class="sr-only">Recipes</h2>
                 {{-- Skeleton cards while the next results load (shown by the form / pagination clicks). --}}
                 <div class="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" x-show="loading" x-cloak aria-hidden="true">
                     @for ($i = 0; $i < min(8, $recipes->count()); $i++)

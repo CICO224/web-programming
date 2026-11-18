@@ -4,7 +4,7 @@
         <div class="flex h-16 items-center justify-between gap-3 ps-3 pe-2 sm:ps-4">
             <div class="flex min-w-0 items-center gap-6">
                 <!-- Logo -->
-                <a href="{{ route('home') }}" class="focus-ring flex shrink-0 items-center gap-2 rounded-full">
+                <a href="{{ route('home') }}" class="focus-ring flex shrink-0 items-center gap-2 rounded-full" aria-label="{{ config('app.name') }} home">
                     <span class="flex h-9 w-9 items-center justify-center rounded-full bg-ink dark:bg-ink-dark">
                         <x-application-logo class="h-5 w-5 fill-current text-brand-500" />
                     </span>

@@ -3,12 +3,12 @@
     <dl class="grid grid-cols-2 gap-4 xl:grid-cols-4">
         @foreach ($totals as $label => $value)
             <div @class(['p-5', 'panel-dark' => $loop->first, 'card' => ! $loop->first])>
-                <div class="flex items-start justify-between gap-3">
-                    <dt @class(['text-callout font-medium', 'text-white/70' => $loop->first, 'text-ink-secondary dark:text-ink-dark-secondary' => ! $loop->first])>{{ $label }}</dt>
+                <dt @class(['flex items-start justify-between gap-3 text-callout font-medium', 'text-white/70' => $loop->first, 'text-ink-secondary dark:text-ink-dark-secondary' => ! $loop->first])>
+                    {{ $label }}
                     <span @class(['flex h-9 w-9 shrink-0 items-center justify-center rounded-full', 'bg-white text-ink' => $loop->first, 'bg-ink text-white dark:bg-ink-dark dark:text-ink' => ! $loop->first]) aria-hidden="true">
                         <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
                     </span>
-                </div>
+                </dt>
                 <dd @class(['mt-4 text-large-title tracking-tight', 'text-white' => $loop->first, 'text-ink dark:text-ink-dark' => ! $loop->first])>{{ number_format($value) }}</dd>
             </div>
         @endforeach
@@ -60,7 +60,7 @@
                         <div class="flex justify-between gap-4">
                             <span class="min-w-0"><span class="font-medium text-ink dark:text-ink-dark">{{ $review->user->name }}</span> <span class="text-ink-secondary dark:text-ink-dark-secondary">on</span>
                                 <a href="{{ route('recipes.show', $review->recipe) }}" class="text-link">{{ $review->recipe->title }}</a></span>
-                            <span class="shrink-0 text-brand-600 dark:text-brand-400">{{ str_repeat('★', $review->rating) }}<span class="text-ink-tertiary/40 dark:text-ink-dark-tertiary/60">{{ str_repeat('★', 5 - $review->rating) }}</span></span>
+                            <span class="shrink-0 text-brand-700 dark:text-brand-400">{{ str_repeat('★', $review->rating) }}<span class="text-ink-tertiary/40 dark:text-ink-dark-tertiary/60">{{ str_repeat('★', 5 - $review->rating) }}</span></span>
                         </div>
                         @if ($review->comment)
                             <p class="mt-0.5 truncate text-ink-secondary dark:text-ink-dark-secondary">{{ $review->comment }}</p>

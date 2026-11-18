@@ -23,8 +23,10 @@
 
         <button type="submit" class="{{ $variant === 'full' ? $fullClasses : $iconClasses }}"
                 :aria-pressed="favorited.toString()"
-                :aria-label="favorited ? 'Remove from favorites' : 'Save to favorites'"
-                aria-label="{{ $favorited ? 'Remove from favorites' : 'Save to favorites' }}">
+                @if ($variant !== 'full')
+                    :aria-label="favorited ? 'Remove from favorites' : 'Save to favorites'"
+                    aria-label="{{ $favorited ? 'Remove from favorites' : 'Save to favorites' }}"
+                @endif>
             <svg class="h-5 w-5" viewBox="0 0 20 20" stroke-width="1.6"
                  :class="favorited ? 'fill-brand-500 stroke-brand-500' : 'fill-none stroke-ink dark:stroke-ink-dark'"
                  @class(['fill-brand-500 stroke-brand-500' => $favorited, 'fill-none stroke-ink dark:stroke-ink-dark' => ! $favorited])
@@ -34,7 +36,8 @@
             @if ($variant === 'full')
                 <span x-text="favorited ? 'Saved' : 'Save'">{{ $favorited ? 'Saved' : 'Save' }}</span>
                 @if ($count !== null)
-                    <span class="chip-count" x-text="count">{{ $count }}</span>
+                    <span class="chip-count" x-text="count" aria-hidden="true">{{ $count }}</span>
+                    <span class="sr-only">, saved by <span x-text="count">{{ $count }}</span></span>
                 @endif
             @endif
         </button>
@@ -48,7 +51,8 @@
         @if ($variant === 'full')
             <span>Save</span>
             @if ($count !== null)
-                <span class="chip-count">{{ $count }}</span>
+                <span class="chip-count" aria-hidden="true">{{ $count }}</span>
+                <span class="sr-only">, saved by {{ $count }}</span>
             @endif
         @endif
     </a>

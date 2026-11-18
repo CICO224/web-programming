@@ -23,7 +23,7 @@
                 @forelse ($reviews as $review)
                     <tr>
                         <td class="min-w-[14rem] max-w-md">
-                            <span class="text-brand-600 dark:text-brand-400" aria-label="{{ $review->rating }} out of 5 stars">{{ str_repeat('★', $review->rating) }}<span class="text-ink-tertiary/40 dark:text-ink-dark-tertiary/60">{{ str_repeat('★', 5 - $review->rating) }}</span></span>
+                            <span class="text-brand-700 dark:text-brand-400" aria-label="{{ $review->rating }} out of 5 stars">{{ str_repeat('★', $review->rating) }}<span class="text-ink-tertiary/40 dark:text-ink-dark-tertiary/60">{{ str_repeat('★', 5 - $review->rating) }}</span></span>
                             <p class="mt-0.5 !text-ink-secondary dark:!text-ink-dark-secondary">{{ $review->comment ?: '(no comment)' }}</p>
                         </td>
                         <td><a href="{{ route('recipes.show', $review->recipe) }}#reviews" class="text-link">{{ $review->recipe->title }}</a></td>
