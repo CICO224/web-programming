@@ -1,8 +1,8 @@
-{{-- A recipe's photo, or a soft monochrome "plate" placeholder when it has none. --}}
-@props(['recipe'])
+{{-- A recipe's photo (pass loading="eager" for an above-the-fold hero), or a soft monochrome "plate" placeholder when it has none. --}}
+@props(['recipe', 'loading' => 'lazy'])
 
 @if ($recipe->image_url)
-    <img src="{{ $recipe->image_url }}" alt="{{ $recipe->title }}" loading="lazy"
+    <img src="{{ $recipe->image_url }}" alt="{{ $recipe->title }}" loading="{{ $loading }}"
          {{ $attributes->merge(['class' => 'object-cover']) }}>
 @else
     <div {{ $attributes->merge(['class' => 'flex items-center justify-center bg-gradient-to-br from-neutral-100 via-neutral-200 to-neutral-300 text-neutral-400 dark:from-neutral-800 dark:via-neutral-900 dark:to-black dark:text-neutral-600']) }}
