@@ -1,12 +1,12 @@
-<nav x-data="{ open: false }" class="bg-white border-b border-gray-100 print:hidden">
+<nav x-data="{ open: false }" class="sticky top-0 z-30 border-b border-hairline bg-surface-card/70 backdrop-blur-xl dark:border-hairline-dark dark:bg-surface-page-dark/70 print:hidden">
     <!-- Primary Navigation Menu -->
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex justify-between h-16">
             <div class="flex">
                 <!-- Logo -->
-                <a href="{{ route('home') }}" class="shrink-0 flex items-center gap-2">
+                <a href="{{ route('home') }}" class="focus-ring shrink-0 flex items-center gap-2 rounded-control">
                     <x-application-logo class="block h-9 w-auto fill-current text-brand-600" />
-                    <span class="text-lg font-bold text-gray-900">{{ config('app.name') }}</span>
+                    <span class="text-headline text-ink dark:text-ink-dark">{{ config('app.name') }}</span>
                 </a>
 
                 <!-- Navigation Links -->
@@ -34,7 +34,7 @@
             <div class="hidden lg:flex lg:items-center lg:gap-4 lg:ms-6">
                 @auth
                     <a href="{{ route('recipes.create') }}"
-                       class="inline-flex items-center gap-1 rounded-md bg-brand-600 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-brand-700 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2">
+                       class="focus-ring inline-flex items-center gap-1 rounded-full bg-brand-600 px-4 py-2 text-callout font-semibold text-white shadow-card transition duration-250 ease-apple hover:bg-brand-700 active:scale-97">
                         <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10.75 4.75a.75.75 0 0 0-1.5 0v4.5h-4.5a.75.75 0 0 0 0 1.5h4.5v4.5a.75.75 0 0 0 1.5 0v-4.5h4.5a.75.75 0 0 0 0-1.5h-4.5v-4.5Z"/></svg>
                         {{ __('New Recipe') }}
                     </a>
@@ -42,7 +42,7 @@
                     <!-- Settings Dropdown -->
                     <x-dropdown align="right" width="48">
                         <x-slot name="trigger">
-                            <button class="inline-flex items-center px-3 py-2 border border-transparent text-sm leading-4 font-medium rounded-md text-gray-500 bg-white hover:text-gray-700 focus:outline-none transition ease-in-out duration-150">
+                            <button class="focus-ring inline-flex items-center rounded-control px-3 py-2 text-callout font-medium text-ink-secondary transition duration-250 ease-apple hover:text-ink dark:text-ink-dark-secondary dark:hover:text-ink-dark">
                                 <div>{{ Auth::user()->name }}</div>
 
                                 <div class="ms-1">
@@ -67,7 +67,7 @@
                             @endif
 
                             <!-- Authentication -->
-                            <form method="POST" action="{{ route('logout') }}">
+                            <form method="POST" action="{{ route('logout') }}" x-data>
                                 @csrf
 
                                 <x-dropdown-link :href="route('logout')"
@@ -78,14 +78,14 @@
                         </x-slot>
                     </x-dropdown>
                 @else
-                    <a href="{{ route('login') }}" class="text-sm font-medium text-gray-600 hover:text-gray-900">{{ __('Log in') }}</a>
-                    <a href="{{ route('register') }}" class="rounded-md bg-brand-600 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-brand-700">{{ __('Sign up') }}</a>
+                    <a href="{{ route('login') }}" class="focus-ring rounded-control px-2 py-1 text-callout font-medium text-ink-secondary hover:text-ink dark:text-ink-dark-secondary dark:hover:text-ink-dark">{{ __('Log in') }}</a>
+                    <a href="{{ route('register') }}" class="focus-ring rounded-full bg-brand-600 px-4 py-2 text-callout font-semibold text-white shadow-card transition duration-250 ease-apple hover:bg-brand-700 active:scale-97">{{ __('Sign up') }}</a>
                 @endauth
             </div>
 
             <!-- Hamburger -->
             <div class="-me-2 flex items-center lg:hidden">
-                <button @click="open = ! open" aria-label="Menu" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 focus:text-gray-500 transition duration-150 ease-in-out">
+                <button @click="open = ! open" :aria-expanded="open" aria-label="Menu" class="focus-ring inline-flex items-center justify-center rounded-control p-2 text-ink-tertiary transition duration-250 ease-apple hover:bg-black/5 hover:text-ink-secondary dark:text-ink-dark-tertiary dark:hover:bg-white/10">
                     <svg class="h-6 w-6" stroke="currentColor" fill="none" viewBox="0 0 24 24">
                         <path :class="{'hidden': open, 'inline-flex': ! open }" class="inline-flex" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
                         <path :class="{'hidden': ! open, 'inline-flex': open }" class="hidden" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
@@ -95,19 +95,11 @@
         </div>
     </div>
 
-    <!-- Responsive Navigation Menu -->
-    <div :class="{'block': open, 'hidden': ! open}" class="hidden lg:hidden">
+    <!-- Responsive Navigation Menu: items already reachable from the bottom tab
+         bar (Home, Browse, Planner, Shopping, Profile) aren't repeated here. -->
+    <div :class="{'block': open, 'hidden': ! open}" class="hidden border-t border-hairline dark:border-hairline-dark lg:hidden">
         @auth
             <div class="pt-2 pb-3 space-y-1">
-                <x-responsive-nav-link :href="route('recipes.index')" :active="request()->routeIs('recipes.index')">
-                    {{ __('Browse') }}
-                </x-responsive-nav-link>
-                <x-responsive-nav-link :href="route('planner.index')" :active="request()->routeIs('planner.*')">
-                    {{ __('Meal Planner') }}
-                </x-responsive-nav-link>
-                <x-responsive-nav-link :href="route('shopping-list.index')" :active="request()->routeIs('shopping-list.*')">
-                    {{ __('Shopping List') }}
-                </x-responsive-nav-link>
                 <x-responsive-nav-link :href="route('favorites.index')" :active="request()->routeIs('favorites.index')">
                     {{ __('Favorites') }}
                 </x-responsive-nav-link>
@@ -120,10 +112,10 @@
             </div>
 
             <!-- Responsive Settings Options -->
-            <div class="pt-4 pb-1 border-t border-gray-200">
+            <div class="pt-4 pb-1 border-t border-hairline dark:border-hairline-dark">
                 <div class="px-4">
-                    <div class="font-medium text-base text-gray-800">{{ Auth::user()->name }}</div>
-                    <div class="font-medium text-sm text-gray-500">{{ Auth::user()->email }}</div>
+                    <div class="text-body font-medium text-ink dark:text-ink-dark">{{ Auth::user()->name }}</div>
+                    <div class="text-footnote text-ink-secondary dark:text-ink-dark-secondary">{{ Auth::user()->email }}</div>
                 </div>
 
                 <div class="mt-3 space-y-1">
@@ -140,7 +132,7 @@
                     @endif
 
                     <!-- Authentication -->
-                    <form method="POST" action="{{ route('logout') }}">
+                    <form method="POST" action="{{ route('logout') }}" x-data>
                         @csrf
 
                         <x-responsive-nav-link :href="route('logout')"
@@ -152,7 +144,6 @@
             </div>
         @else
             <div class="pt-2 pb-3 space-y-1">
-                <x-responsive-nav-link :href="route('recipes.index')" :active="request()->routeIs('recipes.index')">{{ __('Browse') }}</x-responsive-nav-link>
                 <x-responsive-nav-link :href="route('login')">{{ __('Log in') }}</x-responsive-nav-link>
                 <x-responsive-nav-link :href="route('register')">{{ __('Sign up') }}</x-responsive-nav-link>
             </div>

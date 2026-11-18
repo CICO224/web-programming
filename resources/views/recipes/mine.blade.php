@@ -3,7 +3,7 @@
 
     <x-slot name="header">
         <div class="flex items-center justify-between gap-4">
-            <h2 class="font-semibold text-xl text-gray-800 leading-tight">My recipes</h2>
+            <h2 class="text-large-title text-ink dark:text-ink-dark">My recipes</h2>
             <a href="{{ route('recipes.create') }}"
                class="rounded-md bg-brand-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-brand-700">+ New recipe</a>
         </div>

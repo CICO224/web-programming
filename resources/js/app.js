@@ -3,6 +3,15 @@ import './bootstrap';
 import Alpine from 'alpinejs';
 
 /*
+ * Dark mode: follows the OS setting (Tailwind's `class` strategy driven by
+ * `prefers-color-scheme`, kept live if the OS setting changes mid-session).
+ */
+const media = window.matchMedia('(prefers-color-scheme: dark)');
+const syncTheme = () => document.documentElement.classList.toggle('dark', media.matches);
+syncTheme();
+media.addEventListener('change', syncTheme);
+
+/*
  * Friendly amounts: 0.5 -> "½", (3, "clove") -> "3 cloves".
  * Same rules as app/Support/Quantity.php; keep the two in sync.
  */
@@ -186,6 +195,30 @@ Alpine.data('ingredientTags', (initial) => ({
     },
     removeLastIfEmpty() {
         if (this.draft === '') this.tags.pop();
+    },
+}));
+
+/*
+ * Toast center: floating, auto-dismissing messages at the top of the page.
+ * Seeded with the request's flash message (if any); other code can raise
+ * one at any time with window.dispatchEvent(new CustomEvent('toast', {
+ * detail: { type: 'success' | 'error', message: '...' } })).
+ */
+let toastKey = 0;
+
+Alpine.data('toastCenter', (initial = []) => ({
+    toasts: initial.map((toast) => ({ key: ++toastKey, ...toast })),
+
+    init() {
+        window.addEventListener('toast', (event) => this.push(event.detail));
+    },
+    push({ type = 'success', message }) {
+        const toast = { key: ++toastKey, type, message };
+        this.toasts.push(toast);
+        setTimeout(() => this.dismiss(toast.key), type === 'error' ? 8000 : 5000);
+    },
+    dismiss(key) {
+        this.toasts = this.toasts.filter((toast) => toast.key !== key);
     },
 }));
 

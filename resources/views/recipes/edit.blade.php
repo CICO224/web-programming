@@ -2,7 +2,7 @@
     <x-slot name="title">Edit {{ $recipe->title }}</x-slot>
 
     <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">Edit recipe</h2>
+        <h2 class="text-large-title text-ink dark:text-ink-dark">Edit recipe</h2>
     </x-slot>
 
     <div class="py-8">

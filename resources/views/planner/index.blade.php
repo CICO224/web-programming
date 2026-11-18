@@ -3,7 +3,7 @@
 
     <x-slot name="header">
         <div class="flex flex-wrap items-center justify-between gap-4">
-            <h2 class="font-semibold text-xl text-gray-800 leading-tight">Meal planner</h2>
+            <h2 class="text-large-title text-ink dark:text-ink-dark">Meal planner</h2>
             <x-week-switcher route="planner.index" :week-start="$weekStart" :label="$weekLabel" />
         </div>
     </x-slot>

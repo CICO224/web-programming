@@ -17,7 +17,7 @@
 
     <x-slot name="header">
         <div class="flex flex-wrap items-center justify-between gap-4">
-            <h2 class="flex items-center gap-2 font-semibold text-xl text-gray-800 leading-tight">
+            <h2 class="flex items-center gap-2 text-large-title text-ink dark:text-ink-dark">
                 <span class="rounded bg-gray-900 px-2 py-0.5 text-xs font-bold uppercase tracking-wide text-white">Admin</span>
                 {{ $title }}
             </h2>

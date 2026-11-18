@@ -2,7 +2,7 @@
     <x-slot name="title">My favorites</x-slot>
 
     <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">My favorites</h2>
+        <h2 class="text-large-title text-ink dark:text-ink-dark">My favorites</h2>
     </x-slot>
 
     <div class="py-8">
