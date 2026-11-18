@@ -103,6 +103,24 @@ class SecurityHeadersTest extends TestCase
         $this->assertStringNotContainsString("'unsafe-inline'", $matches[0]);
     }
 
+    public function test_csp_does_not_allow_the_unused_bunny_fonts_host(): void
+    {
+        $csp = (string) $this->get('/')->headers->get('Content-Security-Policy');
+
+        $this->assertStringNotContainsString('fonts.bunny.net', $csp);
+        $this->assertStringContainsString("style-src 'self' 'unsafe-inline';", $csp);
+        $this->assertStringContainsString("font-src 'self';", $csp);
+    }
+
+    public function test_upgrade_insecure_requests_is_only_sent_in_production(): void
+    {
+        $this->assertStringNotContainsString('upgrade-insecure-requests', (string) $this->get('/')->headers->get('Content-Security-Policy'));
+
+        $this->app['env'] = 'production';
+
+        $this->assertStringContainsString('upgrade-insecure-requests', (string) $this->get('/')->headers->get('Content-Security-Policy'));
+    }
+
     private function extractNonce($response): string
     {
         preg_match("/'nonce-([^']+)'/", $response->headers->get('Content-Security-Policy'), $matches);

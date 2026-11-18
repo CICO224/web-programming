@@ -19,7 +19,7 @@ class SecurityHeaders
 
         $response = $next($request);
 
-        $response->headers->set('Content-Security-Policy', implode('; ', [
+        $csp = [
             "default-src 'self'",
             // Alpine evaluates x-data/@click expressions via eval(), so script-src needs
             // 'unsafe-eval'. Everything else loads from Vite (same-origin) under this nonce;
@@ -28,15 +28,23 @@ class SecurityHeaders
             // A handful of Blade views still render a static inline style="" (progress bar
             // width, modal/dropdown default-hidden state) computed per request, so it can't
             // carry this nonce; 'unsafe-inline' covers only style-src, not script-src.
-            "style-src 'self' 'unsafe-inline' https://fonts.bunny.net",
-            "font-src 'self' https://fonts.bunny.net",
+            // Inter is self-hosted (bundled by Vite), so no external style/font hosts are needed.
+            "style-src 'self' 'unsafe-inline'",
+            "font-src 'self'",
             "img-src 'self' data:",
             "connect-src 'self'",
             "frame-ancestors 'none'",
             "base-uri 'self'",
             "form-action 'self'",
             "object-src 'none'",
-        ]));
+        ];
+
+        // Production only: plain-http dev (e.g. http://localhost) would break if assets were upgraded to https.
+        if (app()->isProduction()) {
+            $csp[] = 'upgrade-insecure-requests';
+        }
+
+        $response->headers->set('Content-Security-Policy', implode('; ', $csp));
 
         $response->headers->set('X-Content-Type-Options', 'nosniff');
         $response->headers->set('X-Frame-Options', 'DENY');
