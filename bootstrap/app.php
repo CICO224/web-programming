@@ -21,9 +21,9 @@ return Application::configure(basePath: dirname(__DIR__))
             'admin' => EnsureUserIsAdmin::class,
         ]);
 
-        $middleware->web(append: [
-            SecurityHeaders::class,
-        ]);
+        // Global (not just the web group) so it also covers 404s, /up, auth redirects and 429s,
+        // which short-circuit before the web group's middleware ever runs.
+        $middleware->append(SecurityHeaders::class);
     })
     ->withExceptions(function (Exceptions $exceptions) {
         //
