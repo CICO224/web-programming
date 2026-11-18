@@ -9,7 +9,7 @@
         "php": "^8.2",
         "barryvdh/laravel-dompdf": "^3.1",
         "fakerphp/faker": "^1.23",
-        "laravel/framework": "^11.31",
+        "laravel/framework": "^12.71",
         "laravel/tinker": "^2.9"
     },
     "require-dev": {
@@ -63,11 +63,6 @@
         "optimize-autoloader": true,
         "preferred-install": "dist",
         "sort-packages": true,
-        "policy": {
-            "advisories": {
-                "ignore": ["laravel/framework"]
-            }
-        },
         "allow-plugins": {
             "pestphp/pest-plugin": true,
             "php-http/discovery": true
