@@ -43,8 +43,9 @@ class SecurityHeaders
         $response->headers->set('Referrer-Policy', 'strict-origin-when-cross-origin');
         $response->headers->set('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
 
+        // PHP itself is silenced via expose_php=Off in docker/php.ini. Do NOT call header_remove():
+        // it throws "headers already sent" (a 500) if anything has been echoed before this point.
         $response->headers->remove('X-Powered-By');
-        header_remove('X-Powered-By');
 
         if (app()->isProduction()) {
             $response->headers->set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
