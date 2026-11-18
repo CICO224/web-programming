@@ -45,14 +45,22 @@ class AdminPanelTest extends TestCase
             ->assertSee('data-chart', false);
     }
 
+    /** The admin's password was just re-confirmed, as the "admin" test user's password is always 'password' (see UserFactory). */
+    private function withConfirmedPassword(): static
+    {
+        $this->withSession(['auth.password_confirmed_at' => time()]);
+
+        return $this;
+    }
+
     public function test_admin_can_change_roles_but_not_their_own(): void
     {
         $user = User::factory()->create();
 
-        $this->actingAs($this->admin)->patch(route('admin.users.role', $user), ['role' => 'admin']);
+        $this->actingAs($this->admin)->withConfirmedPassword()->patch(route('admin.users.role', $user), ['role' => 'admin']);
         $this->assertSame(Role::Admin, $user->fresh()->role);
 
-        $this->actingAs($this->admin)->patch(route('admin.users.role', $this->admin), ['role' => 'user'])
+        $this->actingAs($this->admin)->withConfirmedPassword()->patch(route('admin.users.role', $this->admin), ['role' => 'user'])
             ->assertSessionHas('error');
         $this->assertSame(Role::Admin, $this->admin->fresh()->role);
     }
@@ -62,13 +70,26 @@ class AdminPanelTest extends TestCase
         $user = User::factory()->create();
         $recipe = Recipe::factory()->for($user)->create();
 
-        $this->actingAs($this->admin)->delete(route('admin.users.destroy', $user));
+        $this->actingAs($this->admin)->withConfirmedPassword()->delete(route('admin.users.destroy', $user));
 
         $this->assertModelMissing($user);
         $this->assertModelMissing($recipe);
 
-        $this->actingAs($this->admin)->delete(route('admin.users.destroy', $this->admin))->assertSessionHas('error');
+        $this->actingAs($this->admin)->withConfirmedPassword()->delete(route('admin.users.destroy', $this->admin))->assertSessionHas('error');
         $this->assertModelExists($this->admin);
+    }
+
+    public function test_role_change_and_user_delete_require_a_recently_confirmed_password(): void
+    {
+        $user = User::factory()->create();
+
+        $this->actingAs($this->admin)->patch(route('admin.users.role', $user), ['role' => 'admin'])
+            ->assertRedirect(route('password.confirm'));
+        $this->assertSame(Role::User, $user->fresh()->role);
+
+        $this->actingAs($this->admin)->delete(route('admin.users.destroy', $user))
+            ->assertRedirect(route('password.confirm'));
+        $this->assertModelExists($user);
     }
 
     public function test_admin_can_manage_categories(): void
