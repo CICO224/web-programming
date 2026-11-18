@@ -9,19 +9,21 @@
     <meta charset="utf-8">
     <title>Shopping list {{ $weekLabel }}</title>
     <style>
-        body { font-family: 'DejaVu Sans', sans-serif; font-size: 11px; color: #111827; }
-        h1 { font-size: 20px; margin: 0; color: #c2410c; }
-        .sub { color: #6b7280; margin: 4px 0 18px; }
-        table { width: 100%; border-collapse: collapse; }
-        td { padding: 7px 4px; border-bottom: 1px solid #e5e7eb; vertical-align: top; }
-        .box { width: 14px; }
-        .box span { display: inline-block; width: 10px; height: 10px; border: 1px solid #9ca3af; }
-        .name { font-weight: bold; }
-        .for { color: #6b7280; font-size: 9px; font-weight: normal; }
-        .amount { text-align: right; white-space: nowrap; font-weight: bold; width: 90px; }
-        .done td { color: #9ca3af; }
+        @page { margin: 40px 44px; }
+        body { font-family: 'DejaVu Sans', Helvetica, Arial, sans-serif; font-size: 11px; color: #1d1d1f; }
+        h1 { font-size: 24px; margin: 0; color: #000000; font-weight: bold; }
+        .sub { color: #6e6e73; margin: 6px 0 20px; font-size: 11px; }
+        table { width: 100%; border-collapse: collapse; border-top: 2px solid #000000; }
+        td { padding: 9px 4px; border-bottom: 1px solid #d2d2d7; vertical-align: top; }
+        .box { width: 18px; }
+        .box span { display: block; width: 12px; height: 12px; border: 1px solid #1d1d1f; text-align: center; font-size: 10px; line-height: 12px; color: #ffffff; }
+        .done .box span { background: #000000; }
+        .name { font-weight: bold; font-size: 12px; color: #000000; }
+        .for { color: #6e6e73; font-size: 9px; font-weight: normal; margin-top: 2px; }
+        .amount { text-align: right; white-space: nowrap; font-weight: bold; width: 90px; color: #000000; }
+        .done td, .done .name, .done .amount, .done .for { color: #a1a1a6; }
         .done .name { text-decoration: line-through; }
-        .footer { margin-top: 18px; color: #9ca3af; font-size: 9px; }
+        .footer { margin-top: 20px; color: #86868b; font-size: 9px; }
     </style>
 </head>
 <body>
