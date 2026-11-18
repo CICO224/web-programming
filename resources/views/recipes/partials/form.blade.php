@@ -186,7 +186,7 @@
                                         @pointerdown="startDrag('ingredients', index, $event)">
                                     <svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path d="M7 4a1.25 1.25 0 1 1-2.5 0A1.25 1.25 0 0 1 7 4Zm0 6a1.25 1.25 0 1 1-2.5 0A1.25 1.25 0 0 1 7 10Zm-1.25 7.25a1.25 1.25 0 1 0 0-2.5 1.25 1.25 0 0 0 0 2.5ZM15.5 4A1.25 1.25 0 1 1 13 4a1.25 1.25 0 0 1 2.5 0Zm-1.25 7.25a1.25 1.25 0 1 0 0-2.5 1.25 1.25 0 0 0 0 2.5ZM15.5 16a1.25 1.25 0 1 1-2.5 0 1.25 1.25 0 0 1 2.5 0Z"/></svg>
                                 </button>
-                                <div class="grid min-w-0 flex-1 grid-cols-[5rem_minmax(0,1fr)] gap-2 md:grid-cols-[minmax(0,1.5fr)_4.5rem_11.5rem_minmax(0,1fr)]">
+                                <div class="grid min-w-0 basis-full grid-cols-[5rem_minmax(0,1fr)] gap-2 md:flex-1 md:basis-0 md:grid-cols-[minmax(0,1.5fr)_4.5rem_11.5rem_minmax(0,1fr)]">
                                     <div class="col-span-2 md:col-span-1">
                                         <label class="sr-only" :for="'ing-name-' + index" x-text="'Ingredient ' + (index + 1)"></label>
                                         <input type="text" :id="'ing-name-' + index" :name="`ingredients[${index}][name]`" x-model="row.name"
