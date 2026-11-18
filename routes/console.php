@@ -52,6 +52,16 @@ Artisan::command('mealmate:seed-demo', function () {
         return;
     }
 
+    if ($this->getLaravel()->isProduction()) {
+        $demoPassword = config('app.demo_password');
+
+        if (blank($demoPassword) || strlen($demoPassword) < 12) {
+            $this->error('DEMO_PASSWORD must be set to a private value of at least 12 characters before seeding demo data in production.');
+
+            return 1;
+        }
+    }
+
     $this->call('db:seed', ['--class' => DatabaseSeeder::class, '--force' => true]);
     $this->info('Demo data added. Log in as admin@mealmate.test with the DEMO_PASSWORD you set.');
 })->purpose('Add the demo data to an empty database');

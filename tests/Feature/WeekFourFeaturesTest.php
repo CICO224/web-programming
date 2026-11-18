@@ -115,4 +115,26 @@ class WeekFourFeaturesTest extends TestCase
         $this->post(route('login'), ['email' => 'user@mealmate.test', 'password' => 'secret-demo']);
         $this->assertAuthenticated();
     }
+
+    public function test_seed_demo_refuses_a_weak_or_missing_demo_password_in_production(): void
+    {
+        $this->app['env'] = 'production';
+        config(['app.demo_password' => 'password']);
+
+        $this->artisan('mealmate:seed-demo')->assertFailed();
+        $this->assertSame(0, User::count());
+
+        config(['app.demo_password' => '']);
+        $this->artisan('mealmate:seed-demo')->assertFailed();
+        $this->assertSame(0, User::count());
+    }
+
+    public function test_seed_demo_runs_in_production_with_a_strong_demo_password(): void
+    {
+        $this->app['env'] = 'production';
+        config(['app.demo_password' => 'a-strong-private-password']);
+
+        $this->artisan('mealmate:seed-demo')->assertSuccessful();
+        $this->assertNotNull(User::where('email', 'admin@mealmate.test')->first());
+    }
 }
