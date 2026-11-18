@@ -110,6 +110,67 @@
     .text-link {
         @apply focus-ring rounded-control font-semibold text-brand-600 hover:text-brand-700 dark:text-brand-400 dark:hover:text-brand-300;
     }
+
+    /* ---- Forms (settings-style) ---- */
+    /* Text inputs, selects and textareas (10px radius, not pills, so multi-line fits). */
+    .field {
+        @apply block w-full rounded-control border-0 bg-white px-3.5 py-2.5 text-body text-ink shadow-none ring-1 ring-inset ring-black/10 placeholder:text-ink-tertiary focus:ring-2 focus:ring-inset focus:ring-brand-500 disabled:opacity-50 dark:bg-white/[.06] dark:text-ink-dark dark:ring-white/15 dark:placeholder:text-ink-dark-tertiary;
+    }
+    .field-label {
+        @apply mb-1.5 block text-footnote font-semibold text-ink-secondary dark:text-ink-dark-secondary;
+    }
+    .field-error {
+        @apply mt-1.5 space-y-1 text-footnote text-red-600 dark:text-red-400;
+    }
+    /* Grouped inset list (iOS Settings): rows separated by hairlines inside one card. */
+    .group-inset {
+        @apply card divide-y divide-hairline overflow-hidden p-0 dark:divide-hairline-dark;
+    }
+    .group-row {
+        @apply flex min-h-[52px] items-center gap-3 px-4 py-3;
+    }
+    /* Caption above a group or section, small caps. */
+    .group-caption {
+        @apply mb-2 px-1 text-footnote font-semibold uppercase tracking-[.12em] text-ink-tertiary dark:text-ink-dark-tertiary;
+    }
+    /* Checkbox / radio in the monochrome style (black when checked). */
+    .check {
+        @apply h-5 w-5 rounded-[6px] border-0 bg-white text-ink ring-1 ring-inset ring-black/20 focus:ring-2 focus:ring-brand-500 focus:ring-offset-0 dark:bg-white/[.06] dark:text-ink-dark dark:ring-white/25 dark:checked:bg-ink-dark;
+    }
+
+    /* ---- Sheets ---- */
+    /* Bottom sheet on phones, centred card on larger screens. Pair with .sheet-backdrop. */
+    .sheet {
+        @apply w-full rounded-t-sheet bg-surface-card shadow-sheet dark:bg-surface-card-dark dark:ring-1 dark:ring-hairline-dark sm:rounded-sheet;
+    }
+    .sheet-backdrop {
+        @apply bg-black/40 backdrop-blur-sm;
+    }
+
+    /* ---- Tables (admin) ---- */
+    .table-clean {
+        @apply min-w-full divide-y divide-hairline text-callout dark:divide-hairline-dark;
+    }
+    .table-clean th {
+        @apply px-4 py-3 text-left text-footnote font-semibold uppercase tracking-[.08em] text-ink-tertiary dark:text-ink-dark-tertiary;
+    }
+    .table-clean td {
+        @apply px-4 py-3 text-ink dark:text-ink-dark;
+    }
+    .table-clean tbody {
+        @apply divide-y divide-hairline dark:divide-hairline-dark;
+    }
+
+    /* Status badges. */
+    .badge {
+        @apply inline-flex items-center rounded-full bg-black/[.05] px-2.5 py-0.5 text-footnote font-medium text-ink-secondary dark:bg-white/[.08] dark:text-ink-dark-secondary;
+    }
+    .badge-ink {
+        @apply badge bg-ink text-white dark:bg-ink-dark dark:text-ink;
+    }
+    .badge-brand {
+        @apply badge bg-brand-500/10 text-brand-700 dark:bg-brand-500/15 dark:text-brand-300;
+    }
 }
 
 @layer utilities {
