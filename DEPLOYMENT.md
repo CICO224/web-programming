@@ -60,7 +60,20 @@ QUEUE_CONNECTION=sync
 
 SEED_DEMO_DATA=true
 DEMO_PASSWORD=<a private password for the demo accounts>
+
+TRUSTED_PROXIES=*
 ```
+
+- `TRUSTED_PROXIES` controls which proxy is allowed to tell Laravel the visitor's real IP
+  (used for HTTPS detection and the per-IP rate limits in SEC-04). Railway doesn't publish a
+  fixed IP/CIDR for its edge, and has said it isn't guaranteed stable, so there's no safe fixed
+  value to put here. `*` matches what the app trusted before this was configurable, works
+  reliably, but means a request can hand Laravel any IP it likes via `X-Forwarded-For` — on
+  Railway that's an accepted platform limitation, not a fix. Leaving the variable unset trusts
+  no proxy, which is safe but makes every visitor behind Railway's edge share one rate-limit
+  bucket (its edge IP), so anonymous endpoints like `/register` could lock each other out.
+  If Railway later publishes a fixed range, or you move to a host that does, set that
+  instead of `*`.
 
 - `${{MySQL.MYSQL_URL}}` is filled in by Railway from the MySQL service. If your database
   service has a different name, use that name instead of `MySQL`.
