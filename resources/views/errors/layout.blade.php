@@ -2,6 +2,13 @@
     Friendly error page. It doesn't use the database, the menu or the
     built CSS, so it still works when the error came from one of those.
 --}}
+@php
+    // Previous page, unless it is this very page (reload loop) - then go home.
+    $backUrl = url()->previous();
+    if ($backUrl === url()->current() || $backUrl === request()->fullUrl()) {
+        $backUrl = url('/');
+    }
+@endphp
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -9,7 +16,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ $code }} · {{ config('app.name', 'MealMate') }}</title>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-    <style>
+    <style nonce="{{ \Illuminate\Support\Facades\Vite::cspNonce() }}">
         body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px;
                font-family: Figtree, ui-sans-serif, system-ui, sans-serif; color: #111827;
                background: linear-gradient(135deg, #fff7ed, #fffbeb 50%, #f3f4f6); box-sizing: border-box; }
@@ -33,7 +40,7 @@
         <p>{{ $message }}</p>
         <div class="actions">
             <a href="/" class="primary">Go to the home page</a>
-            <a href="javascript:history.back()" class="secondary">Go back</a>
+            <a href="{{ $backUrl }}" class="secondary">Go back</a>
         </div>
     </main>
 </body>
