@@ -60,7 +60,7 @@ The shared `ingredients` table is what makes the shopping list work: every recip
 
 ## Run it on your computer
 
-You need PHP 8.2–8.4, Composer, Node.js and MySQL (for example Laravel Herd + XAMPP).
+You need PHP 8.4 or newer, Composer, Node.js and MySQL (for example Laravel Herd + XAMPP).
 
 ```bash
 composer install
