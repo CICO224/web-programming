@@ -76,7 +76,7 @@
 
     /* Chips (categories, filters). */
     .chip {
-        @apply glass focus-ring inline-flex min-h-[40px] shrink-0 items-center gap-2 rounded-full px-4 text-callout font-medium text-ink transition duration-250 ease-apple hover:bg-white dark:text-ink-dark dark:hover:bg-white/10;
+        @apply glass focus-ring inline-flex min-h-[40px] shrink-0 items-center gap-2 rounded-full px-4 text-callout font-medium text-ink transition duration-250 ease-apple hover:bg-white active:scale-97 dark:text-ink-dark dark:hover:bg-white/10;
     }
     .chip-count {
         @apply inline-flex h-6 min-w-[1.5rem] items-center justify-center rounded-full bg-ink px-1.5 text-footnote font-semibold text-white dark:bg-ink-dark dark:text-ink;
@@ -87,7 +87,7 @@
         @apply inline-flex items-center gap-1 rounded-full bg-black/[.05] p-1 dark:bg-white/[.08];
     }
     .segment {
-        @apply focus-ring inline-flex min-h-[36px] cursor-pointer items-center whitespace-nowrap rounded-full px-4 text-callout font-medium text-ink-secondary transition duration-250 ease-apple hover:text-ink dark:text-ink-dark-secondary dark:hover:text-ink-dark;
+        @apply focus-ring inline-flex min-h-[36px] cursor-pointer items-center whitespace-nowrap rounded-full px-4 text-callout font-medium text-ink-secondary transition duration-250 ease-apple hover:text-ink active:scale-97 dark:text-ink-dark-secondary dark:hover:text-ink-dark;
     }
     .segment-active {
         @apply bg-surface-card text-ink shadow-card dark:bg-surface-raised-dark dark:text-ink-dark;
@@ -197,6 +197,36 @@
     }
 }
 
+/*
+ * Motion (FE-13): short, ease-out, never over 300 ms.
+ * Page changes cross-fade with the View Transitions API where supported
+ * (other browsers simply navigate); the floating bars stay put.
+ */
+@view-transition {
+    navigation: auto;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation-duration: 250ms;
+    animation-timing-function: cubic-bezier(.25, .1, .25, 1);
+}
+#top-bar {
+    view-transition-name: top-bar;
+}
+nav[aria-label="Primary"] {
+    view-transition-name: tab-bar;
+}
+
+/* Sheets slide up a little as they appear. */
+@keyframes sheet-in {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+}
+.sheet {
+    animation: sheet-in 250ms cubic-bezier(.25, .1, .25, 1);
+}
 /* Respect the user's OS-level motion setting everywhere. */
 @media (prefers-reduced-motion: reduce) {
     *,
@@ -206,5 +236,9 @@
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
+    }
+
+    @view-transition {
+        navigation: none;
     }
 }

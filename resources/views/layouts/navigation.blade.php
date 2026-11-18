@@ -1,5 +1,5 @@
 {{-- Floating glass navigation bar. Active page = solid black pill; orange only for "New Recipe". --}}
-<nav x-data="{ open: false }" @keydown.escape.window="open = false" class="sticky top-0 z-30 px-3 pt-3 sm:px-4 print:hidden">
+<nav id="top-bar" aria-label="Main" x-data="{ open: false }" @keydown.escape.window="open = false" class="sticky top-0 z-30 px-3 pt-3 sm:px-4 print:hidden">
     <div class="glass mx-auto max-w-7xl rounded-full shadow-float">
         <div class="flex h-16 items-center justify-between gap-3 ps-3 pe-2 sm:ps-4">
             <div class="flex min-w-0 items-center gap-6">
