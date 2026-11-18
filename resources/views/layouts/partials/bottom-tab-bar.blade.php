@@ -4,10 +4,16 @@
     $tabs = [
         ['route' => 'home', 'active' => request()->routeIs('home'), 'label' => 'Home', 'icon' => 'home'],
         ['route' => 'recipes.index', 'active' => request()->routeIs('recipes.*') && ! request()->routeIs('recipes.mine'), 'label' => 'Browse', 'icon' => 'browse'],
-        ['route' => 'planner.index', 'active' => request()->routeIs('planner.*'), 'label' => 'Planner', 'icon' => 'planner'],
-        ['route' => 'shopping-list.index', 'active' => request()->routeIs('shopping-list.*'), 'label' => 'Shopping', 'icon' => 'shopping'],
-        ['route' => auth()->check() ? 'profile.edit' : 'login', 'active' => request()->routeIs('profile.edit') || request()->routeIs('login'), 'label' => 'Profile', 'icon' => 'profile'],
     ];
+
+    // Planner and Shopping need an account; guests would just bounce to login.
+    if (auth()->check()) {
+        $tabs[] = ['route' => 'planner.index', 'active' => request()->routeIs('planner.*'), 'label' => 'Planner', 'icon' => 'planner'];
+        $tabs[] = ['route' => 'shopping-list.index', 'active' => request()->routeIs('shopping-list.*'), 'label' => 'Shopping', 'icon' => 'shopping'];
+        $tabs[] = ['route' => 'profile.edit', 'active' => request()->routeIs('profile.edit'), 'label' => 'Profile', 'icon' => 'profile'];
+    } else {
+        $tabs[] = ['route' => 'login', 'active' => request()->routeIs('login'), 'label' => 'Log in', 'icon' => 'profile'];
+    }
 @endphp
 
 <nav aria-label="Primary" class="fixed inset-x-0 bottom-0 z-30 border-t border-hairline bg-surface-card/80 backdrop-blur-xl pb-[env(safe-area-inset-bottom)] dark:border-hairline-dark dark:bg-surface-page-dark/80 print:hidden lg:hidden">
