@@ -42,7 +42,7 @@
                         <td class="whitespace-nowrap px-4 py-3 text-right">
                             <a href="{{ route('recipes.edit', $recipe) }}" class="font-medium text-gray-700 hover:text-gray-900">Edit</a>
                             <form method="POST" action="{{ route('admin.recipes.destroy', $recipe) }}" class="ml-3 inline"
-                                  onsubmit="return confirm(@js("Delete \"{$recipe->title}\"?"))">
+                                  @submit="if (!confirm(@js("Delete \"{$recipe->title}\"?"))) $event.preventDefault()">
                                 @csrf
                                 @method('DELETE')
                                 <button type="submit" class="font-medium text-red-600 hover:text-red-700">Delete</button>

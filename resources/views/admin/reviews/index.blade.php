@@ -31,7 +31,7 @@
                         <td class="px-4 py-3 text-gray-600">{{ $review->user->name }}</td>
                         <td class="whitespace-nowrap px-4 py-3 text-gray-600">{{ $review->created_at->format('j M Y') }}</td>
                         <td class="px-4 py-3 text-right">
-                            <form method="POST" action="{{ route('admin.reviews.destroy', $review) }}" onsubmit="return confirm('Delete this review?')">
+                            <form method="POST" action="{{ route('admin.reviews.destroy', $review) }}" @submit="if (!confirm('Delete this review?')) $event.preventDefault()">
                                 @csrf
                                 @method('DELETE')
                                 <button type="submit" class="font-medium text-red-600 hover:text-red-700">Delete</button>

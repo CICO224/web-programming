@@ -37,7 +37,7 @@
                                     @csrf
                                     @method('PATCH')
                                     <label class="sr-only" for="role-{{ $user->id }}">Role for {{ $user->name }}</label>
-                                    <select id="role-{{ $user->id }}" name="role" onchange="this.form.submit()"
+                                    <select id="role-{{ $user->id }}" name="role" @change="$el.form.submit()"
                                             class="rounded-md border-gray-300 py-1 text-sm focus:border-brand-500 focus:ring-brand-500">
                                         @foreach (\App\Enums\Role::cases() as $role)
                                             <option value="{{ $role->value }}" @selected($user->role === $role)>{{ $role->label() }}</option>
@@ -49,7 +49,7 @@
                         <td class="px-4 py-3 text-right">
                             @unless ($isMe)
                                 <form method="POST" action="{{ route('admin.users.destroy', $user) }}"
-                                      onsubmit="return confirm(@js("Delete {$user->name}? Their {$user->recipes_count} recipes, reviews and meal plans will be deleted too."))">
+                                      @submit="if (!confirm(@js("Delete {$user->name}? Their {$user->recipes_count} recipes, reviews and meal plans will be deleted too."))) $event.preventDefault()">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit" class="font-medium text-red-600 hover:text-red-700">Delete</button>

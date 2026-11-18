@@ -29,7 +29,7 @@
                         </button>
                     </form>
                     @if ($mealCount)
-                        <form method="POST" action="{{ route('planner.clear') }}" onsubmit="return confirm('Remove every meal from this week?')">
+                        <form method="POST" action="{{ route('planner.clear') }}" @submit="if (!confirm('Remove every meal from this week?')) $event.preventDefault()">
                             @csrf
                             <input type="hidden" name="week" value="{{ $weekStart->toDateString() }}">
                             <button type="submit" class="rounded-md border border-gray-300 bg-white px-3 py-2 text-sm font-medium text-red-600 hover:bg-red-50">

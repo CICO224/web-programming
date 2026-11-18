@@ -51,7 +51,7 @@
                                     @endforeach
                                 </select>
                                 <button type="submit" class="font-medium text-brand-700"
-                                        onclick="return confirm(@js("Merge \"{$ingredient->name}\" into the chosen ingredient? \"{$ingredient->name}\" will be removed."))">Merge</button>
+                                        @click="if (!confirm(@js("Merge \"{$ingredient->name}\" into the chosen ingredient? \"{$ingredient->name}\" will be removed."))) $event.preventDefault()">Merge</button>
                                 <button type="button" @click="mode = null" class="text-gray-500">Cancel</button>
                             </form>
 

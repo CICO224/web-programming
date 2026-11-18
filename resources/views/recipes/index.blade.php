@@ -25,7 +25,7 @@
 
                 <div class="lg:col-span-2">
                     <label for="category" class="sr-only">Category</label>
-                    <select id="category" name="category" class="{{ $selectClass }}" onchange="this.form.submit()">
+                    <select id="category" name="category" class="{{ $selectClass }}" @change="$el.form.submit()">
                         <option value="">All categories</option>
                         @foreach ($categories as $category)
                             <option value="{{ $category->slug }}" @selected($filters['category'] === $category->slug)>{{ $category->name }}</option>
@@ -35,7 +35,7 @@
 
                 <div class="lg:col-span-2">
                     <label for="difficulty" class="sr-only">Difficulty</label>
-                    <select id="difficulty" name="difficulty" class="{{ $selectClass }}" onchange="this.form.submit()">
+                    <select id="difficulty" name="difficulty" class="{{ $selectClass }}" @change="$el.form.submit()">
                         <option value="">Any difficulty</option>
                         @foreach ($difficulties as $difficulty)
                             <option value="{{ $difficulty->value }}" @selected($filters['difficulty'] === $difficulty->value)>{{ $difficulty->label() }}</option>
@@ -45,7 +45,7 @@
 
                 <div class="lg:col-span-2">
                     <label for="max_time" class="sr-only">Total time</label>
-                    <select id="max_time" name="max_time" class="{{ $selectClass }}" onchange="this.form.submit()">
+                    <select id="max_time" name="max_time" class="{{ $selectClass }}" @change="$el.form.submit()">
                         <option value="">Any time</option>
                         @foreach ([15 => '15 min or less', 30 => '30 min or less', 60 => '1 hour or less'] as $minutes => $label)
                             <option value="{{ $minutes }}" @selected($filters['max_time'] === $minutes)>{{ $label }}</option>
@@ -55,7 +55,7 @@
 
                 <div class="lg:col-span-2">
                     <label for="sort" class="sr-only">Sort by</label>
-                    <select id="sort" name="sort" class="{{ $selectClass }}" onchange="this.form.submit()">
+                    <select id="sort" name="sort" class="{{ $selectClass }}" @change="$el.form.submit()">
                         @foreach ($sorts as $value => $label)
                             <option value="{{ $value }}" @selected($filters['sort'] === $value)>Sort: {{ $label }}</option>
                         @endforeach

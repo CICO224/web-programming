@@ -25,7 +25,7 @@
                             <a href="{{ route('recipes.edit', $recipe) }}"
                                class="rounded-md px-3 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-100">Edit</a>
                             <form method="POST" action="{{ route('recipes.destroy', $recipe) }}"
-                                  onsubmit="return confirm(@js('Delete "'.$recipe->title.'" for good?'))">
+                                  @submit="if (!confirm(@js('Delete "'.$recipe->title.'" for good?'))) $event.preventDefault()">
                                 @csrf
                                 @method('DELETE')
                                 <button type="submit" class="rounded-md px-3 py-1.5 text-sm font-medium text-red-600 hover:bg-red-50">Delete</button>

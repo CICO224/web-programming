@@ -16,7 +16,7 @@
                     @csrf
                     @method('PATCH')
                     <label for="servings-{{ $entry->id }}" class="sr-only">Servings for {{ $entry->recipe->title }}, {{ $slotLabel }}</label>
-                    <select id="servings-{{ $entry->id }}" name="servings" onchange="this.form.submit()"
+                    <select id="servings-{{ $entry->id }}" name="servings" @change="$el.form.submit()"
                             class="rounded border-gray-200 py-0 pl-1.5 pr-6 text-xs focus:border-brand-500 focus:ring-brand-500">
                         @foreach (range(1, max(12, $entry->servings)) as $n)
                             <option value="{{ $n }}" @selected($n === $entry->servings)>{{ $n }}</option>

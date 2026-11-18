@@ -38,7 +38,7 @@
                                 <button type="submit" x-show="doneCount > 0"
                                         class="rounded-md border border-gray-300 px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50">Untick all</button>
                             </form>
-                            <button type="button" onclick="window.print()"
+                            <button type="button" @click="window.print()"
                                     class="rounded-md border border-gray-300 px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50">Print</button>
                             <a href="{{ route('shopping-list.pdf', ['week' => $weekStart->toDateString()]) }}"
                                class="rounded-md bg-brand-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-brand-700">Download PDF</a>

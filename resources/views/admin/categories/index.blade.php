@@ -44,7 +44,7 @@
                             <td class="whitespace-nowrap px-4 py-3 text-right">
                                 <button type="button" x-show="!editing" @click="editing = true" class="font-medium text-gray-700 hover:text-gray-900">Rename</button>
                                 <form method="POST" action="{{ route('admin.categories.destroy', $category) }}" class="ml-3 inline"
-                                      onsubmit="return confirm(@js("Delete \"{$category->name}\"?".($category->recipes_count ? " Its {$category->recipes_count} recipes will be kept but have no category." : '')))">
+                                      @submit="if (!confirm(@js("Delete \"{$category->name}\"?".($category->recipes_count ? " Its {$category->recipes_count} recipes will be kept but have no category." : '')))) $event.preventDefault()">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit" class="font-medium text-red-600 hover:text-red-700">Delete</button>

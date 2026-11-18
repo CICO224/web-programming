@@ -109,7 +109,7 @@
                             @endif
                             @can('delete', $review)
                                 <form method="POST" action="{{ route('reviews.destroy', $review) }}" class="mt-2"
-                                      onsubmit="return confirm('Delete this review?')">
+                                      @submit="if (!confirm('Delete this review?')) $event.preventDefault()">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit" class="text-xs font-medium text-red-600 hover:text-red-700">Delete review</button>

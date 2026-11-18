@@ -13,7 +13,7 @@
                 <h3 class="text-lg font-semibold text-red-700">Delete this recipe</h3>
                 <p class="mt-1 text-sm text-gray-600">It will also be removed from everyone's favorites and meal plans. This can't be undone.</p>
                 <form method="POST" action="{{ route('recipes.destroy', $recipe) }}" class="mt-4"
-                      onsubmit="return confirm('Delete this recipe for good?')">
+                      @submit="if (!confirm('Delete this recipe for good?')) $event.preventDefault()">
                     @csrf
                     @method('DELETE')
                     <x-danger-button>Delete recipe</x-danger-button>
