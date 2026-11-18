@@ -18,7 +18,7 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', HomeController::class)->name('home');
 Route::get('/recipes', [RecipeController::class, 'index'])->name('recipes.index');
 Route::get('/cooks/{user}', [CookController::class, 'show'])->name('cooks.show');
-Route::get('/what-can-i-cook', WhatCanICookController::class)->name('what-can-i-cook');
+Route::get('/what-can-i-cook', WhatCanICookController::class)->name('what-can-i-cook')->middleware('throttle:what-can-i-cook');
 
 // Breeze sends people to "dashboard" after logging in; for now that is the home page.
 Route::redirect('/dashboard', '/')->name('dashboard');
@@ -34,13 +34,13 @@ Route::middleware('auth')->group(function () {
     // Recipes. ->can('update', 'recipe') runs RecipePolicy, so only the owner or an admin gets in.
     Route::get('/my-recipes', [RecipeController::class, 'mine'])->name('recipes.mine');
     Route::get('/recipes/create', [RecipeController::class, 'create'])->name('recipes.create');
-    Route::post('/recipes', [RecipeController::class, 'store'])->name('recipes.store');
+    Route::post('/recipes', [RecipeController::class, 'store'])->name('recipes.store')->middleware('throttle:recipes-store');
     Route::get('/recipes/{recipe}/edit', [RecipeController::class, 'edit'])->name('recipes.edit')->can('update', 'recipe');
     Route::put('/recipes/{recipe}', [RecipeController::class, 'update'])->name('recipes.update')->can('update', 'recipe');
     Route::delete('/recipes/{recipe}', [RecipeController::class, 'destroy'])->name('recipes.destroy')->can('delete', 'recipe');
 
     // Reviews: one per user per recipe; posting again updates it.
-    Route::post('/recipes/{recipe}/reviews', [ReviewController::class, 'store'])->name('reviews.store')->can('review', 'recipe');
+    Route::post('/recipes/{recipe}/reviews', [ReviewController::class, 'store'])->name('reviews.store')->can('review', 'recipe')->middleware('throttle:reviews');
     Route::delete('/reviews/{review}', [ReviewController::class, 'destroy'])->name('reviews.destroy')->can('delete', 'review');
 
     // Weekly meal planner (?week=2026-11-16 picks the week; default is this week).
@@ -53,14 +53,14 @@ Route::middleware('auth')->group(function () {
 
     // Shopping list built from the week's meal plan.
     Route::get('/shopping-list', [ShoppingListController::class, 'index'])->name('shopping-list.index');
-    Route::get('/shopping-list/pdf', [ShoppingListController::class, 'pdf'])->name('shopping-list.pdf');
-    Route::post('/shopping-list/toggle', [ShoppingListController::class, 'toggle'])->name('shopping-list.toggle');
+    Route::get('/shopping-list/pdf', [ShoppingListController::class, 'pdf'])->name('shopping-list.pdf')->middleware('throttle:shopping-list-pdf');
+    Route::post('/shopping-list/toggle', [ShoppingListController::class, 'toggle'])->name('shopping-list.toggle')->middleware('throttle:shopping-list-toggle');
     Route::post('/shopping-list/reset', [ShoppingListController::class, 'reset'])->name('shopping-list.reset');
 
     // Favorites
     Route::get('/favorites', [FavoriteController::class, 'index'])->name('favorites.index');
-    Route::post('/recipes/{recipe}/favorite', [FavoriteController::class, 'store'])->name('favorites.store');
-    Route::delete('/recipes/{recipe}/favorite', [FavoriteController::class, 'destroy'])->name('favorites.destroy');
+    Route::post('/recipes/{recipe}/favorite', [FavoriteController::class, 'store'])->name('favorites.store')->middleware('throttle:favorites');
+    Route::delete('/recipes/{recipe}/favorite', [FavoriteController::class, 'destroy'])->name('favorites.destroy')->middleware('throttle:favorites');
 });
 
 // ---------------------------------------------------------------------

@@ -28,4 +28,24 @@ class RegistrationTest extends TestCase
         $this->assertAuthenticated();
         $response->assertRedirect(route('dashboard', absolute: false));
     }
+
+    public function test_registration_is_rate_limited_after_five_attempts_per_minute(): void
+    {
+        for ($i = 1; $i <= 5; $i++) {
+            $this->post('/register', [
+                'name' => 'Test User',
+                'email' => "test{$i}@example.com",
+                'password' => 'password',
+                'password_confirmation' => 'password',
+            ]);
+            $this->app['auth']->logout();
+        }
+
+        $this->post('/register', [
+            'name' => 'Test User',
+            'email' => 'test6@example.com',
+            'password' => 'password',
+            'password_confirmation' => 'password',
+        ])->assertStatus(429);
+    }
 }

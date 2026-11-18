@@ -85,6 +85,19 @@ class WeekFourFeaturesTest extends TestCase
         $this->assertStringContainsString('shopping-list-'.now()->startOfWeek()->toDateString().'.pdf', $response->headers->get('Content-Disposition'));
     }
 
+    public function test_shopping_list_pdf_is_rate_limited_after_ten_requests_per_minute(): void
+    {
+        $user = User::factory()->create();
+        $recipe = $this->recipeWith('Fried Egg', ['Egg']);
+        MealPlan::factory()->for($user)->for($recipe)->create(['date' => now()->startOfWeek()]);
+
+        for ($i = 1; $i <= 10; $i++) {
+            $this->actingAs($user)->get(route('shopping-list.pdf'))->assertOk();
+        }
+
+        $this->actingAs($user)->get(route('shopping-list.pdf'))->assertStatus(429);
+    }
+
     public function test_friendly_error_pages(): void
     {
         $this->get('/recipes/this-recipe-does-not-exist')
