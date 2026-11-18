@@ -1,46 +1,48 @@
 <x-app-layout>
-    {{-- Hero --}}
-    <section class="relative overflow-hidden bg-gradient-to-br from-brand-50 via-amber-50 to-white">
-        <div class="max-w-7xl mx-auto px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
-            <div class="max-w-2xl">
-                <p class="text-sm font-semibold uppercase tracking-wide text-brand-600">Recipes · Meal plans · Shopping lists</p>
-                <h1 class="mt-3 text-4xl font-extrabold leading-tight tracking-tight text-gray-900 sm:text-5xl">
+    <div class="max-w-7xl mx-auto space-y-16 px-4 pt-6 sm:px-6 lg:space-y-20 lg:px-8">
+        {{-- Hero: black wave panel, one primary action (search). --}}
+        <section class="panel-dark px-6 py-14 sm:px-12 sm:py-20 lg:py-24" aria-labelledby="hero-heading">
+            <x-wave-art class="opacity-90 max-sm:opacity-50" />
+
+            <div class="max-w-xl">
+                <p class="text-footnote font-semibold uppercase tracking-[.18em] text-white/60">Recipes · Meal plans · Shopping lists</p>
+                <h1 id="hero-heading" class="mt-4 text-[2.5rem] font-semibold leading-[1.05] tracking-tight sm:text-6xl">
                     Plan your week, one tasty recipe at a time.
                 </h1>
-                <p class="mt-4 text-lg text-gray-600">
+                <p class="mt-5 max-w-md text-body text-white/70">
                     Find recipes shared by home cooks, put them on your weekly meal plan, and get one shopping list for everything.
                 </p>
 
-                <form action="{{ route('recipes.index') }}" method="GET" class="mt-8 flex max-w-xl gap-2" role="search">
+                <form action="{{ route('recipes.index') }}" method="GET" role="search"
+                      class="mt-8 flex max-w-lg items-center gap-2 rounded-full bg-white/10 p-1.5 ring-1 ring-inset ring-white/20 backdrop-blur-xl focus-within:ring-2 focus-within:ring-brand-500">
+                    <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white text-ink" aria-hidden="true">
+                        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.35-4.35M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z"/></svg>
+                    </span>
                     <label for="hero-search" class="sr-only">Search recipes</label>
-                    <input id="hero-search" type="search" name="q" placeholder="Search recipes or ingredients, e.g. chicken"
-                           class="flex-1 rounded-lg border-gray-300 px-4 py-3 shadow-sm focus:border-brand-500 focus:ring-brand-500">
-                    <button type="submit" class="rounded-lg bg-brand-600 px-5 py-3 font-semibold text-white shadow-sm hover:bg-brand-700">Search</button>
+                    <input id="hero-search" type="search" name="q" placeholder="Find a recipe"
+                           class="min-w-0 flex-1 border-0 bg-transparent px-1 text-callout text-white placeholder:text-white/50 focus:ring-0">
+                    <button type="submit" class="btn-primary">Search</button>
                 </form>
 
-                <div class="mt-6 flex flex-wrap gap-3 text-sm">
-                    <a href="{{ route('recipes.index') }}" class="font-semibold text-brand-700 hover:text-brand-800">Browse all recipes →</a>
-                    <span class="text-gray-300" aria-hidden="true">|</span>
-                    <a href="{{ route('what-can-i-cook') }}" class="font-semibold text-brand-700 hover:text-brand-800">What can I cook with what I have? →</a>
+                <div class="mt-6 flex flex-wrap gap-2">
+                    <a href="{{ route('recipes.index') }}" class="btn-ghost-light">Browse all recipes</a>
+                    <a href="{{ route('what-can-i-cook') }}" class="btn-ghost-light">What can I cook?</a>
                     @guest
-                        <span class="text-gray-300" aria-hidden="true">|</span>
-                        <a href="{{ route('register') }}" class="font-semibold text-gray-700 hover:text-gray-900">Create a free account</a>
+                        <a href="{{ route('register') }}" class="btn-ghost-light">Create a free account</a>
                     @endguest
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <div class="max-w-7xl mx-auto px-4 py-12 sm:px-6 lg:px-8 space-y-16">
         {{-- Categories --}}
         <section aria-labelledby="categories-heading">
-            <h2 id="categories-heading" class="text-xl font-bold text-gray-900">Browse by category</h2>
-            <div class="mt-4 flex flex-wrap gap-3">
+            <p class="eyebrow">Explore</p>
+            <h2 id="categories-heading" class="section-title mt-1">Browse by category</h2>
+            <div class="-mx-4 mt-5 flex gap-2 overflow-x-auto px-4 pb-2 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
                 @foreach ($categories as $category)
-                    <a href="{{ route('recipes.index', ['category' => $category->slug]) }}"
-                       class="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-medium text-gray-700 shadow-sm ring-1 ring-gray-200 hover:bg-brand-50 hover:text-brand-700 hover:ring-brand-200">
+                    <a href="{{ route('recipes.index', ['category' => $category->slug]) }}" class="chip">
                         {{ $category->name }}
-                        <span class="rounded-full bg-gray-100 px-2 text-xs text-gray-500">{{ $category->recipes_count }}</span>
+                        <span class="chip-count">{{ $category->recipes_count }}</span>
                     </a>
                 @endforeach
             </div>
@@ -50,10 +52,13 @@
         @if ($topRated->isNotEmpty())
             <section aria-labelledby="top-heading">
                 <div class="flex items-end justify-between gap-4">
-                    <h2 id="top-heading" class="text-xl font-bold text-gray-900">Top rated</h2>
-                    <a href="{{ route('recipes.index', ['sort' => 'top-rated']) }}" class="text-sm font-semibold text-brand-700 hover:text-brand-800">See all →</a>
+                    <div>
+                        <p class="eyebrow">Loved by cooks</p>
+                        <h2 id="top-heading" class="section-title mt-1">Top rated</h2>
+                    </div>
+                    <a href="{{ route('recipes.index', ['sort' => 'top-rated']) }}" class="btn-ghost">See all</a>
                 </div>
-                <div class="mt-4 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+                <div class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
                     @foreach ($topRated as $recipe)
                         <x-recipe-card :recipe="$recipe" />
                     @endforeach
@@ -62,50 +67,61 @@
         @endif
 
         {{-- How it works --}}
-        <section aria-labelledby="how-heading" class="rounded-2xl bg-white p-8 shadow-sm ring-1 ring-gray-200">
-            <h2 id="how-heading" class="text-xl font-bold text-gray-900">How MealMate works</h2>
-            <ol class="mt-6 grid gap-6 md:grid-cols-3">
+        <section aria-labelledby="how-heading">
+            <p class="eyebrow">Three steps</p>
+            <h2 id="how-heading" class="section-title mt-1">How MealMate works</h2>
+            <ol class="mt-6 grid gap-4 md:grid-cols-3">
                 @foreach ([
                     ['Find recipes', 'Search by name or ingredient, filter by time or difficulty, and save the ones you like.'],
                     ['Plan your week', 'Drop recipes into breakfast, lunch and dinner slots for each day of the week.'],
                     ['Shop once', 'Get one shopping list with every ingredient added up, e.g. 200 g + 300 g chicken = 500 g.'],
                 ] as $i => [$heading, $text])
-                    <li class="flex gap-4">
-                        <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-600 text-lg font-bold text-white">{{ $i + 1 }}</span>
+                    <li class="glass flex flex-col gap-4 rounded-sheet p-6">
+                        <span class="flex h-12 w-12 items-center justify-center rounded-full bg-ink text-headline text-white dark:bg-ink-dark dark:text-ink">{{ $i + 1 }}</span>
                         <div>
-                            <h3 class="font-semibold text-gray-900">{{ $heading }}</h3>
-                            <p class="mt-1 text-sm text-gray-600">{{ $text }}</p>
+                            <h3 class="text-headline text-ink dark:text-ink-dark">{{ $heading }}</h3>
+                            <p class="mt-1 text-callout text-ink-secondary dark:text-ink-dark-secondary">{{ $text }}</p>
                         </div>
                     </li>
                 @endforeach
             </ol>
         </section>
 
-        {{-- Latest --}}
+        {{-- Latest: swipeable row on phones, grid on larger screens. --}}
         <section aria-labelledby="latest-heading">
             <div class="flex items-end justify-between gap-4">
-                <h2 id="latest-heading" class="text-xl font-bold text-gray-900">Latest recipes</h2>
-                <a href="{{ route('recipes.index') }}" class="text-sm font-semibold text-brand-700 hover:text-brand-800">See all →</a>
+                <div>
+                    <p class="eyebrow">Fresh from the kitchen</p>
+                    <h2 id="latest-heading" class="section-title mt-1">Latest recipes</h2>
+                </div>
+                <a href="{{ route('recipes.index') }}" class="btn-ghost">See all</a>
             </div>
             @if ($latest->isEmpty())
-                <p class="mt-4 text-gray-600">No recipes yet. Be the first to share one!</p>
+                <div class="glass mt-6 rounded-sheet px-6 py-12 text-center">
+                    <p class="text-ink-secondary dark:text-ink-dark-secondary">No recipes yet. Be the first to share one!</p>
+                </div>
             @else
-                <div class="mt-4 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+                <div class="-mx-4 mt-6 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-4 px-4 pb-4 sm:mx-0 sm:grid sm:snap-none sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4">
                     @foreach ($latest as $recipe)
-                        <x-recipe-card :recipe="$recipe" />
+                        <x-recipe-card :recipe="$recipe" class="w-[78%] shrink-0 snap-start sm:w-auto" />
                     @endforeach
                 </div>
             @endif
         </section>
 
         {{-- Call to action --}}
-        <section class="rounded-2xl bg-brand-600 px-8 py-10 text-center text-white">
-            <h2 class="text-2xl font-bold">Got a recipe everyone asks you for?</h2>
-            <p class="mt-2 text-brand-100">Share it with other cooks and see how they rate it.</p>
-            <a href="{{ auth()->check() ? route('recipes.create') : route('register') }}"
-               class="mt-6 inline-flex rounded-lg bg-white px-5 py-3 font-semibold text-brand-700 shadow-sm hover:bg-brand-50">
-                {{ auth()->check() ? 'Share a recipe' : 'Join MealMate, it’s free' }}
-            </a>
+        <section class="panel-dark px-6 py-12 sm:px-12 sm:py-16" aria-labelledby="cta-heading">
+            <x-wave-art :sphere="false" class="opacity-70" />
+            <div class="flex flex-col items-start gap-6 sm:flex-row sm:items-center sm:justify-between">
+                <div class="max-w-lg">
+                    <h2 id="cta-heading" class="text-title tracking-tight">Got a recipe everyone asks you for?</h2>
+                    <p class="mt-2 text-body text-white/70">Share it with other cooks and see how they rate it.</p>
+                </div>
+                <a href="{{ auth()->check() ? route('recipes.create') : route('register') }}"
+                   class="btn shrink-0 bg-white text-ink hover:bg-white/90">
+                    {{ auth()->check() ? 'Share a recipe' : 'Join MealMate, it’s free' }}
+                </a>
+            </div>
         </section>
     </div>
 </x-app-layout>

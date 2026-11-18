@@ -18,6 +18,97 @@
     }
     body {
         @apply bg-surface-page text-ink dark:bg-surface-page-dark dark:text-ink-dark;
+        /* Soft "studio light" behind the glass, like a white product shot on grey. */
+        background-image:
+            radial-gradient(48rem 32rem at 8% -6%, rgba(255, 255, 255, .95), transparent 70%),
+            radial-gradient(40rem 28rem at 100% 12%, rgba(255, 255, 255, .7), transparent 70%);
+        background-attachment: fixed;
+    }
+    html.dark body {
+        background-image:
+            radial-gradient(48rem 32rem at 8% -6%, rgba(255, 255, 255, .06), transparent 70%),
+            radial-gradient(40rem 28rem at 100% 12%, rgba(255, 255, 255, .04), transparent 70%);
+    }
+}
+
+/*
+ * Monochrome building blocks (Design-System.md): black, white and greys carry
+ * the layout; MealMate orange is kept for the ONE main action, links and focus.
+ */
+@layer components {
+    /* Frosted glass surface for bars, chips and secondary cards. */
+    .glass {
+        @apply bg-white/60 ring-1 ring-black/[.06] backdrop-blur-xl dark:bg-white/[.06] dark:ring-white/10;
+    }
+
+    /* Solid content card. */
+    .card {
+        @apply rounded-card bg-surface-card shadow-card dark:bg-surface-card-dark dark:shadow-none dark:ring-1 dark:ring-hairline-dark;
+    }
+
+    /* Black feature panel (hero, call to action). Stays dark in both themes. */
+    .panel-dark {
+        @apply relative isolate overflow-hidden rounded-panel bg-[#0A0A0B] text-white shadow-sheet dark:ring-1 dark:ring-white/10;
+    }
+
+    /* Buttons: all pills. */
+    .btn {
+        @apply focus-ring inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full px-5 text-callout font-semibold transition duration-250 ease-apple active:scale-97 disabled:pointer-events-none disabled:opacity-40;
+    }
+    .btn-primary {
+        @apply btn bg-brand-600 text-white shadow-card hover:bg-brand-700;
+    }
+    .btn-ink {
+        @apply btn bg-ink text-white hover:bg-black dark:bg-ink-dark dark:text-ink dark:hover:bg-white;
+    }
+    .btn-ghost {
+        @apply btn text-ink ring-1 ring-inset ring-black/15 hover:bg-black/5 dark:text-ink-dark dark:ring-white/20 dark:hover:bg-white/10;
+    }
+    /* Outline pill for use on top of .panel-dark. */
+    .btn-ghost-light {
+        @apply btn text-white ring-1 ring-inset ring-white/30 hover:bg-white/10;
+    }
+
+    /* Round icon button (black circle in the references). */
+    .icon-btn {
+        @apply focus-ring inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full transition duration-250 ease-apple active:scale-97;
+    }
+
+    /* Chips (categories, filters). */
+    .chip {
+        @apply glass focus-ring inline-flex min-h-[40px] shrink-0 items-center gap-2 rounded-full px-4 text-callout font-medium text-ink transition duration-250 ease-apple hover:bg-white dark:text-ink-dark dark:hover:bg-white/10;
+    }
+    .chip-count {
+        @apply inline-flex h-6 min-w-[1.5rem] items-center justify-center rounded-full bg-ink px-1.5 text-footnote font-semibold text-white dark:bg-ink-dark dark:text-ink;
+    }
+
+    /* Segmented control: grey track, the selected segment is a white pill. */
+    .segmented {
+        @apply inline-flex items-center gap-1 rounded-full bg-black/[.05] p-1 dark:bg-white/[.08];
+    }
+    .segment {
+        @apply focus-ring inline-flex min-h-[36px] cursor-pointer items-center whitespace-nowrap rounded-full px-4 text-callout font-medium text-ink-secondary transition duration-250 ease-apple hover:text-ink dark:text-ink-dark-secondary dark:hover:text-ink-dark;
+    }
+    .segment-active {
+        @apply bg-surface-card text-ink shadow-card dark:bg-surface-raised-dark dark:text-ink-dark;
+    }
+
+    /* Pill inputs (search, selects). */
+    .field-pill {
+        @apply focus-ring block min-h-[44px] w-full rounded-full border-0 px-5 text-callout text-ink ring-1 ring-inset ring-black/10 placeholder:text-ink-tertiary bg-white/80 focus:ring-2 focus:ring-brand-500 dark:bg-white/[.06] dark:text-ink-dark dark:ring-white/15 dark:placeholder:text-ink-dark-tertiary;
+    }
+
+    /* Small all-caps label above a heading. */
+    .eyebrow {
+        @apply text-footnote font-semibold uppercase tracking-[.14em] text-ink-tertiary dark:text-ink-dark-tertiary;
+    }
+
+    .section-title {
+        @apply text-title tracking-tight text-ink dark:text-ink-dark;
+    }
+
+    .text-link {
+        @apply focus-ring rounded-control font-semibold text-brand-600 hover:text-brand-700 dark:text-brand-400 dark:hover:text-brand-300;
     }
 }
 

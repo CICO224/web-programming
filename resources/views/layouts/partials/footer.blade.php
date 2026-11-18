@@ -1,7 +1,7 @@
-<footer class="mt-12 border-t border-hairline bg-surface-page dark:border-hairline-dark dark:bg-surface-page-dark print:hidden">
+<footer class="mt-16 border-t border-hairline dark:border-hairline-dark print:hidden">
     <div class="max-w-7xl mx-auto flex flex-col gap-4 px-4 py-8 text-footnote text-ink-tertiary sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8 dark:text-ink-dark-tertiary">
         <a href="{{ route('home') }}" class="focus-ring flex items-center gap-2 rounded-control text-callout font-semibold text-ink-secondary dark:text-ink-dark-secondary">
-            <x-application-logo class="h-6 w-6 fill-current text-brand-600" />
+            <span class="flex h-7 w-7 items-center justify-center rounded-full bg-ink dark:bg-ink-dark"><x-application-logo class="h-4 w-4 fill-current text-brand-500" /></span>
             {{ config('app.name') }}
         </a>
         <nav class="flex flex-wrap gap-x-6 gap-y-2" aria-label="Footer">

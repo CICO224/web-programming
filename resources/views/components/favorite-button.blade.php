@@ -7,8 +7,8 @@
 @props(['recipe', 'favorited' => false, 'count' => null, 'variant' => 'icon'])
 
 @php
-    $iconClasses = 'flex h-9 w-9 items-center justify-center rounded-full bg-white/90 shadow-sm backdrop-blur transition hover:scale-110';
-    $fullClasses = 'inline-flex items-center gap-2 rounded-md border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 shadow-sm hover:bg-gray-50';
+    $iconClasses = 'focus-ring flex h-10 w-10 items-center justify-center rounded-full bg-white/75 ring-1 ring-black/5 backdrop-blur-md transition duration-250 ease-apple hover:scale-105 active:scale-97 dark:bg-black/55 dark:ring-white/10';
+    $fullClasses = 'btn-ghost';
     $heart = 'M10 17.5s-6.5-3.9-6.5-8.6A3.6 3.6 0 0 1 10 6.4a3.6 3.6 0 0 1 6.5 2.5c0 4.7-6.5 8.6-6.5 8.6Z';
 @endphp
 
@@ -26,29 +26,29 @@
                 :aria-label="favorited ? 'Remove from favorites' : 'Save to favorites'"
                 aria-label="{{ $favorited ? 'Remove from favorites' : 'Save to favorites' }}">
             <svg class="h-5 w-5" viewBox="0 0 20 20" stroke-width="1.6"
-                 :class="favorited ? 'fill-red-500 stroke-red-500' : 'fill-none stroke-gray-600'"
-                 @class(['fill-red-500 stroke-red-500' => $favorited, 'fill-none stroke-gray-600' => ! $favorited])
+                 :class="favorited ? 'fill-brand-500 stroke-brand-500' : 'fill-none stroke-ink dark:stroke-ink-dark'"
+                 @class(['fill-brand-500 stroke-brand-500' => $favorited, 'fill-none stroke-ink dark:stroke-ink-dark' => ! $favorited])
                  aria-hidden="true">
                 <path stroke-linejoin="round" d="{{ $heart }}"/>
             </svg>
             @if ($variant === 'full')
                 <span x-text="favorited ? 'Saved' : 'Save'">{{ $favorited ? 'Saved' : 'Save' }}</span>
                 @if ($count !== null)
-                    <span class="rounded-full bg-gray-100 px-2 text-xs text-gray-600" x-text="count">{{ $count }}</span>
+                    <span class="chip-count" x-text="count">{{ $count }}</span>
                 @endif
             @endif
         </button>
     </form>
 @else
-    <a href="{{ route('login') }}" class="{{ $variant === 'full' ? $fullClasses : $iconClasses }}"
-       aria-label="Log in to save this recipe" {{ $attributes }}>
-        <svg class="h-5 w-5 fill-none stroke-gray-600" viewBox="0 0 20 20" stroke-width="1.6" aria-hidden="true">
+    <a href="{{ route('login') }}" aria-label="Log in to save this recipe"
+       {{ $attributes->merge(['class' => $variant === 'full' ? $fullClasses : $iconClasses]) }}>
+        <svg class="h-5 w-5 fill-none stroke-ink dark:stroke-ink-dark" viewBox="0 0 20 20" stroke-width="1.6" aria-hidden="true">
             <path stroke-linejoin="round" d="{{ $heart }}"/>
         </svg>
         @if ($variant === 'full')
             <span>Save</span>
             @if ($count !== null)
-                <span class="rounded-full bg-gray-100 px-2 text-xs text-gray-600">{{ $count }}</span>
+                <span class="chip-count">{{ $count }}</span>
             @endif
         @endif
     </a>
