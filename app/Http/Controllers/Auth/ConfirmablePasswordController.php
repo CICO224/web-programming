@@ -35,6 +35,12 @@ class ConfirmablePasswordController extends Controller
 
         $request->session()->put('auth.password_confirmed_at', time());
 
-        return redirect()->intended(route('dashboard', absolute: false));
+        // A blocked PATCH/DELETE is not replayed: Laravel sends the user back to the previous page.
+        // Say so, otherwise the action seems to have silently vanished.
+        $wasInterrupted = $request->session()->has('url.intended');
+
+        $redirect = redirect()->intended(route('dashboard', absolute: false));
+
+        return $wasInterrupted ? $redirect->with('success', 'Password confirmed. Please repeat the change.') : $redirect;
     }
 }

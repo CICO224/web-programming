@@ -70,8 +70,10 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::get('/', Admin\DashboardController::class)->name('dashboard');
 
     Route::get('/users', [Admin\UserController::class, 'index'])->name('users.index');
-    Route::patch('/users/{user}/role', [Admin\UserController::class, 'updateRole'])->name('users.role')->middleware('password.confirm');
-    Route::delete('/users/{user}', [Admin\UserController::class, 'destroy'])->name('users.destroy')->middleware('password.confirm');
+    // Destructive actions need the admin's password re-confirmed within the last 10 minutes (600s),
+    // not the 3-hour default in config/auth.php.
+    Route::patch('/users/{user}/role', [Admin\UserController::class, 'updateRole'])->name('users.role')->middleware('password.confirm:password.confirm,600');
+    Route::delete('/users/{user}', [Admin\UserController::class, 'destroy'])->name('users.destroy')->middleware('password.confirm:password.confirm,600');
 
     Route::get('/recipes', [Admin\RecipeController::class, 'index'])->name('recipes.index');
     Route::delete('/recipes/{recipe}', [Admin\RecipeController::class, 'destroy'])->name('recipes.destroy');
