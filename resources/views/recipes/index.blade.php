@@ -12,13 +12,16 @@
     </x-slot>
 
     @php
-        $selectClass = 'field-pill w-auto cursor-pointer pe-10';
+        $selectClass = 'field-pill cursor-pointer pe-10 sm:w-auto';
+        $activeFilters = collect([$filters['category'], $filters['difficulty'], $filters['max_time']])->filter()->count();
     @endphp
 
-    <div class="py-6">
+    {{-- loading: skeleton cards while the next results load. filtersOpen: the phone filter sheet. --}}
+    <div class="py-6" x-data="{ loading: false, filtersOpen: false, wide: window.matchMedia('(min-width: 640px)').matches }"
+         @resize.window.debounce.150ms="wide = window.matchMedia('(min-width: 640px)').matches"
+         @keydown.escape.window="filtersOpen = false" @pageshow.window="loading = false">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            {{-- Filters. Changing a dropdown or the sort submits the form straight away. --}}
-            <form method="GET" action="{{ route('recipes.index') }}" role="search" class="space-y-4">
+            <form method="GET" action="{{ route('recipes.index') }}" role="search" class="space-y-4" @submit="loading = true; filtersOpen = false">
                 <div class="glass flex items-center gap-2 rounded-full p-1.5 shadow-card focus-within:ring-2 focus-within:ring-brand-500">
                     <button type="submit" class="icon-btn bg-ink text-white dark:bg-ink-dark dark:text-ink" aria-label="Search">
                         <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.35-4.35M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z"/></svg>
@@ -29,41 +32,79 @@
                 </div>
 
                 <div class="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-                    {{-- Filter pills: one swipeable row on phones. --}}
-                    <div class="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
-                        <label for="category" class="sr-only">Category</label>
-                        <select id="category" name="category" class="{{ $selectClass }}" @change="$el.form.submit()">
-                            <option value="">All categories</option>
-                            @foreach ($categories as $category)
-                                <option value="{{ $category->slug }}" @selected($filters['category'] === $category->slug)>{{ $category->name }}</option>
-                            @endforeach
-                        </select>
+                    {{-- Phones: one "Filters" pill that opens a bottom sheet. --}}
+                    <button type="button" class="btn-ghost self-start sm:hidden" @click="filtersOpen = true"
+                            aria-haspopup="dialog" aria-expanded="false" :aria-expanded="filtersOpen.toString()" aria-controls="filter-sheet">
+                        <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M2.5 5.25A.75.75 0 0 1 3.25 4.5h13.5a.75.75 0 0 1 0 1.5H3.25a.75.75 0 0 1-.75-.75Zm2.5 4.75a.75.75 0 0 1 .75-.75h8.5a.75.75 0 0 1 0 1.5h-8.5A.75.75 0 0 1 5 10Zm2.75 4a.75.75 0 0 0 0 1.5h4.5a.75.75 0 0 0 0-1.5h-4.5Z"/></svg>
+                        Filters
+                        @if ($activeFilters > 0)
+                            <span class="chip-count">{{ $activeFilters }}</span>
+                            <span class="sr-only">active</span>
+                        @endif
+                    </button>
 
-                        <label for="difficulty" class="sr-only">Difficulty</label>
-                        <select id="difficulty" name="difficulty" class="{{ $selectClass }}" @change="$el.form.submit()">
-                            <option value="">Any difficulty</option>
-                            @foreach ($difficulties as $difficulty)
-                                <option value="{{ $difficulty->value }}" @selected($filters['difficulty'] === $difficulty->value)>{{ $difficulty->label() }}</option>
-                            @endforeach
-                        </select>
+                    {{-- The same three selects: a bottom sheet on phones, inline pills from sm up
+                         (inline ones apply as soon as they change; the sheet waits for "Show results"). --}}
+                    <div id="filter-sheet"
+                         class="max-sm:fixed max-sm:inset-0 max-sm:z-50 max-sm:hidden max-sm:items-end"
+                         :class="filtersOpen ? 'max-sm:!flex' : ''"
+                         :role="wide ? null : 'dialog'" :aria-modal="wide ? null : 'true'" aria-labelledby="filter-sheet-title">
+                        <div class="sheet-backdrop absolute inset-0 sm:hidden" @click="filtersOpen = false" aria-hidden="true"></div>
 
-                        <label for="max_time" class="sr-only">Total time</label>
-                        <select id="max_time" name="max_time" class="{{ $selectClass }}" @change="$el.form.submit()">
-                            <option value="">Any time</option>
-                            @foreach ([15 => '15 min or less', 30 => '30 min or less', 60 => '1 hour or less'] as $minutes => $label)
-                                <option value="{{ $minutes }}" @selected($filters['max_time'] === $minutes)>{{ $label }}</option>
-                            @endforeach
-                        </select>
+                        <div class="max-sm:sheet max-sm:relative max-sm:space-y-4 max-sm:p-5 max-sm:pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:flex sm:flex-wrap sm:gap-2">
+                            <div class="flex items-center justify-between sm:hidden">
+                                <h2 id="filter-sheet-title" class="text-headline text-ink dark:text-ink-dark">Filters</h2>
+                                <button type="button" class="icon-btn bg-black/5 text-ink dark:bg-white/10 dark:text-ink-dark" @click="filtersOpen = false" aria-label="Close filters">
+                                    <svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M6.28 5.22a.75.75 0 0 0-1.06 1.06L8.94 10l-3.72 3.72a.75.75 0 1 0 1.06 1.06L10 11.06l3.72 3.72a.75.75 0 1 0 1.06-1.06L11.06 10l3.72-3.72a.75.75 0 0 0-1.06-1.06L10 8.94 6.28 5.22Z"/></svg>
+                                </button>
+                            </div>
+
+                            <div>
+                                <label for="category" class="field-label sm:sr-only">Category</label>
+                                <select id="category" name="category" class="{{ $selectClass }}" @change="wide && $el.form.requestSubmit()">
+                                    <option value="">All categories</option>
+                                    @foreach ($categories as $category)
+                                        <option value="{{ $category->slug }}" @selected($filters['category'] === $category->slug)>{{ $category->name }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="difficulty" class="field-label sm:sr-only">Difficulty</label>
+                                <select id="difficulty" name="difficulty" class="{{ $selectClass }}" @change="wide && $el.form.requestSubmit()">
+                                    <option value="">Any difficulty</option>
+                                    @foreach ($difficulties as $difficulty)
+                                        <option value="{{ $difficulty->value }}" @selected($filters['difficulty'] === $difficulty->value)>{{ $difficulty->label() }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="max_time" class="field-label sm:sr-only">Total time</label>
+                                <select id="max_time" name="max_time" class="{{ $selectClass }}" @change="wide && $el.form.requestSubmit()">
+                                    <option value="">Any time</option>
+                                    @foreach ([15 => '15 min or less', 30 => '30 min or less', 60 => '1 hour or less'] as $minutes => $label)
+                                        <option value="{{ $minutes }}" @selected($filters['max_time'] === $minutes)>{{ $label }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+
+                            <div class="flex gap-2 pt-2 sm:hidden">
+                                <a href="{{ route('recipes.index', array_filter(['q' => $filters['q'], 'sort' => $filters['sort'] !== 'newest' ? $filters['sort'] : null])) }}"
+                                   class="btn-ghost flex-1">Reset</a>
+                                <button type="submit" class="btn-primary flex-1">Show results</button>
+                            </div>
+                        </div>
                     </div>
 
                     {{-- Sort: segmented control (radio buttons underneath, so it works with the keyboard). --}}
-                    <fieldset class="-mx-4 min-w-0 overflow-x-auto px-4 sm:mx-0 sm:px-0">
+                    <fieldset class="relative -mx-4 min-w-0 overflow-x-auto px-4 sm:mx-0 sm:px-0">
                         <legend class="sr-only">Sort by</legend>
                         <div class="segmented">
                             @foreach ($sorts as $value => $label)
                                 <label class="relative">
                                     <input type="radio" name="sort" value="{{ $value }}" class="peer sr-only"
-                                           @checked($filters['sort'] === $value) @change="$el.form.submit()">
+                                           @checked($filters['sort'] === $value) @change="$el.form.requestSubmit()">
                                     <span class="segment peer-checked:bg-surface-card peer-checked:text-ink peer-checked:shadow-card peer-focus-visible:ring-2 peer-focus-visible:ring-brand-500 dark:peer-checked:bg-surface-raised-dark dark:peer-checked:text-ink-dark">{{ $label }}</span>
                                 </label>
                             @endforeach
@@ -105,13 +146,27 @@
                     <a href="{{ route('recipes.index') }}" class="btn-primary mt-6">See all recipes</a>
                 </div>
             @else
-                <div class="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                {{-- Skeleton cards while the next results load (shown by the form / pagination clicks). --}}
+                <div class="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" x-show="loading" x-cloak aria-hidden="true">
+                    @for ($i = 0; $i < min(8, $recipes->count()); $i++)
+                        <div class="card p-2">
+                            <div class="aspect-[4/3] animate-pulse rounded-[12px] bg-black/[.06] dark:bg-white/[.08]"></div>
+                            <div class="space-y-2.5 px-2 pb-2 pt-3">
+                                <div class="h-4 w-3/4 animate-pulse rounded-full bg-black/[.06] dark:bg-white/[.08]"></div>
+                                <div class="h-3 w-1/3 animate-pulse rounded-full bg-black/[.06] dark:bg-white/[.08]"></div>
+                                <div class="flex gap-1.5 pt-1"><div class="h-6 w-16 animate-pulse rounded-full bg-black/[.06] dark:bg-white/[.08]"></div><div class="h-6 w-12 animate-pulse rounded-full bg-black/[.06] dark:bg-white/[.08]"></div></div>
+                            </div>
+                        </div>
+                    @endfor
+                </div>
+
+                <div class="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" x-show="!loading" :aria-busy="loading.toString()">
                     @foreach ($recipes as $recipe)
                         <x-recipe-card :recipe="$recipe" />
                     @endforeach
                 </div>
 
-                <div class="mt-10">{{ $recipes->links('partials.pagination') }}</div>
+                <div class="mt-10" @click="if ($event.target.closest('a[href]')) loading = true">{{ $recipes->links('partials.pagination') }}</div>
             @endif
         </div>
     </div>
