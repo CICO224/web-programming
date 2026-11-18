@@ -101,6 +101,11 @@ Alpine.data('recipeForm', ({ ingredients, steps, errors }) => ({
     removeIngredient(index) {
         this.ingredients.splice(index, 1);
     },
+    moveIngredient(index, direction) {
+        const target = index + direction;
+        if (target < 0 || target >= this.ingredients.length) return;
+        [this.ingredients[index], this.ingredients[target]] = [this.ingredients[target], this.ingredients[index]];
+    },
     addStep() {
         this.steps.push({ key: nextKey(), text: '' });
         this.$nextTick(() => this.$refs.stepList.querySelector('li:last-child textarea')?.focus());

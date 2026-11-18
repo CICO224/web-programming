@@ -2,11 +2,12 @@
     <x-slot name="title">New recipe</x-slot>
 
     <x-slot name="header">
-        <h2 class="text-large-title text-ink dark:text-ink-dark">Share a new recipe</h2>
+        <p class="eyebrow">Share with the community</p>
+        <h1 class="mt-1 text-large-title tracking-tight text-ink dark:text-ink-dark">New recipe</h1>
     </x-slot>
 
-    <div class="py-8">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="py-6">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             @include('recipes.partials.form', ['action' => route('recipes.store')])
         </div>
     </div>
