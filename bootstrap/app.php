@@ -13,12 +13,8 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware) {
-        // Hosting (e.g. Railway) puts the app behind a proxy that handles HTTPS.
-        // Trusting '*' let any client spoof their own IP via X-Forwarded-For, which
-        // would let them dodge the per-IP rate limits (SEC-04). Trust only the specific
-        // proxy IPs/CIDRs set in TRUSTED_PROXIES (see DEPLOYMENT.md); with none set,
-        // trust nothing, so $request->ip() is just the real TCP peer.
-        $middleware->trustProxies(at: array_filter(explode(',', (string) env('TRUSTED_PROXIES', ''))));
+        // Trusted proxies come from TRUSTED_PROXIES via config/trustedproxy.php, which
+        // Laravel's TrustProxies middleware reads on every request (see DEPLOYMENT.md).
 
         // Lets routes use ->middleware('admin').
         $middleware->alias([

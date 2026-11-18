@@ -64,16 +64,46 @@ DEMO_PASSWORD=<a private password for the demo accounts>
 TRUSTED_PROXIES=*
 ```
 
-- `TRUSTED_PROXIES` controls which proxy is allowed to tell Laravel the visitor's real IP
-  (used for HTTPS detection and the per-IP rate limits in SEC-04). Railway doesn't publish a
-  fixed IP/CIDR for its edge, and has said it isn't guaranteed stable, so there's no safe fixed
-  value to put here. `*` matches what the app trusted before this was configurable, works
-  reliably, but means a request can hand Laravel any IP it likes via `X-Forwarded-For` — on
-  Railway that's an accepted platform limitation, not a fix. Leaving the variable unset trusts
-  no proxy, which is safe but makes every visitor behind Railway's edge share one rate-limit
-  bucket (its edge IP), so anonymous endpoints like `/register` could lock each other out.
-  If Railway later publishes a fixed range, or you move to a host that does, set that
-  instead of `*`.
+- **`TRUSTED_PROXIES=*` is the recommended value on Railway.** It controls which proxy may tell
+  Laravel the visitor's real IP and scheme (HTTPS detection and the per-IP rate limits). It is
+  read in `config/trustedproxy.php`.
+  - `*` trusts only the proxy that connects directly to the app (Railway's edge). Laravel then
+    reads `X-Forwarded-For` right to left and stops at the first address that is not trusted,
+    so a forged leftmost entry is ignored **as long as Railway's edge appends the real peer
+    address** (verify this once, see "Check it on the live site" below).
+  - **Unset is NOT safe on Railway.** Nothing can be spoofed, but `$request->ip()` is then
+    Railway's edge IP for every visitor, so all anonymous users share one rate-limit bucket.
+    One script can lock everyone out of registration and password reset.
+  - Don't use `**`: it trusts every hop, so a forged leftmost `X-Forwarded-For` wins.
+  - Railway doesn't publish a fixed IP range for its edge, so there is no safe fixed list to
+    use. If it ever does (or you move to a host that does), set a comma-separated list of
+    IPs/CIDRs instead, for example `TRUSTED_PROXIES=10.0.0.0/8,192.168.0.0/16`.
+  - Per-IP limits can't stop a distributed attacker. They are a speed bump, not a wall.
+
+#### Check it on the live site
+
+Do this once after the first deploy (and again if you change hosts). Send 6 `POST
+/forgot-password` requests, each with a different **forged leftmost** `X-Forwarded-For`:
+
+```bash
+BASE=https://<your-app>.up.railway.app
+JAR=$(mktemp)
+TOKEN=$(curl -s -c "$JAR" "$BASE/forgot-password" | grep -o 'name="_token" value="[^"]*"' | head -1 | sed 's/.*value="//; s/"$//')
+for i in 1 2 3 4 5 6; do
+  curl -s -b "$JAR" -c "$JAR" -o /dev/null -w "request $i: %{http_code}\n" -X POST "$BASE/forgot-password" \
+    -H "X-Forwarded-For: 198.51.100.$i" \
+    --data-urlencode "_token=$TOKEN" --data-urlencode "email=nobody$i@example.com"
+done
+```
+
+Use a different email each time, as above: there is also a per-email limit (5 per hour) that
+would otherwise cause the `429` for the wrong reason. Requests 1–5 should answer `302`
+(redirect back to the form); request 6 must answer **`429`**.
+
+- **`429` on the 6th request:** the forged value was ignored, `*` is safe to keep.
+- **No `429` after 6 requests:** Railway's edge isn't appending the real peer, so the
+  forged value is being used as the client IP and the limits can be dodged. Don't rely on
+  `*` in that case; set an explicit proxy list or put another proxy in front.
 
 - `${{MySQL.MYSQL_URL}}` is filled in by Railway from the MySQL service. If your database
   service has a different name, use that name instead of `MySQL`.
