@@ -4,12 +4,13 @@ namespace Tests\Feature;
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\Request;
-use Illuminate\Support\Env;
 use Illuminate\Support\Facades\Route;
+use Tests\Concerns\FakesEnvironment;
 use Tests\TestCase;
 
 class TrustedProxiesTest extends TestCase
 {
+    use FakesEnvironment;
     use RefreshDatabase;
 
     protected function setUp(): void
@@ -25,18 +26,8 @@ class TrustedProxiesTest extends TestCase
     /** Parse a TRUSTED_PROXIES value the same way config/trustedproxy.php does. */
     private function parse(?string $value): string|array
     {
-        $repository = Env::getRepository();
-        $previous = $repository->get('TRUSTED_PROXIES');
-
-        try {
-            $value === null ? $repository->clear('TRUSTED_PROXIES') : $repository->set('TRUSTED_PROXIES', $value);
-
-            return (require config_path('trustedproxy.php'))['proxies'];
-        } finally {
-            $previous === null ? $repository->clear('TRUSTED_PROXIES') : $repository->set('TRUSTED_PROXIES', $previous);
-        }
+        return $this->configFileWithEnv('trustedproxy', ['TRUSTED_PROXIES' => $value])['proxies'];
     }
-
     /** @return array{ip: string, secure: bool} */
     private function clientSeenBy(string|array $proxies, string $remoteAddr, string $forwardedFor): array
     {

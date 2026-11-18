@@ -59,7 +59,7 @@ CACHE_STORE=database
 QUEUE_CONNECTION=sync
 
 SEED_DEMO_DATA=true
-DEMO_PASSWORD=<a private password for the demo accounts>
+DEMO_PASSWORD=<a private password, 12+ characters; required - seeding is refused without it>
 
 TRUSTED_PROXIES=*
 ```

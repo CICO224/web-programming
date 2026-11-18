@@ -52,14 +52,12 @@ Artisan::command('mealmate:seed-demo', function () {
         return;
     }
 
-    if ($this->getLaravel()->isProduction()) {
-        $demoPassword = config('app.demo_password');
+    // Friendly early exit; DatabaseSeeder::run() enforces the same rule for every other
+    // way of seeding (db:seed, migrate:fresh --seed).
+    if ($this->getLaravel()->isProduction() && ($problem = DatabaseSeeder::demoPasswordProblem(config('app.demo_password')))) {
+        $this->error($problem);
 
-        if (blank($demoPassword) || strlen($demoPassword) < 12) {
-            $this->error('DEMO_PASSWORD must be set to a private value of at least 12 characters before seeding demo data in production.');
-
-            return 1;
-        }
+        return 1;
     }
 
     $this->call('db:seed', ['--class' => DatabaseSeeder::class, '--force' => true]);

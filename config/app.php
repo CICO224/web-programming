@@ -91,11 +91,13 @@ return [
     |
     | Password for the demo accounts created by the database seeder
     | (admin@mealmate.test, user@mealmate.test, ...). Set DEMO_PASSWORD
-    | to something private on the hosted site.
+    | to something private on the hosted site. There is deliberately no
+    | default in production: DatabaseSeeder refuses to run without a strong
+    | one. Locally (and in tests) it falls back to the throwaway "password".
     |
     */
 
-    'demo_password' => env('DEMO_PASSWORD', 'password'),
+    'demo_password' => env('DEMO_PASSWORD') ?: (env('APP_ENV') === 'production' ? null : 'password'),
 
     /*
     |--------------------------------------------------------------------------
