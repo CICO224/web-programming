@@ -29,5 +29,7 @@
         </div>
 
         @include('layouts.partials.bottom-tab-bar')
+
+        <x-onboarding-modal />
     </body>
 </html>

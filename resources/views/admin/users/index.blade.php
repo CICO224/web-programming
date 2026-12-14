@@ -18,13 +18,13 @@
                     @php($isMe = $user->is(auth()->user()))
                     <tr>
                         <td>
-                            <a href="{{ route('cooks.show', $user) }}" class="focus-ring flex items-center gap-3 rounded-control">
+                            <div class="flex items-center gap-3">
                                 <x-avatar :user="$user" size="h-8 w-8 text-xs" />
                                 <span>
                                     <span class="block font-medium">{{ $user->name }} @if ($isMe)<span class="text-footnote text-ink-tertiary dark:text-ink-dark-tertiary">(you)</span>@endif</span>
                                     <span class="block text-ink-secondary dark:text-ink-dark-secondary">{{ $user->email }}</span>
                                 </span>
-                            </a>
+                            </div>
                         </td>
                         <td class="whitespace-nowrap !text-ink-secondary dark:!text-ink-dark-secondary">{{ $user->created_at->format('j M Y') }}</td>
                         <td class="text-right">{{ $user->recipes_count }}</td>

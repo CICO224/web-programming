@@ -77,11 +77,11 @@ class SecurityHeadersTest extends TestCase
 
     public function test_security_headers_are_present_on_a_429(): void
     {
-        for ($i = 0; $i < 30; $i++) {
-            $this->get(route('what-can-i-cook'))->assertOk();
+        for ($i = 0; $i < 60; $i++) {
+            $this->get(route('ingredients.suggest', ['q' => 'ga']))->assertOk();
         }
 
-        $response = $this->get(route('what-can-i-cook'));
+        $response = $this->get(route('ingredients.suggest', ['q' => 'ga']));
 
         $response->assertStatus(429);
         $response->assertHeader('Retry-After');

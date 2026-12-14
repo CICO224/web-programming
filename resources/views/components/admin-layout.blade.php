@@ -7,7 +7,6 @@
         'admin.users.index' => ['Users', 'M16 19v-1a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v1M10 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm10 8v-1a4 4 0 0 0-3-3.87M16 5.13a3 3 0 0 1 0 5.74'],
         'admin.recipes.index' => ['Recipes', 'M4 5h16M4 12h16M4 19h10'],
         'admin.categories.index' => ['Categories', 'M4 4h7v7H4V4Zm9 0h7v7h-7V4ZM4 13h7v7H4v-7Zm9 0h7v7h-7v-7Z'],
-        'admin.ingredients.index' => ['Ingredients', 'M12 3c4 3 6 6 6 10a6 6 0 0 1-12 0c0-4 2-7 6-10Z'],
         'admin.reviews.index' => ['Reviews', 'm12 3 2.7 5.5 6 .9-4.4 4.2 1 6-5.3-2.8-5.3 2.8 1-6L3.3 9.4l6-.9L12 3Z'],
     ];
     $on = 'bg-ink text-white dark:bg-ink-dark dark:text-ink';

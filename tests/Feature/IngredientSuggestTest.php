@@ -53,8 +53,6 @@ class IngredientSuggestTest extends TestCase
         $this->names(['Zzz secret spice']);
         $suggestUrl = 'data-suggest="'.route('ingredients.suggest').'"';
 
-        $this->get(route('what-can-i-cook'))->assertOk()->assertSee($suggestUrl, false)->assertDontSee('Zzz secret spice');
-
         $this->actingAs(\App\Models\User::factory()->create())
             ->get(route('recipes.create'))->assertOk()->assertSee($suggestUrl, false)->assertDontSee('Zzz secret spice');
     }

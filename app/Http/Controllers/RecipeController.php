@@ -16,28 +16,16 @@ use Illuminate\View\View;
 
 class RecipeController extends Controller
 {
-    /** Sort options on the Browse page: URL value => label. */
-    public const SORTS = [
-        'newest' => 'Newest',
-        'top-rated' => 'Top rated',
-        'popular' => 'Most saved',
-        'quickest' => 'Quickest',
-    ];
-
-    /** Browse page: search, filter, sort and paginate all recipes. */
+    /** Browse page: search, filter by category and paginate all recipes (newest first). */
     public function index(Request $request): View
     {
-        // Read the filters from the URL. Unknown values (e.g. ?sort=abc) are ignored.
+        // Read the filters from the URL. Unknown categories are ignored.
         $categories = Category::orderBy('name')->get();
         $category = $categories->firstWhere('slug', $request->query('category'));
-        $maxTime = (int) $request->query('max_time');
 
         $filters = [
             'q' => Str::limit(trim((string) $request->query('q')), 100, ''),
             'category' => $category?->slug,
-            'difficulty' => Difficulty::tryFrom((string) $request->query('difficulty'))?->value,
-            'max_time' => in_array($maxTime, [15, 30, 60], true) ? $maxTime : null,
-            'sort' => array_key_exists((string) $request->query('sort'), self::SORTS) ? $request->query('sort') : 'newest',
         ];
 
         $recipes = Recipe::query()
@@ -45,19 +33,15 @@ class RecipeController extends Controller
             ->withStats($request->user())
             ->search($filters['q'])
             ->when($category, fn ($q) => $q->whereBelongsTo($category))
-            ->when($filters['difficulty'], fn ($q, $difficulty) => $q->where('difficulty', $difficulty))
-            ->maxTime($filters['max_time'])
-            ->sortBy($filters['sort'])
+            ->sortBy('newest')
             ->paginate(12)
             ->withQueryString(); // keep the filters in the page links
 
         return view('recipes.index', [
             'recipes' => $recipes,
             'categories' => $categories,
-            'difficulties' => Difficulty::cases(),
-            'sorts' => self::SORTS,
             'filters' => $filters,
-            'hasFilters' => collect($filters)->except('sort')->filter()->isNotEmpty(),
+            'hasFilters' => collect($filters)->filter()->isNotEmpty(),
         ]);
     }
 

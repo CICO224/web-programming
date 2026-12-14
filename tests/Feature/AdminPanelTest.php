@@ -4,7 +4,6 @@ namespace Tests\Feature;
 
 use App\Enums\Role;
 use App\Models\Category;
-use App\Models\Ingredient;
 use App\Models\Recipe;
 use App\Models\Review;
 use App\Models\User;
@@ -36,13 +35,13 @@ class AdminPanelTest extends TestCase
         $this->seed(DatabaseSeeder::class);
         $admin = User::where('email', 'admin@mealmate.test')->first();
 
-        foreach (['dashboard', 'users.index', 'recipes.index', 'categories.index', 'ingredients.index', 'reviews.index'] as $page) {
+        foreach (['dashboard', 'users.index', 'recipes.index', 'categories.index', 'reviews.index'] as $page) {
             $this->actingAs($admin)->get(route("admin.{$page}"))->assertOk();
         }
 
         $this->actingAs($admin)->get(route('admin.dashboard'))
-            ->assertSee('Recipes per category')
-            ->assertSee('data-chart', false);
+            ->assertViewHasAll(['stats', 'latestRecipes', 'latestReviews'])
+            ->assertDontSee('data-chart', false);
     }
 
     /** The admin's password was just re-confirmed, as the "admin" test user's password is always 'password' (see UserFactory). */
@@ -106,28 +105,6 @@ class AdminPanelTest extends TestCase
         $this->actingAs($this->admin)->delete(route('admin.categories.destroy', $category->fresh()));
         $this->assertModelMissing($category);
         $this->assertNull($recipe->fresh()->category_id);
-    }
-
-    public function test_merging_ingredients_moves_recipes_over(): void
-    {
-        $tomato = Ingredient::create(['name' => 'Tomato']);
-        $tomatoes = Ingredient::create(['name' => 'Tomatoes']);
-        $recipe = Recipe::factory()->create();
-        $recipe->ingredients()->attach($tomatoes, ['quantity' => 2, 'unit' => 'pcs']);
-
-        $this->actingAs($this->admin)->post(route('admin.ingredients.merge', $tomatoes), ['target_id' => $tomato->id]);
-
-        $this->assertModelMissing($tomatoes);
-        $this->assertSame(['Tomato'], $recipe->fresh()->ingredients->pluck('name')->all());
-    }
-
-    public function test_used_ingredients_cannot_be_deleted(): void
-    {
-        $garlic = Ingredient::create(['name' => 'Garlic']);
-        Recipe::factory()->create()->ingredients()->attach($garlic);
-
-        $this->actingAs($this->admin)->delete(route('admin.ingredients.destroy', $garlic))->assertSessionHas('error');
-        $this->assertModelExists($garlic);
     }
 
     public function test_admin_can_delete_reviews_and_recipes(): void

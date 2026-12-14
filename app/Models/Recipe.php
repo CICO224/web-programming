@@ -136,19 +136,11 @@ class Recipe extends Model
         });
     }
 
-    /** Only recipes that take at most this many minutes in total. */
-    public function scopeMaxTime(Builder $query, ?int $minutes): Builder
-    {
-        return $minutes ? $query->whereRaw('prep_time + cook_time <= ?', [$minutes]) : $query;
-    }
-
-    /** Sort by one of the options on the Browse page. Needs withStats() first. */
+    /** 'top-rated' or (default) newest first. Top-rated needs withStats() first. */
     public function scopeSortBy(Builder $query, ?string $sort): Builder
     {
         return match ($sort) {
             'top-rated' => $query->orderByDesc('reviews_avg_rating')->orderByDesc('reviews_count'),
-            'popular' => $query->orderByDesc('favorited_by_count')->latest(),
-            'quickest' => $query->orderByRaw('prep_time + cook_time')->latest(),
             default => $query->latest()->orderByDesc('id'),
         };
     }

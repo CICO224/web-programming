@@ -56,15 +56,15 @@ class DemoActivitySeeder extends Seeder
         $byTitle = $recipes->keyBy('title');
         $plan = [
             // [day offset from Monday, meal, recipe title]
-            [0, MealType::Breakfast, 'Overnight Oats'],
+            [0, MealType::Lunch, 'Overnight Oats'],
             [0, MealType::Lunch, 'Gado-Gado'],
             [0, MealType::Dinner, 'Nasi Goreng Kampung'],
-            [1, MealType::Breakfast, 'Fluffy Banana Pancakes'],
+            [1, MealType::Lunch, 'Fluffy Banana Pancakes'],
             [1, MealType::Dinner, 'Spaghetti Bolognese'],
             [2, MealType::Lunch, 'Mie Goreng'],
             [2, MealType::Dinner, 'Soto Ayam'],
-            [2, MealType::Snack, 'Pisang Goreng'],
-            [3, MealType::Breakfast, 'Scrambled Eggs on Toast'],
+            [2, MealType::Dinner, 'Pisang Goreng'],
+            [3, MealType::Lunch, 'Scrambled Eggs on Toast'],
             [3, MealType::Dinner, 'Chicken Teriyaki Rice Bowl'],
             [4, MealType::Lunch, 'Greek Salad'],
             [4, MealType::Dinner, 'Creamy Tomato Soup'],

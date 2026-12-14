@@ -1,10 +1,12 @@
 <?php
 
+use App\Enums\Role;
 use App\Models\User;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Support\ConfigurationUrlParser;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Hash;
 
 /*
  * php artisan mealmate:check-db
@@ -63,3 +65,30 @@ Artisan::command('mealmate:seed-demo', function () {
     $this->call('db:seed', ['--class' => DatabaseSeeder::class, '--force' => true]);
     $this->info('Demo data added. Log in as admin@mealmate.test with the DEMO_PASSWORD you set.');
 })->purpose('Add the demo data to an empty database');
+
+/*
+ * php artisan mealmate:sync-admin
+ *
+ * Makes sure admin@mealmate.test exists, is an admin and uses the current
+ * DEMO_PASSWORD. Runs on every start-up on the hosted site, so changing
+ * DEMO_PASSWORD in Railway and redeploying always fixes the admin login.
+ */
+Artisan::command('mealmate:sync-admin', function () {
+    $password = config('app.demo_password');
+
+    if ($this->getLaravel()->isProduction() && ($problem = DatabaseSeeder::demoPasswordProblem($password))) {
+        $this->error($problem.' The admin account was not updated.');
+
+        return 1;
+    }
+
+    $admin = User::query()->firstOrNew(['email' => 'admin@mealmate.test']);
+    $admin->forceFill([
+        'name' => $admin->name ?: 'MealMate Admin',
+        'role' => Role::Admin,
+        'password' => Hash::make($password),
+        'email_verified_at' => $admin->email_verified_at ?? now(),
+    ])->save();
+
+    $this->info('Admin ready: log in as admin@mealmate.test with your DEMO_PASSWORD.');
+})->purpose('Create or update the admin account from DEMO_PASSWORD');

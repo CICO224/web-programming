@@ -7,8 +7,8 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\URL;
-use Illuminate\Support\Str;
 use Illuminate\Support\ServiceProvider;
+use Illuminate\Support\Str;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -67,10 +67,6 @@ class AppServiceProvider extends ServiceProvider
         RateLimiter::for('favorites', fn (Request $request) => Limit::perMinute(60)->by($request->user()?->id ?: $this->clientKey($request)));
 
         RateLimiter::for('shopping-list-toggle', fn (Request $request) => Limit::perMinute(120)->by($request->user()?->id ?: $this->clientKey($request)));
-
-        RateLimiter::for('shopping-list-pdf', fn (Request $request) => Limit::perMinute(10)->by($request->user()?->id ?: $this->clientKey($request)));
-
-        RateLimiter::for('what-can-i-cook', fn (Request $request) => Limit::perMinute(30)->by($this->clientKey($request)));
 
         // Ingredient autocomplete (GET /ingredients/suggest), public.
         RateLimiter::for('ingredients-suggest', fn (Request $request) => Limit::perMinute(60)->by($request->user()?->id ?: $this->clientKey($request)));

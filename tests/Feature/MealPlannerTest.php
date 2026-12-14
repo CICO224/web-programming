@@ -34,7 +34,7 @@ class MealPlannerTest extends TestCase
             ->assertSee('Monday Soup')
             ->assertSee('Sunday Roast')
             ->assertViewHas('mealCount', 2) // "Next Week Pie" is still in the recipe picker, so count instead
-            ->assertSeeText('meals planned this week');
+            ->assertSeeText('2 of 14 meals planned');
     }
 
     public function test_planner_only_shows_your_own_meals(): void
@@ -43,7 +43,7 @@ class MealPlannerTest extends TestCase
 
         $this->actingAs(User::factory()->create())->get(route('planner.index'))
             ->assertViewHas('mealCount', 0)
-            ->assertSeeText('Nothing planned yet');
+            ->assertSeeText('Nothing planned for this week yet');
     }
 
     public function test_a_recipe_can_be_added_to_the_plan(): void
@@ -99,14 +99,12 @@ class MealPlannerTest extends TestCase
         $this->assertModelExists($plan);
     }
 
-    public function test_copy_last_week_and_clear_week(): void
+    public function test_clear_week(): void
     {
         $user = User::factory()->create();
         $lastMonday = now()->startOfWeek()->subWeek();
         MealPlan::factory()->for($user)->count(3)->create(['date' => $lastMonday]);
-
-        $this->actingAs($user)->post(route('planner.copy-previous'), ['week' => $this->monday()]);
-        $this->assertSame(3, $user->mealPlans()->whereDate('date', $this->monday())->count());
+        MealPlan::factory()->for($user)->count(2)->create(['date' => $this->monday()]);
 
         $this->actingAs($user)->post(route('planner.clear'), ['week' => $this->monday()]);
         $this->assertSame(0, $user->mealPlans()->whereDate('date', $this->monday())->count());

@@ -5,8 +5,7 @@
             {{ config('app.name') }}
         </a>
         <nav class="flex flex-wrap gap-x-6 gap-y-2" aria-label="Footer">
-            <a href="{{ route('recipes.index') }}" class="focus-ring rounded-control hover:text-ink dark:hover:text-ink-dark">Browse recipes</a>
-            <a href="{{ route('what-can-i-cook') }}" class="focus-ring rounded-control hover:text-ink dark:hover:text-ink-dark">What can I cook?</a>
+            <a href="{{ route('recipes.index') }}" class="focus-ring rounded-control hover:text-ink dark:hover:text-ink-dark">Discover recipes</a>
             @auth
                 <a href="{{ route('planner.index') }}" class="focus-ring rounded-control hover:text-ink dark:hover:text-ink-dark">Meal planner</a>
                 <a href="{{ route('shopping-list.index') }}" class="focus-ring rounded-control hover:text-ink dark:hover:text-ink-dark">Shopping list</a>

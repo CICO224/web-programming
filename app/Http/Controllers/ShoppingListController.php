@@ -4,12 +4,10 @@ namespace App\Http\Controllers;
 
 use App\Services\ShoppingListBuilder;
 use App\Support\Week;
-use Barryvdh\DomPDF\Facade\Pdf;
 use Carbon\CarbonImmutable;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Http\Response;
 use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 
@@ -20,16 +18,6 @@ class ShoppingListController extends Controller
     public function index(Request $request): View
     {
         return view('shopping-list.index', $this->listData($request));
-    }
-
-    /** The same list as a PDF file to download, print or send to your phone. */
-    public function pdf(Request $request): Response
-    {
-        $data = $this->listData($request);
-
-        return Pdf::loadView('shopping-list.pdf', $data)
-            ->setPaper('a4')
-            ->download('shopping-list-'.$data['weekStart']->toDateString().'.pdf');
     }
 
     /** Tick or untick one item. Called in the background by the checkbox. */
@@ -66,7 +54,7 @@ class ShoppingListController extends Controller
         return redirect()->route('shopping-list.index', ['week' => $weekStart->toDateString()]);
     }
 
-    /** Everything the page and the PDF show for the week in ?week=. */
+    /** Everything the page shows for the week in ?week=. */
     private function listData(Request $request): array
     {
         $weekStart = Week::start($request->query('week'));

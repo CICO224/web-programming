@@ -233,9 +233,11 @@ Alpine.data('mealPicker', (recipes) => ({
 
 /*
  * Shopping list checkboxes. Ticks are saved in the background so they
- * are still there when the list is opened on another device.
+ * are still there when the list is opened on another device. Checked items
+ * automatically move to the bottom "In your basket" group.
  */
-Alpine.data('shoppingList', ({ week, checked, url }) => ({
+Alpine.data('shoppingList', ({ week, items, checked, url }) => ({
+    items,
     checked: Object.fromEntries(checked.map((key) => [key, true])),
 
     async toggle(key) {
@@ -245,33 +247,50 @@ Alpine.data('shoppingList', ({ week, checked, url }) => ({
             await window.axios.post(url, { week, key, checked: isChecked });
         } catch (error) {
             this.checked[key] = !isChecked;
+            window.dispatchEvent(new CustomEvent('toast', { detail: { type: 'error', message: 'Could not save that tick. Please try again.' } }));
         }
     },
+    get remainingItems() {
+        return this.items.filter((item) => !this.checked[item.key]);
+    },
+    get checkedItems() {
+        return this.items.filter((item) => this.checked[item.key]);
+    },
     get doneCount() {
-        return Object.values(this.checked).filter(Boolean).length;
+        return this.checkedItems.length;
     },
 }));
 
 /*
- * "What can I cook?" ingredient box: type a name and press Enter (or
- * comma) to turn it into a tag. Each tag is sent as have[]=... .
+ * First-run welcome modal shown once after login until dismissed.
  */
-Alpine.data('ingredientTags', (initial) => ({
-    tags: initial,
-    draft: '',
+Alpine.data('onboardingModal', () => ({
+    open: false,
+    step: 1,
 
-    add() {
-        const name = this.draft.replace(/,/g, '').trim();
-        if (name && !this.tags.some((tag) => tag.toLowerCase() === name.toLowerCase()) && this.tags.length < 20) {
-            this.tags.push(name);
+    init() {
+        try {
+            if (!localStorage.getItem('mm_onboarded')) {
+                this.open = true;
+            }
+        } catch (error) {
+            // Storage unavailable: skip auto-opening.
         }
-        this.draft = '';
     },
-    remove(index) {
-        this.tags.splice(index, 1);
+    next() {
+        if (this.step < 3) {
+            this.step++;
+        } else {
+            this.finish();
+        }
     },
-    removeLastIfEmpty() {
-        if (this.draft === '') this.tags.pop();
+    finish() {
+        this.open = false;
+        try {
+            localStorage.setItem('mm_onboarded', '1');
+        } catch (error) {
+            // Storage unavailable.
+        }
     },
 }));
 
@@ -287,6 +306,9 @@ Alpine.data('toastCenter', (initial = []) => ({
     toasts: initial.map((toast) => ({ key: ++toastKey, ...toast })),
 
     init() {
+        this.toasts.forEach((toast) => {
+            setTimeout(() => this.dismiss(toast.key), toast.type === 'error' ? 8000 : 5000);
+        });
         window.addEventListener('toast', (event) => this.push(event.detail));
     },
     push({ type = 'success', message }) {
@@ -335,11 +357,6 @@ document.addEventListener('input', (event) => {
         input.list.replaceChildren(...names.map((name) => Object.assign(document.createElement('option'), { value: name })));
     }, 150);
 });
-// Load Chart.js only on pages that show a chart (the admin dashboard).
-if (document.querySelector('canvas[data-chart]')) {
-    import('./charts').then(({ default: renderCharts }) => renderCharts());
-}
-
 window.Alpine = Alpine;
 
 Alpine.start();

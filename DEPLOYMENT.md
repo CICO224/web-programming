@@ -158,6 +158,7 @@ New migrations run by themselves on start-up. The database and the photo volume 
 | `SQLSTATE[HY000] [2002] Connection refused` and the log says `Database: mealmate on 127.0.0.1` | `DB_URL` isn't set, so the app looks for MySQL on its own server. In the app's **Variables**, delete `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD` (copied from your local `.env`) and set `DB_URL` with **+ New Variable → Add Reference → MySQL → `MYSQL_URL`** |
 | `SQLSTATE[HY000] [2002]` with a `railway.internal` host | MySQL isn't running yet, or is in a different project/environment. Check the MySQL service shows **Active** |
 | Page loads without styling, or links are `http://` | Set `APP_URL` to the `https://` address and redeploy |
+| **Can't log in as admin** | Set `DEMO_PASSWORD` (12+ characters, not common words) in the app's Variables and redeploy. On every start the app creates `admin@mealmate.test` if missing and sets its password to `DEMO_PASSWORD`; the log says `Admin ready`. Use the email `admin@mealmate.test` exactly |
 | **419 Page Expired** after logging in | `APP_URL` doesn't match the address you're using |
 | Photos disappear after a deploy | Attach the volume (step 6) |
 | Want to start the demo data again | In the MySQL service's **Data** tab drop all tables (or create a new MySQL service), then redeploy |
