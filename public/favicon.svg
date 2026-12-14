@@ -1,7 +1,9 @@
 <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
-    <rect width="48" height="48" rx="11" fill="#ea580c"/>
-    <g transform="translate(6 5) scale(0.75)" fill="#fff">
-        <path d="M6 24h36a2 2 0 0 1 2 2.2C42.9 35.6 34.4 42 24 42S5.1 35.6 4 26.2A2 2 0 0 1 6 24Z"/>
-        <path d="M17 6c-2 2.5 2 4.5 0 7.5M24 4c-2 2.5 2 5 0 8.5M31 6c-2 2.5 2 4.5 0 7.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
-    </g>
+  <style>.bg{fill:#00788F}.fg{fill:#fff;stroke:#fff}
+  @media (prefers-color-scheme:dark){.bg{fill:#1C1C1E}.fg{fill:#63D7E8;stroke:#63D7E8}}</style>
+  <rect class="bg" width="48" height="48" rx="11"/>
+  <g transform="translate(6 5) scale(.75)">
+    <path class="fg" stroke="none" d="M6 24h36a2 2 0 0 1 2 2.2C42.9 35.6 34.4 42 24 42S5.1 35.6 4 26.2A2 2 0 0 1 6 24Z"/>
+    <path class="fg" fill="none" stroke-width="3" stroke-linecap="round" d="M17 6c-2 2.5 2 4.5 0 7.5M24 4c-2 2.5 2 5 0 8.5M31 6c-2 2.5 2 4.5 0 7.5"/>
+  </g>
 </svg>

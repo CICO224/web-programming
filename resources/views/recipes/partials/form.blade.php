@@ -11,8 +11,8 @@
     $rowButton = 'icon-btn text-ink-secondary hover:bg-black/5 hover:text-ink disabled:pointer-events-none disabled:opacity-30 dark:text-ink-dark-secondary dark:hover:bg-white/10 dark:hover:text-ink-dark';
     $removeButton = 'icon-btn text-ink-secondary hover:bg-red-500/10 hover:text-red-600 dark:text-ink-dark-secondary dark:hover:bg-red-500/15 dark:hover:text-red-400';
     $rowDivider = 'border-t border-hairline first-of-type:border-t-0 dark:border-hairline-dark';
-    $addRow = 'focus-ring flex min-h-[52px] w-full items-center gap-3 border-t border-hairline px-4 text-callout font-semibold text-ink transition duration-250 ease-apple hover:bg-black/[.03] dark:border-hairline-dark dark:text-ink-dark dark:hover:bg-white/[.04]';
-    $addIcon = 'flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-ink text-white dark:bg-ink-dark dark:text-ink';
+    $addRow = 'focus-ring flex min-h-[48px] w-full items-center gap-3 border-t border-hairline px-4 text-callout font-semibold text-brand-600 transition-colors duration-150 hover:bg-black/[.02] dark:border-hairline-dark dark:text-brand-400 dark:hover:bg-white/[.03]';
+    $addIcon = 'flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand-50 text-brand-700 dark:bg-brand-900 dark:text-brand-400';
     $hint = 'mt-2 px-1 text-footnote text-ink-secondary dark:text-ink-dark-secondary';
 @endphp
 
@@ -33,7 +33,7 @@
     <div class="grid gap-8 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start">
         {{-- 1. Basics --}}
         <section aria-labelledby="basics-heading" class="min-w-0 lg:col-start-1 lg:row-start-1">
-            <h2 id="basics-heading" class="group-caption">Basics</h2>
+            <h2 id="basics-heading" class="section-title mb-2">Basics</h2>
             <div class="card space-y-5 p-4 sm:p-5">
                 <div class="grid gap-5 sm:grid-cols-3">
                     <div class="sm:col-span-2">
@@ -69,7 +69,7 @@
                             <label class="relative flex-1">
                                 <input type="radio" name="difficulty" value="{{ $difficulty->value }}" class="peer sr-only"
                                        @checked(old('difficulty', $recipe->difficulty?->value) === $difficulty->value)>
-                                <span class="segment min-h-[40px] w-full justify-center peer-checked:bg-surface-card peer-checked:text-ink peer-checked:shadow-card peer-focus-visible:ring-2 peer-focus-visible:ring-brand-500 dark:peer-checked:bg-surface-raised-dark dark:peer-checked:text-ink-dark">
+                                <span class="segment min-h-[40px] w-full justify-center peer-checked:bg-surface-card peer-checked:text-ink peer-focus-visible:ring-2 peer-focus-visible:ring-brand-600 dark:peer-checked:bg-surface-raised-dark dark:peer-checked:text-ink-dark dark:peer-focus-visible:ring-brand-400">
                                     {{ $difficulty->label() }}
                                 </span>
                             </label>
@@ -84,7 +84,7 @@
         <div class="min-w-0 space-y-8 lg:sticky lg:top-24 lg:col-start-2 lg:row-span-3 lg:row-start-1">
             {{-- 2. Photo --}}
             <section aria-labelledby="photo-heading" x-data="{ preview: null, fileName: '', remove: false }">
-                <h2 id="photo-heading" class="group-caption">Photo</h2>
+                <h2 id="photo-heading" class="section-title mb-2">Photo</h2>
                 <div class="group-inset">
                     <div class="relative aspect-[4/3] w-full overflow-hidden">
                         <template x-if="preview">
@@ -92,15 +92,15 @@
                         </template>
                         <template x-if="!preview">
                             @if ($recipe->image_url)
-                                <x-recipe-image :recipe="$recipe" class="h-full w-full transition-opacity duration-250 ease-apple" x-bind:class="remove && 'opacity-30'" />
+                                <x-recipe-image :recipe="$recipe" class="h-full w-full transition-opacity duration-150" x-bind:class="remove && 'opacity-30'" />
                             @else
-                                <div class="flex h-full w-full flex-col items-center justify-center gap-2 bg-gradient-to-br from-neutral-100 via-neutral-200 to-neutral-300 text-neutral-500 dark:from-neutral-800 dark:via-neutral-900 dark:to-black dark:text-neutral-400">
-                                    <svg class="h-10 w-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m2.25 15.75 5.16-5.16a2.25 2.25 0 0 1 3.18 0l5.16 5.16m-1.5-1.5 1.41-1.41a2.25 2.25 0 0 1 3.18 0l2.91 2.91M3.75 21h16.5A1.5 1.5 0 0 0 21.75 19.5V4.5A1.5 1.5 0 0 0 20.25 3H3.75A1.5 1.5 0 0 0 2.25 4.5v15A1.5 1.5 0 0 0 3.75 21Zm10.5-11.25h.008v.008h-.008V9.75Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z"/></svg>
+                                <div class="flex h-full w-full flex-col items-center justify-center gap-2 bg-black/[.04] text-ink-tertiary dark:bg-white/[.06] dark:text-ink-dark-tertiary">
+                                    <span class="text-3xl" aria-hidden="true">📷</span>
                                     <span class="text-footnote font-medium">No photo yet</span>
                                 </div>
                             @endif
                         </template>
-                        <span x-show="preview" x-cloak class="badge-ink absolute start-3 top-3">New photo</span>
+                        <span x-show="preview" x-cloak class="badge-brand absolute start-3 top-3">New photo</span>
                         <span x-show="remove && !preview" x-cloak class="badge-ink absolute start-3 top-3">Will be removed</span>
                     </div>
 
@@ -108,8 +108,7 @@
                         <input type="file" id="image" name="image" accept="image/jpeg,image/png,image/webp" x-ref="photo" class="peer sr-only"
                                @change="if (preview) URL.revokeObjectURL(preview); const file = $event.target.files[0]; preview = file ? URL.createObjectURL(file) : null; fileName = file ? file.name : ''">
                         <label for="image"
-                               class="btn-ghost cursor-pointer peer-focus-visible:ring-2 peer-focus-visible:ring-brand-500 peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-surface-card dark:peer-focus-visible:ring-offset-surface-card-dark">
-                            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6.83 6.18a2.31 2.31 0 0 1-1.64 1.06c-.38.05-.76.11-1.13.18C3 7.6 2.25 8.5 2.25 9.57V18A2.25 2.25 0 0 0 4.5 20.25h15A2.25 2.25 0 0 0 21.75 18V9.57c0-1.07-.75-1.97-1.81-2.15a47 47 0 0 0-1.13-.18 2.31 2.31 0 0 1-1.64-1.06l-.82-1.31a2.19 2.19 0 0 0-1.74-1.04 48.8 48.8 0 0 0-5.22 0 2.19 2.19 0 0 0-1.74 1.04l-.82 1.31ZM16.5 12.75a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0Zm2.25-2.25h.008v.008h-.008V10.5Z"/></svg>
+                               class="btn-ink cursor-pointer peer-focus-visible:ring-2 peer-focus-visible:ring-brand-600 dark:peer-focus-visible:ring-brand-400">
                             {{ $recipe->image_url ? 'Replace photo' : 'Choose photo' }}
                         </label>
                         <span class="min-w-0 flex-1 truncate text-footnote text-ink-secondary dark:text-ink-dark-secondary" x-text="fileName"></span>
@@ -132,7 +131,7 @@
 
             {{-- 3. Timing & servings --}}
             <section aria-labelledby="timing-heading">
-                <h2 id="timing-heading" class="group-caption">Timing &amp; servings</h2>
+                <h2 id="timing-heading" class="section-title mb-2">Timing &amp; servings</h2>
                 <div class="group-inset">
                     @foreach ([
                         ['id' => 'prep_time', 'label' => 'Prep time', 'sr' => '(minutes)', 'suffix' => 'min', 'min' => 0, 'max' => 1440],
@@ -158,13 +157,13 @@
 
         {{-- 4. Ingredients --}}
         <section aria-labelledby="ingredients-heading" class="min-w-0 lg:col-start-1 lg:row-start-2">
-            <h2 id="ingredients-heading" class="group-caption">Ingredients</h2>
+            <h2 id="ingredients-heading" class="section-title mb-2">Ingredients</h2>
             <x-input-error :messages="$errors->get('ingredients')" class="mb-2 px-1" />
 
             {{-- Suggestions from the shared ingredient list, so names stay consistent. --}}
             <datalist id="ingredient-names">{{-- filled as you type from ingredients.suggest (resources/js/app.js) --}}</datalist>
 
-            <div class="card overflow-hidden">
+            <div class="group-inset">
                 <div class="hidden items-center gap-3 border-b border-hairline px-4 py-2.5 text-footnote font-semibold uppercase tracking-[.08em] text-ink-tertiary dark:border-hairline-dark dark:text-ink-dark-tertiary md:flex" aria-hidden="true">
                     <span class="w-6 shrink-0"></span>
                     <div class="grid flex-1 grid-cols-[minmax(0,1.5fr)_4.5rem_11.5rem_minmax(0,1fr)] gap-2">
@@ -178,7 +177,7 @@
 
                 <ol x-ref="ingredientList">
                     <template x-for="(row, index) in ingredients" :key="row.key">
-                        <li class="px-4 py-3 transition-colors duration-250 ease-apple {{ $rowDivider }}"
+                        <li class="px-4 py-3 transition-colors duration-150 {{ $rowDivider }}"
                             :class="dragging === row.key ? 'bg-black/[.04] dark:bg-white/[.06]' : ''">
                             <div class="flex flex-wrap items-center gap-x-3 gap-y-2 md:flex-nowrap">
                                 <button type="button" tabindex="-1" aria-hidden="true" title="Drag to reorder"
@@ -253,13 +252,13 @@
 
         {{-- 5. Steps --}}
         <section aria-labelledby="steps-heading" class="min-w-0 lg:col-start-1 lg:row-start-3">
-            <h2 id="steps-heading" class="group-caption">Steps</h2>
+            <h2 id="steps-heading" class="section-title mb-2">Steps</h2>
             <x-input-error :messages="$errors->get('steps')" class="mb-2 px-1" />
 
-            <div class="card overflow-hidden">
+            <div class="group-inset">
                 <ol x-ref="stepList">
                     <template x-for="(step, index) in steps" :key="step.key">
-                        <li class="px-4 py-3 transition-colors duration-250 ease-apple {{ $rowDivider }}"
+                        <li class="px-4 py-3 transition-colors duration-150 {{ $rowDivider }}"
                             :class="dragging === step.key ? 'bg-black/[.04] dark:bg-white/[.06]' : ''">
                             <div class="flex flex-wrap items-start gap-x-3 gap-y-2 md:flex-nowrap">
                                 <button type="button" tabindex="-1" aria-hidden="true" title="Drag to reorder"
@@ -267,7 +266,7 @@
                                         @pointerdown="startDrag('steps', index, $event)">
                                     <svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path d="M7 4a1.25 1.25 0 1 1-2.5 0A1.25 1.25 0 0 1 7 4Zm0 6a1.25 1.25 0 1 1-2.5 0A1.25 1.25 0 0 1 7 10Zm-1.25 7.25a1.25 1.25 0 1 0 0-2.5 1.25 1.25 0 0 0 0 2.5ZM15.5 4A1.25 1.25 0 1 1 13 4a1.25 1.25 0 0 1 2.5 0Zm-1.25 7.25a1.25 1.25 0 1 0 0-2.5 1.25 1.25 0 0 0 0 2.5ZM15.5 16a1.25 1.25 0 1 1-2.5 0 1.25 1.25 0 0 1 2.5 0Z"/></svg>
                                 </button>
-                                <span class="mt-2.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-ink text-footnote font-semibold text-white dark:bg-ink-dark dark:text-ink"
+                                <span class="mt-2.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand-50 text-footnote font-semibold text-brand-700 dark:bg-brand-900 dark:text-brand-400"
                                       x-text="index + 1" aria-hidden="true"></span>
                                 <div class="min-w-0 flex-1 basis-[calc(100%-2.5rem)] md:basis-0">
                                     <label class="sr-only" :for="'step-' + index" x-text="'Step ' + (index + 1)"></label>
@@ -305,8 +304,8 @@
         </section>
     </div>
 
-    {{-- Action bar: floats above the tab bar on phones, sits under the form on desktop. --}}
-    <div class="glass sticky bottom-[calc(4.5rem+max(.75rem,env(safe-area-inset-bottom)))] z-20 mt-8 flex items-center gap-2 rounded-full p-1.5 shadow-float sm:justify-end lg:bottom-6">
+    {{-- Action bar: sits above the tab bar on phones, under the form on desktop. --}}
+    <div class="card sticky bottom-[calc(4.5rem+max(.75rem,env(safe-area-inset-bottom)))] z-20 mt-8 flex items-center gap-2 p-2 sm:justify-end lg:bottom-6">
         <a href="{{ $recipe->exists ? route('recipes.show', $recipe) : route('recipes.mine') }}"
            class="btn-ghost flex-1 sm:flex-none">Cancel</a>
         <button type="submit" class="btn-primary flex-1 sm:flex-none">

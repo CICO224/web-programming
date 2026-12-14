@@ -1,5 +1,5 @@
 <section aria-labelledby="profile-heading">
-    <h2 id="profile-heading" class="group-caption">{{ __('Profile Information') }}</h2>
+    <h2 id="profile-heading" class="section-title mb-2">{{ __('Profile Information') }}</h2>
 
     <div class="card p-5 sm:p-6">
         <div class="flex items-center gap-4">

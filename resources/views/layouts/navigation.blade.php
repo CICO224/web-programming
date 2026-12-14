@@ -1,4 +1,4 @@
-{{-- Floating glass top bar: simple on desktop (Discover, Planner, Shopping, Me), minimal on mobile (bottom tab bar carries navigation). --}}
+{{-- Plain top bar (page background, hairline bottom border): simple on desktop (Discover, Planner, Shopping, Me), minimal on mobile (bottom tab bar carries navigation). --}}
 @php
     $discoverActive = request()->routeIs('recipes.index', 'recipes.show');
     $plannerActive = request()->routeIs('planner.*');
@@ -6,16 +6,14 @@
     $meActive = request()->routeIs('profile.*', 'recipes.mine', 'recipes.create', 'recipes.edit', 'favorites.*', 'admin.*');
 @endphp
 
-<nav id="top-bar" aria-label="Main" class="sticky top-0 z-30 px-3 pt-3 sm:px-4 print:hidden">
-    <div class="glass mx-auto max-w-7xl rounded-full shadow-float">
-        <div class="flex h-16 items-center justify-between gap-3 ps-3 pe-2 sm:ps-4">
-            <div class="flex min-w-0 items-center gap-6">
+<nav id="top-bar" aria-label="Main" class="sticky top-0 z-30 border-b border-hairline bg-surface-page dark:border-hairline-dark dark:bg-surface-page-dark print:hidden">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="flex h-14 items-center justify-between gap-3">
+            <div class="flex min-w-0 items-center gap-4">
                 <!-- Logo -->
-                <a href="{{ route('home') }}" class="focus-ring flex min-h-[44px] shrink-0 items-center gap-2 rounded-full pe-1" aria-label="{{ config('app.name') }} home">
-                    <span class="flex h-9 w-9 items-center justify-center rounded-full bg-ink dark:bg-ink-dark">
-                        <x-application-logo class="h-5 w-5 fill-current text-brand-500" />
-                    </span>
-                    <span class="text-headline tracking-tight text-ink dark:text-ink-dark">{{ config('app.name') }}</span>
+                <a href="{{ route('home') }}" class="focus-ring flex min-h-[44px] shrink-0 items-center gap-2 rounded-control pe-1" aria-label="{{ config('app.name') }} home">
+                    <x-app-icon class="h-8 w-8" />
+                    <span class="text-headline text-ink dark:text-ink-dark">{{ config('app.name') }}</span>
                 </a>
 
                 <!-- Desktop Navigation Links -->
@@ -39,7 +37,7 @@
                 {{-- Mobile quick action --}}
                 <div class="flex items-center lg:hidden">
                     @auth
-                        <a href="{{ route('recipes.create') }}" class="icon-btn bg-brand-700 text-white hover:bg-brand-800" aria-label="{{ __('New recipe') }}">
+                        <a href="{{ route('recipes.create') }}" class="icon-btn bg-brand-600 text-white hover:bg-brand-700 dark:bg-brand-400 dark:text-brand-950 dark:hover:bg-brand-300" aria-label="{{ __('New recipe') }}">
                             <svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10.75 4.75a.75.75 0 0 0-1.5 0v4.5h-4.5a.75.75 0 0 0 0 1.5h4.5v4.5a.75.75 0 0 0 1.5 0v-4.5h4.5a.75.75 0 0 0 0-1.5h-4.5v-4.5Z"/></svg>
                         </a>
                     @else
@@ -58,12 +56,12 @@
                         <x-dropdown align="right" width="48">
                             <x-slot name="trigger">
                                 <button @class([
-                                            'focus-ring inline-flex min-h-[44px] items-center gap-2 rounded-full py-1 ps-1 pe-3 text-callout font-medium transition duration-250 ease-apple',
-                                            'bg-ink text-white dark:bg-ink-dark dark:text-ink' => $meActive,
-                                            'text-ink hover:bg-black/5 dark:text-ink-dark dark:hover:bg-white/10' => ! $meActive,
+                                            'focus-ring inline-flex min-h-[44px] items-center gap-2 rounded-control px-2 text-callout transition duration-150',
+                                            'font-semibold text-brand-700 dark:text-brand-400' => $meActive,
+                                            'font-medium text-ink-secondary hover:text-ink dark:text-ink-dark-secondary dark:hover:text-ink-dark' => ! $meActive,
                                         ])
                                         aria-label="{{ __('Me menu for :name', ['name' => Auth::user()->name]) }}">
-                                    <x-avatar :user="Auth::user()" size="h-9 w-9 text-xs" />
+                                    <x-avatar :user="Auth::user()" size="h-8 w-8 text-xs" />
                                     <span class="max-w-[7rem] truncate">{{ __('Me') }}</span>
                                     <svg class="h-4 w-4 opacity-70" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
                                         <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" />
@@ -103,7 +101,7 @@
                             </x-slot>
                         </x-dropdown>
                     @else
-                        <a href="{{ route('login') }}" class="btn text-ink hover:bg-black/5 dark:text-ink-dark dark:hover:bg-white/10">{{ __('Log in') }}</a>
+                        <a href="{{ route('login') }}" class="btn-ghost">{{ __('Log in') }}</a>
                         <a href="{{ route('register') }}" class="btn-ink">{{ __('Sign up') }}</a>
                     @endauth
                 </div>

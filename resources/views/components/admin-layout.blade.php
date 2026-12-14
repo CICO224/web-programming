@@ -9,17 +9,17 @@
         'admin.categories.index' => ['Categories', 'M4 4h7v7H4V4Zm9 0h7v7h-7V4ZM4 13h7v7H4v-7Zm9 0h7v7h-7v-7Z'],
         'admin.reviews.index' => ['Reviews', 'm12 3 2.7 5.5 6 .9-4.4 4.2 1 6-5.3-2.8-5.3 2.8 1-6L3.3 9.4l6-.9L12 3Z'],
     ];
-    $on = 'bg-ink text-white dark:bg-ink-dark dark:text-ink';
+    $on = 'bg-brand-50 text-brand-700 dark:bg-brand-900 dark:text-brand-400';
     $off = 'text-ink-secondary hover:bg-black/5 hover:text-ink dark:text-ink-dark-secondary dark:hover:bg-white/10 dark:hover:text-ink-dark';
 @endphp
 
 <x-app-layout>
-    <x-slot name="title">Admin · {{ $title }}</x-slot>
+    <x-slot name="title">Admin Â· {{ $title }}</x-slot>
 
     <x-slot name="header">
         <div>
             <p class="eyebrow">Admin</p>
-            <h1 class="mt-1 text-large-title tracking-tight text-ink dark:text-ink-dark">{{ $title }}</h1>
+            <h1 class="page-title mt-1">{{ $title }}</h1>
         </div>
     </x-slot>
 
@@ -36,12 +36,12 @@
                 </div>
             </nav>
 
-            {{-- Desktop: sidebar card, active item is a black pill. --}}
+            {{-- Desktop: sidebar card, active item is a tint. --}}
             <aside class="hidden lg:block">
                 <nav class="card sticky top-24 space-y-1 p-3" aria-label="Admin sections">
                     @foreach ($tabs as $route => [$label, $icon])
                         <a href="{{ route($route) }}"
-                           @class(['focus-ring flex min-h-[44px] items-center gap-3 rounded-full px-4 text-callout font-medium transition duration-250 ease-apple', $on => request()->routeIs($route), $off => ! request()->routeIs($route)])
+                           @class(['focus-ring flex min-h-[44px] items-center gap-3 rounded-control px-3 text-callout font-medium transition duration-150', $on => request()->routeIs($route), $off => ! request()->routeIs($route)])
                            @if (request()->routeIs($route)) aria-current="page" @endif>
                             <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ $icon }}"/></svg>
                             {{ $label }}

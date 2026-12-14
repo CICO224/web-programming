@@ -7,7 +7,7 @@
 @props(['recipe', 'favorited' => false, 'count' => null, 'variant' => 'icon'])
 
 @php
-    $iconClasses = 'focus-ring flex h-11 w-11 items-center justify-center rounded-full bg-white/75 ring-1 ring-black/5 backdrop-blur-md transition duration-250 ease-apple hover:scale-105 active:scale-97 dark:bg-black/55 dark:ring-white/10';
+    $iconClasses = 'focus-ring flex h-11 w-11 items-center justify-center rounded-full bg-white ring-1 ring-hairline transition duration-150 active:scale-[.98] dark:bg-surface-raised-dark dark:ring-hairline-dark';
     $fullClasses = 'btn-ghost';
     $heart = 'M10 17.5s-6.5-3.9-6.5-8.6A3.6 3.6 0 0 1 10 6.4a3.6 3.6 0 0 1 6.5 2.5c0 4.7-6.5 8.6-6.5 8.6Z';
 @endphp
@@ -28,8 +28,8 @@
                     aria-label="{{ $favorited ? 'Remove from favorites' : 'Save to favorites' }}"
                 @endif>
             <svg class="h-5 w-5" viewBox="0 0 20 20" stroke-width="1.6"
-                 :class="favorited ? 'fill-brand-500 stroke-brand-500' : 'fill-none stroke-ink dark:stroke-ink-dark'"
-                 @class(['fill-brand-500 stroke-brand-500' => $favorited, 'fill-none stroke-ink dark:stroke-ink-dark' => ! $favorited])
+                 :class="favorited ? 'fill-brand-600 stroke-brand-600 dark:fill-brand-400 dark:stroke-brand-400' : 'fill-none stroke-ink dark:stroke-ink-dark'"
+                 @class(['fill-brand-600 stroke-brand-600 dark:fill-brand-400 dark:stroke-brand-400' => $favorited, 'fill-none stroke-ink dark:stroke-ink-dark' => ! $favorited])
                  aria-hidden="true">
                 <path stroke-linejoin="round" d="{{ $heart }}"/>
             </svg>
