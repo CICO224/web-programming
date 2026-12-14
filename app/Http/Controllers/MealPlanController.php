@@ -13,7 +13,7 @@ use Illuminate\View\View;
 
 class MealPlanController extends Controller
 {
-    /** The weekly planner grid: 7 days x 4 meals. */
+    /** The weekly planner grid: 7 days x 2 meals. */
     public function index(Request $request): View
     {
         $user = $request->user();
@@ -90,40 +90,6 @@ class MealPlanController extends Controller
         $mealPlan->delete();
 
         return redirect()->route('planner.index', ['week' => $week]);
-    }
-
-    /**
-     * Copy every meal from the previous week into this week. Meals that are
-     * already there are skipped, so clicking twice doesn't double the plan.
-     */
-    public function copyPreviousWeek(Request $request): RedirectResponse
-    {
-        $user = $request->user();
-        $weekStart = Week::start($request->input('week'));
-        $slotKey = fn (MealPlan $p) => $p->recipe_id.'|'.$p->date->toDateString().'|'.$p->meal_type->value;
-
-        $existing = $user->mealPlans()->inWeek($weekStart)->get()->map($slotKey);
-        $previous = $user->mealPlans()->inWeek($weekStart->subWeek())->get();
-        $copied = 0;
-
-        foreach ($previous as $plan) {
-            $copy = $plan->replicate(['created_at', 'updated_at']);
-            $copy->date = $plan->date->copy()->addWeek();
-
-            if (! $existing->contains($slotKey($copy))) {
-                $copy->save();
-                $copied++;
-            }
-        }
-
-        $message = match (true) {
-            $previous->isEmpty() => 'Last week was empty, so there was nothing to copy.',
-            $copied === 0 => 'Everything from last week is already in this week.',
-            default => "Copied {$copied} ".str('meal')->plural($copied).' from last week.',
-        };
-
-        return redirect()->route('planner.index', ['week' => $weekStart->toDateString()])
-            ->with('success', $message);
     }
 
     /** Remove every meal in the given week. */

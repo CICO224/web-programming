@@ -28,6 +28,7 @@ class TrustedProxiesTest extends TestCase
     {
         return $this->configFileWithEnv('trustedproxy', ['TRUSTED_PROXIES' => $value])['proxies'];
     }
+
     /** @return array{ip: string, secure: bool} */
     private function clientSeenBy(string|array $proxies, string $remoteAddr, string $forwardedFor): array
     {
@@ -99,14 +100,14 @@ class TrustedProxiesTest extends TestCase
 
     public function test_x_forwarded_for_is_ignored_when_no_proxy_is_trusted(): void
     {
-        for ($i = 1; $i <= 30; $i++) {
+        for ($i = 1; $i <= 60; $i++) {
             $this->withHeaders(['X-Forwarded-For' => "10.0.0.{$i}"])
-                ->get(route('what-can-i-cook'))
+                ->get(route('ingredients.suggest', ['q' => 'ga']))
                 ->assertOk();
         }
 
         $this->withHeaders(['X-Forwarded-For' => '10.0.0.99'])
-            ->get(route('what-can-i-cook'))
+            ->get(route('ingredients.suggest', ['q' => 'ga']))
             ->assertStatus(429);
     }
 
@@ -114,13 +115,13 @@ class TrustedProxiesTest extends TestCase
     {
         config(['trustedproxy.proxies' => '*']);
 
-        for ($i = 1; $i <= 30; $i++) {
+        for ($i = 1; $i <= 60; $i++) {
             $this->withHeaders(['X-Forwarded-For' => '203.0.113.10'])
-                ->get(route('what-can-i-cook'))
+                ->get(route('ingredients.suggest', ['q' => 'ga']))
                 ->assertOk();
         }
 
-        $this->withHeaders(['X-Forwarded-For' => '203.0.113.10'])->get(route('what-can-i-cook'))->assertStatus(429);
-        $this->withHeaders(['X-Forwarded-For' => '203.0.113.11'])->get(route('what-can-i-cook'))->assertOk();
+        $this->withHeaders(['X-Forwarded-For' => '203.0.113.10'])->get(route('ingredients.suggest', ['q' => 'ga']))->assertStatus(429);
+        $this->withHeaders(['X-Forwarded-For' => '203.0.113.11'])->get(route('ingredients.suggest', ['q' => 'ga']))->assertOk();
     }
 }

@@ -2,25 +2,29 @@
 
 # MealMate
 
-**Recipe sharing and weekly meal planning.** Users share recipes, rate and save them, put them on a
-weekly meal plan, and get one shopping list with every ingredient added up.
+**Recipe sharing and weekly meal planning.** Find recipes, plan your week, and shop with one combined list.
 
 Final project for **COMP6821001 – Web Programming**, built with **Laravel 11**, **MySQL**, Blade,
 Tailwind CSS and Alpine.js.
+
+## How it works: Find -> Plan -> Shop
+
+1. **Find** recipes by name, ingredient, or category.
+2. **Plan** your week across 7 days (lunch and dinner).
+3. **Shop** with an auto-built list that combines and scales every ingredient.
 
 ## Features
 
 | Area | What it does |
 |---|---|
-| Accounts | Register, log in, password reset, profile photo and bio, public cook profiles |
+| Accounts | Register, log in, password reset, profile name/email/password |
 | Recipes | Create, edit and delete with photo, ingredients (amount + unit) and steps; only the owner or an admin can change one |
-| Browse | Search by name **or ingredient**, filter by category, difficulty and time, sort by newest / top rated / most saved / quickest |
+| Browse | Search by name **or ingredient**, filter by category, newest first |
 | Reviews & favorites | 1–5 star reviews (one per user, not on your own recipe), ♡ save without reloading |
 | Servings scaler | Change servings on a recipe page and every amount updates |
-| Meal planner | 7 days × breakfast / lunch / dinner / snack, recipe picker, copy last week, clear week |
-| Shopping list | Adds up the week's ingredients (200 g + 0.3 kg chicken = 500 g), scaled to planned servings; tick off items, print, or download a PDF |
-| What can I cook? | Enter what's in your fridge and get recipes ranked by how much you already have |
-| Admin panel | Dashboard with charts, manage users and roles, recipes, categories, ingredient rename/merge, review moderation |
+| Meal planner | 7 days × lunch / dinner (14 slots), recipe picker, clear week |
+| Shopping list | Adds up the week's ingredients (200 g + 0.3 kg chicken = 500 g), scaled to planned servings; tick off items or reset |
+| Admin panel | Dashboard with summary counts, manage users and roles, recipes, categories, review moderation |
 
 ## Database
 
@@ -51,7 +55,6 @@ The shared `ingredients` table is what makes the shopping list work: every recip
 | `app/Models/` | Tables and their relationships |
 | `app/Policies/` | Who may edit or delete what |
 | `app/Services/ShoppingListBuilder.php` | Shopping list maths (scale, convert, add up) |
-| `app/Services/RecipeMatcher.php` | "What can I cook?" ranking |
 | `app/Actions/SaveRecipe.php` | Saving a recipe with its photo, ingredients and steps |
 | `resources/views/` | Blade pages; `components/` for reusable parts |
 | `resources/js/app.js` | Alpine.js parts: form rows, heart button, planner picker, scaler |

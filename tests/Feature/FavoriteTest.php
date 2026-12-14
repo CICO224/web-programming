@@ -5,8 +5,6 @@ namespace Tests\Feature;
 use App\Models\Recipe;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Http\UploadedFile;
-use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
 class FavoriteTest extends TestCase
@@ -64,23 +62,6 @@ class FavoriteTest extends TestCase
 
         $this->post(route('favorites.store', $recipe))->assertRedirect(route('login'));
         $this->get(route('favorites.index'))->assertRedirect(route('login'));
-    }
-
-    public function test_profile_photo_and_bio_can_be_updated(): void
-    {
-        Storage::fake('public');
-        $user = User::factory()->create();
-
-        $this->actingAs($user)->patch(route('profile.update'), [
-            'name' => $user->name,
-            'email' => $user->email,
-            'bio' => 'I cook every weekend.',
-            'avatar' => UploadedFile::fake()->image('me.jpg', 200, 200),
-        ])->assertSessionHasNoErrors();
-
-        $user->refresh();
-        $this->assertSame('I cook every weekend.', $user->bio);
-        Storage::disk('public')->assertExists($user->avatar);
     }
 
     public function test_email_with_line_breaks_is_rejected(): void

@@ -7,7 +7,7 @@
 @props(['recipe', 'favorited' => false, 'count' => null, 'variant' => 'icon'])
 
 @php
-    $iconClasses = 'focus-ring flex h-10 w-10 items-center justify-center rounded-full bg-white/75 ring-1 ring-black/5 backdrop-blur-md transition duration-250 ease-apple hover:scale-105 active:scale-97 dark:bg-black/55 dark:ring-white/10';
+    $iconClasses = 'focus-ring flex h-11 w-11 items-center justify-center rounded-full bg-white/75 ring-1 ring-black/5 backdrop-blur-md transition duration-250 ease-apple hover:scale-105 active:scale-97 dark:bg-black/55 dark:ring-white/10';
     $fullClasses = 'btn-ghost';
     $heart = 'M10 17.5s-6.5-3.9-6.5-8.6A3.6 3.6 0 0 1 10 6.4a3.6 3.6 0 0 1 6.5 2.5c0 4.7-6.5 8.6-6.5 8.6Z';
 @endphp

@@ -33,14 +33,13 @@
                 @endif
 
                 <div class="flex flex-wrap items-center gap-x-4 gap-y-3">
-                    <a href="{{ route('cooks.show', $recipe->user) }}"
-                       class="focus-ring flex min-h-[44px] items-center gap-3 rounded-full py-1 pe-4 ps-1 transition duration-250 ease-apple hover:bg-black/[.04] dark:hover:bg-white/[.06]">
+                    <div class="flex min-h-[44px] items-center gap-3 py-1 pe-2">
                         <x-avatar :user="$recipe->user" size="h-11 w-11 text-callout" />
                         <span class="text-callout leading-tight">
                             <span class="block font-semibold text-ink dark:text-ink-dark">{{ $recipe->user->name }}</span>
                             <span class="block text-footnote text-ink-tertiary dark:text-ink-dark-tertiary">Posted {{ $recipe->created_at->format('j M Y') }}</span>
                         </span>
-                    </a>
+                    </div>
 
                     <a href="#reviews" class="glass focus-ring inline-flex min-h-[44px] items-center rounded-full px-4 transition duration-250 ease-apple hover:bg-white dark:hover:bg-white/10">
                         <x-star-rating :rating="$recipe->reviews_avg_rating" :count="$recipe->reviews_count" />

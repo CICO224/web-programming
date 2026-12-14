@@ -91,12 +91,12 @@
             @forelse ($recipe->reviews as $review)
                 <article class="card p-5 sm:p-6">
                     <div class="flex items-start gap-3">
-                        <a href="{{ route('cooks.show', $review->user) }}" class="focus-ring shrink-0 rounded-full" tabindex="-1" aria-hidden="true"><x-avatar :user="$review->user" size="h-11 w-11 text-callout" /></a>
+                        <x-avatar :user="$review->user" size="h-11 w-11 text-callout" />
                         <div class="min-w-0 flex-1">
                             <div class="flex flex-wrap items-start justify-between gap-x-3 gap-y-1">
                                 <div class="min-w-0">
                                     <div class="flex flex-wrap items-center gap-2">
-                                        <a href="{{ route('cooks.show', $review->user) }}" class="focus-ring rounded-control text-callout font-semibold text-ink hover:underline dark:text-ink-dark">{{ $review->user->name }}</a>
+                                        <span class="text-callout font-semibold text-ink dark:text-ink-dark">{{ $review->user->name }}</span>
                                         @if ($review->user_id === auth()->id())
                                             <span class="badge-ink">You</span>
                                         @endif

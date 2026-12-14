@@ -7,7 +7,6 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Redirect;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
 
 class ProfileController extends Controller
@@ -28,25 +27,13 @@ class ProfileController extends Controller
     public function update(ProfileUpdateRequest $request): RedirectResponse
     {
         $user = $request->user();
-        $user->fill($request->safe()->only(['name', 'email', 'bio']));
+        $user->fill($request->safe()->only(['name', 'email']));
 
         if ($user->isDirty('email')) {
             $user->email_verified_at = null;
         }
 
-        // Profile photo: replace or remove, then delete the old file.
-        $oldAvatar = $user->avatar;
-        if ($request->hasFile('avatar')) {
-            $user->avatar = $request->file('avatar')->store('avatars', 'public');
-        } elseif ($request->boolean('remove_avatar')) {
-            $user->avatar = null;
-        }
-
         $user->save();
-
-        if ($oldAvatar && $oldAvatar !== $user->avatar) {
-            Storage::disk('public')->delete($oldAvatar);
-        }
 
         return Redirect::route('profile.edit')->with('status', 'profile-updated');
     }

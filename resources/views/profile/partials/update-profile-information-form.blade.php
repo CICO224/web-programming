@@ -2,41 +2,23 @@
     <h2 id="profile-heading" class="group-caption">{{ __('Profile Information') }}</h2>
 
     <div class="card p-5 sm:p-6">
-        <p class="text-callout text-ink-secondary dark:text-ink-dark-secondary">
-            {{ __("Update your account's profile information and email address.") }}
-        </p>
+        <div class="flex items-center gap-4">
+            <x-avatar :user="$user" size="h-14 w-14 text-lg" />
+            <div class="min-w-0">
+                <p class="truncate text-headline text-ink dark:text-ink-dark">{{ $user->name }}</p>
+                <p class="truncate text-callout text-ink-secondary dark:text-ink-dark-secondary">
+                    {{ __("Update your account's name and email address.") }}
+                </p>
+            </div>
+        </div>
 
         <form id="send-verification" method="post" action="{{ route('verification.send') }}">
             @csrf
         </form>
 
-        <form method="post" action="{{ route('profile.update') }}" enctype="multipart/form-data" class="mt-5 space-y-5">
+        <form method="post" action="{{ route('profile.update') }}" class="mt-6 space-y-5">
             @csrf
             @method('patch')
-
-            <div x-data="{ preview: null }">
-                <x-input-label for="avatar" value="Profile photo" />
-                <div class="mt-2 flex items-center gap-4">
-                    <template x-if="preview">
-                        <img :src="preview" alt="New photo preview" class="h-16 w-16 rounded-full object-cover">
-                    </template>
-                    <template x-if="!preview">
-                        <x-avatar :user="$user" size="h-16 w-16 text-xl" />
-                    </template>
-                    <div class="min-w-0 space-y-2">
-                        <input id="avatar" type="file" name="avatar" accept="image/jpeg,image/png,image/webp"
-                               @change="preview = $event.target.files[0] ? URL.createObjectURL($event.target.files[0]) : null"
-                               class="focus-ring block w-full rounded-full text-footnote text-ink-secondary file:mr-3 file:min-h-[36px] file:cursor-pointer file:rounded-full file:border-0 file:bg-ink file:px-4 file:py-2 file:text-footnote file:font-semibold file:text-white hover:file:bg-black dark:text-ink-dark-secondary dark:file:bg-ink-dark dark:file:text-ink dark:hover:file:bg-white">
-                        @if ($user->avatar)
-                            <label class="inline-flex min-h-[44px] cursor-pointer items-center gap-3 text-callout text-ink-secondary dark:text-ink-dark-secondary">
-                                <input type="checkbox" name="remove_avatar" value="1" class="check">
-                                Remove photo
-                            </label>
-                        @endif
-                    </div>
-                </div>
-                <x-input-error :messages="$errors->get('avatar')" />
-            </div>
 
             <div>
                 <x-input-label for="name" :value="__('Name')" />
@@ -66,15 +48,6 @@
                         @endif
                     </div>
                 @endif
-            </div>
-
-            <div>
-                <x-input-label for="bio" value="About you (shown on your public profile)" />
-                <textarea id="bio" name="bio" rows="3" maxlength="500"
-                          placeholder="e.g. Home cook who loves spicy food and quick weeknight dinners."
-                          class="field">{{ old('bio', $user->bio) }}</textarea>
-                <x-input-error :messages="$errors->get('bio')" />
-                <a href="{{ route('cooks.show', $user) }}" class="text-link mt-2 inline-flex min-h-[44px] items-center text-callout">View your public profile &rarr;</a>
             </div>
 
             <div class="flex items-center gap-4">
