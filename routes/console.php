@@ -1,12 +1,15 @@
 <?php
 
 use App\Enums\Role;
+use App\Models\Recipe;
 use App\Models\User;
 use Database\Seeders\DatabaseSeeder;
+use Database\Seeders\RecipeSeeder;
 use Illuminate\Support\ConfigurationUrlParser;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
 
 /*
  * php artisan mealmate:check-db
@@ -92,3 +95,48 @@ Artisan::command('mealmate:sync-admin', function () {
 
     $this->info('Admin ready: log in as admin@mealmate.test with your DEMO_PASSWORD.');
 })->purpose('Create or update the admin account from DEMO_PASSWORD');
+
+/*
+ * php artisan mealmate:attach-demo-photos
+ *
+ * Copies bundled demo recipe photos into public storage and attaches them to
+ * any matching demo recipes that do not already have a photo. Never overwrites
+ * an existing image.
+ */
+Artisan::command('mealmate:attach-demo-photos', function () {
+    $recipes = require database_path('seeders/data/recipes.php');
+    $attached = 0;
+
+    foreach ($recipes as $data) {
+        $file = $data['image'] ?? null;
+
+        if (! $file) {
+            continue;
+        }
+
+        $slug = Str::slug($data['title']);
+
+        $matches = Recipe::query()
+            ->where(function ($query) use ($data, $slug) {
+                $query->where('title', $data['title'])
+                    ->orWhere('slug', $slug);
+            })
+            ->where(function ($query) {
+                $query->whereNull('image')->orWhere('image', '');
+            })
+            ->get();
+
+        foreach ($matches as $recipe) {
+            $path = RecipeSeeder::copyImage($file);
+
+            if (! $path) {
+                continue;
+            }
+
+            $recipe->forceFill(['image' => $path])->save();
+            $attached++;
+        }
+    }
+
+    $this->info("Attached demo photos to {$attached} ".Str::plural('recipe', $attached).'.');
+})->purpose('Attach bundled demo photos to demo recipes that do not have one');

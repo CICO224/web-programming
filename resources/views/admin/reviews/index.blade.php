@@ -3,7 +3,7 @@
         <div class="segmented">
             <a href="{{ route('admin.reviews.index') }}" @class(['segment min-h-[44px]', 'segment-active' => ! $rating]) @if (! $rating) aria-current="true" @endif>All</a>
             @foreach ([1, 2, 3, 4, 5] as $stars)
-                <a href="{{ route('admin.reviews.index', ['rating' => $stars]) }}" @class(['segment min-h-[44px]', 'segment-active' => $rating === $stars]) @if ($rating === $stars) aria-current="true" @endif>{{ $stars }} ★</a>
+                <a href="{{ route('admin.reviews.index', ['rating' => $stars]) }}" @class(['segment min-h-[44px]', 'segment-active' => $rating === $stars]) @if ($rating === $stars) aria-current="true" @endif><span class="inline-flex items-center gap-1">{{ $stars }} <x-icon name="star" :solid="true" class="h-3.5 w-3.5" /></span></a>
             @endforeach
         </div>
     </nav>
@@ -23,7 +23,7 @@
                 @forelse ($reviews as $review)
                     <tr>
                         <td class="min-w-[14rem] max-w-md">
-                            <span class="text-brand-600 dark:text-brand-400" aria-label="{{ $review->rating }} out of 5 stars">{{ str_repeat('★', $review->rating) }}<span class="text-ink-tertiary/40 dark:text-ink-dark-tertiary/60">{{ str_repeat('★', 5 - $review->rating) }}</span></span>
+                            <span class="inline-flex shrink-0 items-center text-brand-600 dark:text-brand-400" role="img" aria-label="{{ $review->rating }} out of 5 stars">@for ($i = 1; $i <= 5; $i++)<x-icon name="star" :solid="$i <= $review->rating" @class(['h-4 w-4', 'opacity-30' => $i > $review->rating]) />@endfor</span>
                             <p class="mt-0.5 !text-ink-secondary dark:!text-ink-dark-secondary">{{ $review->comment ?: '(no comment)' }}</p>
                         </td>
                         <td><a href="{{ route('recipes.show', $review->recipe) }}#reviews" class="text-link">{{ $review->recipe->title }}</a></td>

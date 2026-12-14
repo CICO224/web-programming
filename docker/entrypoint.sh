@@ -42,6 +42,7 @@ php artisan migrate --force
 # First deploy only: fill an empty database with the demo recipes and users.
 if [ "${SEED_DEMO_DATA:-false}" = "true" ]; then
     php artisan mealmate:seed-demo
+    php artisan mealmate:attach-demo-photos || true
 fi
 
 # Keep admin@mealmate.test in step with DEMO_PASSWORD (creates it if missing).

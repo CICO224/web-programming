@@ -60,7 +60,7 @@
                                 <span class="text-ink-secondary dark:text-ink-dark-secondary">on</span>
                                 <a href="{{ route('recipes.show', $review->recipe) }}" class="text-link">{{ $review->recipe->title }}</a>
                             </span>
-                            <span class="shrink-0 text-brand-600 dark:text-brand-400" aria-label="{{ $review->rating }} out of 5 stars">{{ str_repeat('★', $review->rating) }}<span class="text-ink-tertiary/40 dark:text-ink-dark-tertiary/60">{{ str_repeat('★', 5 - $review->rating) }}</span></span>
+                            <span class="inline-flex shrink-0 items-center text-brand-600 dark:text-brand-400" role="img" aria-label="{{ $review->rating }} out of 5 stars">@for ($i = 1; $i <= 5; $i++)<x-icon name="star" :solid="$i <= $review->rating" @class(['h-4 w-4', 'opacity-30' => $i > $review->rating]) />@endfor</span>
                         </div>
                         @if ($review->comment)
                             <p class="truncate text-footnote text-ink-secondary dark:text-ink-dark-secondary">{{ $review->comment }}</p>

@@ -1,4 +1,4 @@
-/* Self-hosted Inter (fallback for platforms with no San Francisco). Only the
+﻿/* Self-hosted Inter (fallback for platforms with no San Francisco). Only the
    weights actually used in the type scale are loaded. */
 @import '@fontsource/inter/400.css';
 @import '@fontsource/inter/500.css';
@@ -29,13 +29,12 @@
 @layer components {
     /* Solid content card: flat, hairline ring, no shadow. */
     .card {
-        @apply rounded-card bg-surface-card ring-1 ring-hairline dark:bg-surface-card-dark dark:ring-hairline-dark;
+        @apply rounded-card bg-surface-card p-4 ring-1 ring-hairline dark:bg-surface-card-dark dark:ring-hairline-dark sm:p-5;
     }
-
 
     /* Buttons */
     .btn {
-        @apply focus-ring inline-flex min-h-[44px] items-center justify-center gap-2 rounded-control px-4 text-callout font-semibold transition duration-150 active:scale-[.98] disabled:pointer-events-none disabled:opacity-40;
+        @apply focus-ring inline-flex min-h-[44px] items-center justify-center gap-2 rounded-control px-5 text-callout font-semibold transition duration-150 active:scale-[.98] disabled:pointer-events-none disabled:opacity-40;
     }
     .btn-primary {
         @apply btn bg-brand-600 text-white hover:bg-brand-700 dark:bg-brand-400 dark:text-brand-950 dark:hover:bg-brand-300;
@@ -82,7 +81,7 @@
     }
     /* Small grey label above a group. */
     .section-title {
-        @apply mb-2 px-1 text-footnote font-medium uppercase tracking-wide text-ink-secondary dark:text-ink-dark-secondary;
+        @apply mb-3 px-1 text-footnote font-medium uppercase tracking-wide text-ink-secondary dark:text-ink-dark-secondary;
     }
     .text-link {
         @apply focus-ring rounded-control font-semibold text-brand-700 hover:underline dark:text-brand-400;
@@ -115,10 +114,10 @@
 
     /* ---- iOS inset grouped list ---- */
     .group-inset {
-        @apply card divide-y divide-hairline overflow-hidden rounded-[12px] p-0 dark:divide-hairline-dark;
+        @apply card divide-y divide-hairline overflow-hidden rounded-[12px] p-0 sm:p-0 dark:divide-hairline-dark;
     }
     .group-row {
-        @apply flex min-h-[44px] items-center gap-3 px-4 py-3;
+        @apply flex min-h-[52px] items-center gap-3 px-4 py-3;
     }
     .group-caption {
         @apply mt-2 px-1 text-footnote text-ink-secondary dark:text-ink-dark-secondary;

@@ -3,9 +3,9 @@
 <x-app-layout>
     <x-slot name="title">{{ $recipe->title }}</x-slot>
 
-    <div class="mx-auto max-w-5xl px-4 pb-16 pt-6 sm:px-6 lg:px-8">
+    <div class="mx-auto max-w-5xl px-4 pb-28 pt-6 sm:px-6 lg:pb-12">
         {{-- Photo --}}
-        <div class="overflow-hidden rounded-[12px] bg-surface-card ring-1 ring-hairline dark:bg-surface-card-dark dark:ring-hairline-dark">
+        <div class="overflow-hidden rounded-xl bg-surface-card ring-1 ring-hairline dark:bg-surface-card-dark dark:ring-hairline-dark">
             <x-recipe-image :recipe="$recipe" loading="eager" class="aspect-[4/3] w-full sm:aspect-[16/9]" />
         </div>
 
@@ -22,17 +22,17 @@
 
                 {{-- One meta line --}}
                 <p class="flex flex-wrap items-center gap-x-2 gap-y-1 text-callout text-ink-secondary dark:text-ink-dark-secondary">
-                    <span>Prep {{ $recipe->prep_time }} min</span>
+                    <span class="inline-flex items-center gap-1.5"><x-icon name="clock" class="h-4 w-4" />Prep {{ $recipe->prep_time }} min</span>
                     <span aria-hidden="true">·</span>
                     <span>Cook {{ $recipe->cook_time }} min</span>
                     <span aria-hidden="true">·</span>
                     <span>{{ $recipe->difficulty->label() }}</span>
                     <span aria-hidden="true">·</span>
-                    <span>{{ $recipe->servings }} {{ Str::plural('serving', $recipe->servings) }}</span>
+                    <span class="inline-flex items-center gap-1.5"><x-icon name="users" class="h-4 w-4" />{{ $recipe->servings }} {{ Str::plural('serving', $recipe->servings) }}</span>
                     @if ($recipe->reviews_count > 0)
                         <span aria-hidden="true">·</span>
                         <a href="#reviews" class="text-link inline-flex items-center gap-1">
-                            ★ {{ number_format($recipe->reviews_avg_rating, 1) }} ({{ $recipe->reviews_count }})
+                            <x-icon name="star" :solid="true" class="h-4 w-4" /> {{ number_format($recipe->reviews_avg_rating, 1) }} ({{ $recipe->reviews_count }})
                         </a>
                     @endif
                 </p>
@@ -46,7 +46,7 @@
                 <p class="max-w-3xl text-body text-ink-secondary dark:text-ink-dark-secondary">{{ $recipe->description }}</p>
             @endif
 
-            <div class="flex flex-wrap items-center gap-2 pt-1">
+            <div class="flex flex-wrap items-center gap-3 pt-1">
                 <x-add-to-plan :recipe="$recipe" />
                 <x-favorite-button :recipe="$recipe" :favorited="$isFavorited" :count="$recipe->favorited_by_count" variant="full" />
 
@@ -57,17 +57,17 @@
         </section>
 
         {{-- Ingredients & Steps as grouped lists --}}
-        <div class="mt-10 grid gap-8 lg:grid-cols-12 lg:items-start">
+        <div class="mt-8 grid gap-8 lg:grid-cols-12 lg:items-start">
             <section class="min-w-0 lg:col-span-5"
                      aria-labelledby="ingredients-heading"
                      x-data="servingsScaler({{ $recipe->servings }})">
-                <div class="flex items-center justify-between gap-3">
-                    <h2 id="ingredients-heading" class="section-title">Ingredients</h2>
+                <div class="mb-3 flex items-center justify-between gap-3">
+                    <h2 id="ingredients-heading" class="section-title !mb-0">Ingredients</h2>
                     <span class="text-footnote text-ink-tertiary dark:text-ink-dark-tertiary">{{ $recipe->ingredients->count() }} {{ Str::plural('item', $recipe->ingredients->count()) }}</span>
                 </div>
 
                 {{-- Servings stepper --}}
-                <div class="group-inset mt-2">
+                <div class="group-inset">
                     <div class="group-row justify-between gap-3">
                         <span class="text-callout font-medium text-ink dark:text-ink-dark" id="servings-label">Servings</span>
                         <div class="segmented" role="group" aria-labelledby="servings-label">
@@ -94,7 +94,7 @@
                         @foreach ($recipe->ingredients as $ingredient)
                             @php($pivot = $ingredient->pivot)
                             <li class="group-row p-0">
-                                <label class="flex min-h-[44px] w-full cursor-pointer items-start gap-3 px-4 py-3">
+                                <label class="flex min-h-[52px] w-full cursor-pointer items-start gap-3 px-4 py-3">
                                     <input type="checkbox" class="check peer mt-0.5 shrink-0 cursor-pointer" @change="count()">
                                     <span class="flex min-w-0 flex-1 gap-3 text-callout text-ink transition-opacity duration-150 peer-checked:text-ink-tertiary peer-checked:line-through dark:text-ink-dark dark:peer-checked:text-ink-dark-tertiary">
                                         <span class="w-20 shrink-0 font-semibold tabular-nums"
@@ -116,11 +116,11 @@
             </section>
 
             <section class="min-w-0 lg:col-span-7" aria-labelledby="steps-heading">
-                <div class="flex items-center justify-between gap-3">
-                    <h2 id="steps-heading" class="section-title">Steps</h2>
+                <div class="mb-3 flex items-center justify-between gap-3">
+                    <h2 id="steps-heading" class="section-title !mb-0">Steps</h2>
                     <span class="text-footnote text-ink-tertiary dark:text-ink-dark-tertiary">{{ $recipe->steps->count() }} {{ Str::plural('step', $recipe->steps->count()) }}</span>
                 </div>
-                <ol class="group-inset mt-2">
+                <ol class="group-inset">
                     @foreach ($recipe->steps as $step)
                         <li class="group-row items-start gap-3.5 py-4">
                             <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand-50 text-footnote font-semibold text-brand-700 dark:bg-brand-900 dark:text-brand-400" aria-hidden="true">{{ $step->position }}</span>

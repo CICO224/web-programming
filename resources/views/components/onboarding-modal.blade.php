@@ -22,7 +22,7 @@
 
             {{-- Step 1 --}}
             <div x-show="step === 1" class="mt-4 text-center">
-                <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-[16px] bg-brand-50 text-3xl dark:bg-brand-900" aria-hidden="true">🔍</div>
+                <x-icon-tile name="search" class="mx-auto h-16 w-16 !rounded-[16px]" icon="h-8 w-8" />
                 <h2 id="onboarding-title" class="mt-5 text-title font-bold tracking-tight text-ink dark:text-ink-dark">1. Find recipes you like</h2>
                 <p class="mt-2 text-callout text-ink-secondary dark:text-ink-dark-secondary">
                     Search by dish or category, scale servings to fit your table, and tap the heart to save your favorites.
@@ -31,16 +31,16 @@
 
             {{-- Step 2 --}}
             <div x-show="step === 2" x-cloak class="mt-4 text-center">
-                <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-[16px] bg-brand-50 text-3xl dark:bg-brand-900" aria-hidden="true">📅</div>
+                <x-icon-tile name="calendar" class="mx-auto h-16 w-16 !rounded-[16px]" icon="h-8 w-8" />
                 <h2 class="mt-5 text-title font-bold tracking-tight text-ink dark:text-ink-dark">2. Add them to your week</h2>
                 <p class="mt-2 text-callout text-ink-secondary dark:text-ink-dark-secondary">
-                    Fill lunch and dinner slots across all 7 days so you always know whatâ€™s cooking next.
+                    Fill lunch and dinner slots across all 7 days so you always know what’s cooking next.
                 </p>
             </div>
 
             {{-- Step 3 --}}
             <div x-show="step === 3" x-cloak class="mt-4 text-center">
-                <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-[16px] bg-brand-50 text-3xl dark:bg-brand-900" aria-hidden="true">🛒</div>
+                <x-icon-tile name="basket" class="mx-auto h-16 w-16 !rounded-[16px]" icon="h-8 w-8" />
                 <h2 class="mt-5 text-title font-bold tracking-tight text-ink dark:text-ink-dark">3. Your shopping list builds itself</h2>
                 <p class="mt-2 text-callout text-ink-secondary dark:text-ink-dark-secondary">
                     Every ingredient from your weekly plan is combined automatically. Just tick items off as you shop.

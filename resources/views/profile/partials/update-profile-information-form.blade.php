@@ -1,4 +1,4 @@
-<section aria-labelledby="profile-heading">
+﻿<section aria-labelledby="profile-heading">
     <h2 id="profile-heading" class="section-title mb-2">{{ __('Profile Information') }}</h2>
 
     <div class="card p-5 sm:p-6">
@@ -16,7 +16,7 @@
             @csrf
         </form>
 
-        <form method="post" action="{{ route('profile.update') }}" class="mt-6 space-y-5">
+        <form method="post" action="{{ route('profile.update') }}" class="mt-5 space-y-4">
             @csrf
             @method('patch')
 
