@@ -34,19 +34,18 @@
 
         <div x-show="open" x-cloak class="fixed inset-0 z-50 flex items-end justify-center sm:items-center sm:p-6">
             <div class="sheet-backdrop absolute inset-0" @click="hide()" aria-hidden="true"
-                 x-show="open" x-transition:enter="transition duration-250 ease-apple" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100"
-                 x-transition:leave="transition duration-200 ease-apple" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0"></div>
+                 x-show="open" x-transition:enter="transition duration-150" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100"
+                 x-transition:leave="transition duration-150" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0"></div>
 
             <div x-ref="panel" role="dialog" aria-modal="true" aria-labelledby="add-to-plan-title" @keydown.tab="trap($event)"
                  class="sheet relative max-h-[90vh] overflow-y-auto px-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-3 sm:max-w-md sm:p-6"
-                 x-show="open" x-transition:enter="transition duration-250 ease-apple" x-transition:enter-start="translate-y-8 opacity-0 sm:translate-y-0 sm:scale-95" x-transition:enter-end="translate-y-0 opacity-100 sm:scale-100"
-                 x-transition:leave="transition duration-200 ease-apple" x-transition:leave-start="translate-y-0 opacity-100 sm:scale-100" x-transition:leave-end="translate-y-8 opacity-0 sm:translate-y-0 sm:scale-95">
+                 x-show="open" x-transition:enter="transition duration-150" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100"
+                 x-transition:leave="transition duration-150" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0">
                 <span class="mx-auto mb-3 block h-1.5 w-10 rounded-full bg-black/15 dark:bg-white/20 sm:hidden" aria-hidden="true"></span>
 
                 <div class="flex items-start justify-between gap-3">
                     <div class="min-w-0">
-                        <p class="eyebrow">Meal planner</p>
-                        <h2 id="add-to-plan-title" class="mt-1 text-headline text-ink dark:text-ink-dark">Add to meal plan</h2>
+                        <h2 id="add-to-plan-title" class="text-headline text-ink dark:text-ink-dark">Add to meal plan</h2>
                         <p class="mt-0.5 truncate text-footnote text-ink-secondary dark:text-ink-dark-secondary">{{ $recipe->title }}</p>
                     </div>
                     <button type="button" @click="hide()" class="icon-btn -mr-1 -mt-1 bg-black/[.05] text-ink hover:bg-black/10 dark:bg-white/[.08] dark:text-ink-dark dark:hover:bg-white/15" aria-label="Close">

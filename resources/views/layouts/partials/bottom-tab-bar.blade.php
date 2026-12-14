@@ -5,32 +5,33 @@
     $shoppingActive = request()->routeIs('shopping-list.*');
     $meActive = request()->routeIs('profile.*', 'recipes.mine', 'recipes.create', 'recipes.edit', 'favorites.*', 'admin.*');
 
-    $tabBase = 'focus-ring flex min-h-[48px] min-w-[44px] flex-1 flex-col items-center justify-center gap-0.5 rounded-full py-1 text-[11px] font-medium transition duration-250 ease-apple';
-    $tabOn = 'bg-ink text-white dark:bg-ink-dark dark:text-ink';
-    $tabOff = 'text-ink-secondary hover:text-ink dark:text-ink-dark-secondary dark:hover:text-ink-dark';
+    $tabBase = 'focus-ring flex min-h-[49px] min-w-[44px] flex-1 flex-col items-center justify-center gap-0.5 rounded-control py-1.5 text-[11px] transition duration-150';
+    $tabOn = 'font-semibold text-brand-700 dark:text-brand-400';
+    $tabOff = 'font-medium text-ink-tertiary hover:text-ink dark:text-ink-dark-tertiary dark:hover:text-ink-dark';
+    $loginActive = request()->routeIs('login', 'register');
 @endphp
 
 <div x-data="{ meOpen: false }" @keydown.escape.window="meOpen = false" class="print:hidden lg:hidden">
-    <nav aria-label="Primary" class="fixed inset-x-0 bottom-0 z-30 px-3 pb-[max(.75rem,env(safe-area-inset-bottom))]">
-        <div class="glass mx-auto flex max-w-md justify-between gap-1 rounded-full p-1.5 shadow-float">
+    <nav aria-label="Primary" class="fixed inset-x-0 bottom-0 z-30 border-t border-hairline bg-surface-card pb-[env(safe-area-inset-bottom)] dark:border-hairline-dark dark:bg-surface-card-dark">
+        <div class="mx-auto flex max-w-md justify-between px-2 pt-1">
             <a href="{{ route('recipes.index') }}"
                @if ($discoverActive) aria-current="page" @endif
                class="{{ $tabBase }} {{ $discoverActive ? $tabOn : $tabOff }}">
-                <svg class="h-[22px] w-[22px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.35-4.35M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z" /></svg>
+                <x-nav-icon name="discover" :active="$discoverActive" />
                 Discover
             </a>
 
             <a href="{{ route('planner.index') }}"
                @if ($plannerActive) aria-current="page" @endif
                class="{{ $tabBase }} {{ $plannerActive ? $tabOn : $tabOff }}">
-                <svg class="h-[22px] w-[22px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3.75 8.25h16.5M4.5 5.25h15a.75.75 0 0 1 .75.75v13.5a.75.75 0 0 1-.75.75h-15a.75.75 0 0 1-.75-.75V6a.75.75 0 0 1 .75-.75Z" /></svg>
+                <x-nav-icon name="planner" :active="$plannerActive" />
                 Planner
             </a>
 
             <a href="{{ route('shopping-list.index') }}"
                @if ($shoppingActive) aria-current="page" @endif
                class="{{ $tabBase }} {{ $shoppingActive ? $tabOn : $tabOff }}">
-                <svg class="h-[22px] w-[22px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.436M7.5 14.25h9.085c.75 0 1.4-.504 1.598-1.228l1.615-5.922A.75.75 0 0 0 19.085 6H5.106M7.5 14.25 5.106 6M7.5 14.25l-1.144 4.064A1.125 1.125 0 0 0 7.44 19.5h9.86M17.25 19.5a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5Zm-9 0a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5Z" /></svg>
+                <x-nav-icon name="shopping" :active="$shoppingActive" />
                 Shopping
             </a>
 
@@ -40,22 +41,21 @@
                         :aria-expanded="meOpen.toString()"
                         aria-haspopup="dialog"
                         aria-controls="me-sheet"
-                        class="{{ $tabBase }} {{ ($meActive || false) ? $tabOn : $tabOff }}"
+                        class="{{ $tabBase }} {{ $meActive ? $tabOn : $tabOff }}"
                         :class="meOpen && '{{ $tabOn }}'">
-                    <svg class="h-[22px] w-[22px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z" /></svg>
+                    <x-nav-icon name="me" :active="$meActive" />
                     Me
                 </button>
             @else
                 <a href="{{ route('login') }}"
-                   @if (request()->routeIs('login', 'register')) aria-current="page" @endif
-                   class="{{ $tabBase }} {{ request()->routeIs('login', 'register') ? $tabOn : $tabOff }}">
-                    <svg class="h-[22px] w-[22px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z" /></svg>
+                   @if ($loginActive) aria-current="page" @endif
+                   class="{{ $tabBase }} {{ $loginActive ? $tabOn : $tabOff }}">
+                    <x-nav-icon name="me" :active="$loginActive" />
                     Me
                 </a>
             @endauth
         </div>
     </nav>
-
     {{-- "Me" bottom sheet on mobile: profile, my recipes, favorites, admin, logout. --}}
     @auth
         <div id="me-sheet" x-show="meOpen" x-cloak class="fixed inset-0 z-50 flex items-end justify-center" role="dialog" aria-modal="true" aria-labelledby="me-sheet-title">
@@ -73,7 +73,7 @@
                             <p class="truncate text-footnote text-ink-secondary dark:text-ink-dark-secondary">{{ Auth::user()->email }}</p>
                         </div>
                     </div>
-                    <button type="button" @click="meOpen = false" class="icon-btn bg-black/[.05] text-ink hover:bg-black/10 dark:bg-white/[.08] dark:text-ink-dark" aria-label="Close">
+                    <button type="button" @click="meOpen = false" class="icon-btn bg-black/[.05] text-ink hover:bg-black/10 dark:bg-white/[.1] dark:text-ink-dark" aria-label="Close">
                         <svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M6.28 5.22a.75.75 0 0 0-1.06 1.06L8.94 10l-3.72 3.72a.75.75 0 1 0 1.06 1.06L10 11.06l3.72 3.72a.75.75 0 1 0 1.06-1.06L11.06 10l3.72-3.72a.75.75 0 0 0-1.06-1.06L10 8.94 6.28 5.22Z"/></svg>
                     </button>
                 </div>
@@ -101,7 +101,7 @@
                 <div class="mt-3 border-t border-hairline pt-3 dark:border-hairline-dark">
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf
-                        <button type="submit" class="focus-ring flex min-h-[44px] w-full items-center rounded-control px-4 text-left text-callout font-semibold text-red-600 transition duration-250 ease-apple hover:bg-red-500/10 dark:text-red-400">
+                        <button type="submit" class="focus-ring flex min-h-[44px] w-full items-center rounded-control px-4 text-left text-callout font-semibold text-red-600 transition duration-150 hover:bg-red-500/10 dark:text-red-400">
                             {{ __('Log Out') }}
                         </button>
                     </form>

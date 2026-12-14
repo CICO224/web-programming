@@ -18,104 +18,79 @@
     }
     body {
         @apply bg-surface-page text-ink dark:bg-surface-page-dark dark:text-ink-dark;
-        /* Soft "studio light" behind the glass, like a white product shot on grey. */
-        background-image:
-            radial-gradient(48rem 32rem at 8% -6%, rgba(255, 255, 255, .95), transparent 70%),
-            radial-gradient(40rem 28rem at 100% 12%, rgba(255, 255, 255, .7), transparent 70%);
-        background-attachment: fixed;
-    }
-    html.dark body {
-        background-image:
-            radial-gradient(48rem 32rem at 8% -6%, rgba(255, 255, 255, .06), transparent 70%),
-            radial-gradient(40rem 28rem at 100% 12%, rgba(255, 255, 255, .04), transparent 70%);
     }
 }
 
 /*
- * Monochrome building blocks (Design-System.md): black, white and greys carry
- * the layout; MealMate orange is kept for the ONE main action, links and focus.
+ * Flat, iOS-style building blocks. Mint teal (brand) is the one accent:
+ * brand-600 on light, brand-400 on dark. White text only on brand-600+,
+ * brand-950 text on brand-400.
  */
 @layer components {
-    /* Frosted glass surface for bars, chips and secondary cards. */
-    .glass {
-        @apply bg-white/60 ring-1 ring-black/[.06] backdrop-blur-xl dark:bg-white/[.06] dark:ring-white/10;
-    }
-
-    /* Solid content card. */
+    /* Solid content card: flat, hairline ring, no shadow. */
     .card {
-        @apply rounded-card bg-surface-card shadow-card dark:bg-surface-card-dark dark:shadow-none dark:ring-1 dark:ring-hairline-dark;
+        @apply rounded-card bg-surface-card ring-1 ring-hairline dark:bg-surface-card-dark dark:ring-hairline-dark;
     }
 
-    /* Black feature panel (hero, call to action). Stays dark in both themes. */
-    .panel-dark {
-        @apply relative isolate overflow-hidden rounded-panel bg-[#0A0A0B] text-white shadow-sheet dark:ring-1 dark:ring-white/10;
-    }
 
-    /* Buttons: all pills. */
+    /* Buttons */
     .btn {
-        @apply focus-ring inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full px-5 text-callout font-semibold transition duration-250 ease-apple active:scale-97 disabled:pointer-events-none disabled:opacity-40;
+        @apply focus-ring inline-flex min-h-[44px] items-center justify-center gap-2 rounded-control px-4 text-callout font-semibold transition duration-150 active:scale-[.98] disabled:pointer-events-none disabled:opacity-40;
     }
     .btn-primary {
-        /* brand-700, not 600: white text needs 4.5:1 (600 is only 3.6:1). */
-        @apply btn bg-brand-700 text-white shadow-card hover:bg-brand-800;
+        @apply btn bg-brand-600 text-white hover:bg-brand-700 dark:bg-brand-400 dark:text-brand-950 dark:hover:bg-brand-300;
     }
+    /* Secondary: tint fill + tint text. */
     .btn-ink {
-        @apply btn bg-ink text-white hover:bg-black dark:bg-ink-dark dark:text-ink dark:hover:bg-white;
+        @apply btn bg-brand-50 text-brand-700 hover:bg-brand-100 dark:bg-brand-900 dark:text-brand-400 dark:hover:bg-brand-800;
     }
+    /* Plain text button. */
     .btn-ghost {
-        @apply btn text-ink ring-1 ring-inset ring-black/15 hover:bg-black/5 dark:text-ink-dark dark:ring-white/20 dark:hover:bg-white/10;
-    }
-    /* Outline pill for use on top of .panel-dark. */
-    .btn-ghost-light {
-        @apply btn text-white ring-1 ring-inset ring-white/30 hover:bg-white/10;
+        @apply btn text-brand-700 hover:bg-brand-50 dark:text-brand-400 dark:hover:bg-brand-900;
     }
 
-    /* Round icon button (black circle in the references). */
+    /* Round icon button. */
     .icon-btn {
-        @apply focus-ring inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full transition duration-250 ease-apple active:scale-97;
+        @apply focus-ring inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full transition duration-150 active:scale-[.98];
     }
 
-    /* Chips (categories, filters). */
+    /* Chips: tint pills. */
     .chip {
-        @apply glass focus-ring inline-flex min-h-[40px] shrink-0 items-center gap-2 rounded-full px-4 text-callout font-medium text-ink transition duration-250 ease-apple hover:bg-white active:scale-97 dark:text-ink-dark dark:hover:bg-white/10;
+        @apply focus-ring inline-flex min-h-[40px] shrink-0 items-center gap-2 rounded-full bg-brand-50 px-4 text-callout font-medium text-brand-700 transition duration-150 hover:bg-brand-100 active:scale-[.98] dark:bg-brand-900 dark:text-brand-400 dark:hover:bg-brand-800;
     }
     .chip-count {
-        @apply inline-flex h-6 min-w-[1.5rem] items-center justify-center rounded-full bg-ink px-1.5 text-footnote font-semibold text-white dark:bg-ink-dark dark:text-ink;
+        @apply inline-flex h-6 min-w-[1.5rem] items-center justify-center rounded-full bg-brand-600 px-1.5 text-footnote font-semibold text-white dark:bg-brand-400 dark:text-brand-950;
     }
 
-    /* Segmented control: grey track, the selected segment is a white pill. */
+    /* Segmented control: grey track, selected segment is a raised pill. */
     .segmented {
-        @apply inline-flex items-center gap-1 rounded-full bg-black/[.05] p-1 dark:bg-white/[.08];
+        @apply inline-flex max-w-full items-center gap-0.5 overflow-x-auto rounded-[11px] bg-black/[.06] p-0.5 dark:bg-white/[.1];
     }
     .segment {
-        @apply focus-ring inline-flex min-h-[36px] cursor-pointer items-center whitespace-nowrap rounded-full px-4 text-callout font-medium text-ink-secondary transition duration-250 ease-apple hover:text-ink active:scale-97 dark:text-ink-dark-secondary dark:hover:text-ink-dark;
+        @apply focus-ring inline-flex min-h-[40px] shrink-0 cursor-pointer items-center whitespace-nowrap rounded-[9px] px-4 text-callout font-medium text-ink-secondary transition duration-150 hover:text-ink active:scale-[.98] dark:text-ink-dark-secondary dark:hover:text-ink-dark;
     }
     .segment-active {
-        @apply bg-surface-card text-ink shadow-card dark:bg-surface-raised-dark dark:text-ink-dark;
+        @apply bg-surface-card text-ink ring-1 ring-hairline dark:bg-surface-raised-dark dark:text-ink-dark dark:ring-hairline-dark;
     }
 
-    /* Pill inputs (search, selects). */
-    .field-pill {
-        @apply focus-ring block min-h-[44px] w-full rounded-full border-0 px-5 text-callout text-ink ring-1 ring-inset ring-black/10 placeholder:text-ink-tertiary bg-white/80 focus:ring-2 focus:ring-brand-500 dark:bg-white/[.06] dark:text-ink-dark dark:ring-white/15 dark:placeholder:text-ink-dark-tertiary;
+    /* Typography helpers */
+    .page-title {
+        @apply text-large-title font-bold tracking-tight text-ink dark:text-ink-dark;
     }
-
-    /* Small all-caps label above a heading. */
     .eyebrow {
-        @apply text-footnote font-semibold uppercase tracking-[.14em] text-ink-tertiary dark:text-ink-dark-tertiary;
+        @apply text-footnote font-semibold uppercase tracking-wide text-brand-700 dark:text-brand-400;
     }
-
+    /* Small grey label above a group. */
     .section-title {
-        @apply text-title tracking-tight text-ink dark:text-ink-dark;
+        @apply mb-2 px-1 text-footnote font-medium uppercase tracking-wide text-ink-secondary dark:text-ink-dark-secondary;
     }
-
     .text-link {
-        @apply focus-ring rounded-control font-semibold text-brand-700 hover:text-brand-800 dark:text-brand-400 dark:hover:text-brand-300;
+        @apply focus-ring rounded-control font-semibold text-brand-700 hover:underline dark:text-brand-400;
     }
 
-    /* ---- Forms (settings-style) ---- */
-    /* Text inputs, selects and textareas (10px radius, not pills, so multi-line fits). */
+    /* ---- Forms ---- */
     .field {
-        @apply block w-full rounded-control border-0 bg-white px-3.5 py-2.5 text-body text-ink shadow-none ring-1 ring-inset ring-black/10 placeholder:text-ink-tertiary focus:ring-2 focus:ring-inset focus:ring-brand-500 disabled:opacity-50 dark:bg-white/[.06] dark:text-ink-dark dark:ring-white/15 dark:placeholder:text-ink-dark-tertiary;
+        @apply block w-full rounded-control border-0 bg-surface-page px-3.5 py-2.5 text-body text-ink shadow-none ring-0 placeholder:text-ink-tertiary focus:ring-2 focus:ring-inset focus:ring-brand-600 disabled:opacity-50 dark:bg-surface-raised-dark dark:text-ink-dark dark:placeholder:text-ink-dark-tertiary dark:focus:ring-brand-400;
     }
     .field-label {
         @apply mb-1.5 block text-footnote font-semibold text-ink-secondary dark:text-ink-dark-secondary;
@@ -123,29 +98,38 @@
     .field-error {
         @apply mt-1.5 space-y-1 text-footnote text-red-600 dark:text-red-400;
     }
-    /* Grouped inset list (iOS Settings): rows separated by hairlines inside one card. */
-    .group-inset {
-        @apply card divide-y divide-hairline overflow-hidden p-0 dark:divide-hairline-dark;
-    }
-    .group-row {
-        @apply flex min-h-[52px] items-center gap-3 px-4 py-3;
-    }
-    /* Caption above a group or section, small caps. */
-    .group-caption {
-        @apply mb-2 px-1 text-footnote font-semibold uppercase tracking-[.12em] text-ink-tertiary dark:text-ink-dark-tertiary;
-    }
-    /* Checkbox / radio in the monochrome style (black when checked). */
+
+    /* Round checkbox / radio: hairline circle, accent fill when checked. */
     .check {
-        @apply h-5 w-5 rounded-[6px] border-0 bg-white text-ink ring-1 ring-inset ring-black/20 focus:ring-2 focus:ring-brand-500 focus:ring-offset-0 dark:bg-white/[.06] dark:text-ink-dark dark:ring-white/25 dark:checked:bg-ink-dark;
+        @apply h-6 w-6 cursor-pointer rounded-full border-0 bg-transparent text-brand-600 ring-1 ring-inset ring-black/25 focus:ring-2 focus:ring-brand-600 focus:ring-offset-0 dark:text-brand-400 dark:ring-white/30 dark:focus:ring-brand-400;
+    }
+    .check:checked {
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 16 16' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M4 8.5l3 3 5-6'/%3E%3C/svg%3E");
+        background-size: 100% 100%;
+        background-color: currentColor;
+        @apply ring-0;
+    }
+    html.dark .check:checked {
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 16 16' fill='none' stroke='%2303232A' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M4 8.5l3 3 5-6'/%3E%3C/svg%3E");
     }
 
-    /* ---- Sheets ---- */
-    /* Bottom sheet on phones, centred card on larger screens. Pair with .sheet-backdrop. */
+    /* ---- iOS inset grouped list ---- */
+    .group-inset {
+        @apply card divide-y divide-hairline overflow-hidden rounded-[12px] p-0 dark:divide-hairline-dark;
+    }
+    .group-row {
+        @apply flex min-h-[44px] items-center gap-3 px-4 py-3;
+    }
+    .group-caption {
+        @apply mt-2 px-1 text-footnote text-ink-secondary dark:text-ink-dark-secondary;
+    }
+
+    /* ---- Sheets (the only thing with a shadow) ---- */
     .sheet {
         @apply w-full rounded-t-sheet bg-surface-card shadow-sheet dark:bg-surface-card-dark dark:ring-1 dark:ring-hairline-dark sm:rounded-sheet;
     }
     .sheet-backdrop {
-        @apply bg-black/40 backdrop-blur-sm;
+        @apply bg-black/40;
     }
 
     /* ---- Tables (admin) ---- */
@@ -153,7 +137,7 @@
         @apply min-w-full divide-y divide-hairline text-callout dark:divide-hairline-dark;
     }
     .table-clean th {
-        @apply px-4 py-3 text-left text-footnote font-semibold uppercase tracking-[.08em] text-ink-tertiary dark:text-ink-dark-tertiary;
+        @apply px-4 py-3 text-left text-footnote font-medium uppercase tracking-wide text-ink-secondary dark:text-ink-dark-secondary;
     }
     .table-clean td {
         @apply px-4 py-3 text-ink dark:text-ink-dark;
@@ -162,15 +146,15 @@
         @apply divide-y divide-hairline dark:divide-hairline-dark;
     }
 
-    /* Status badges. */
+    /* ---- Badges ---- */
     .badge {
-        @apply inline-flex items-center rounded-full bg-black/[.05] px-2.5 py-0.5 text-footnote font-medium text-ink-secondary dark:bg-white/[.08] dark:text-ink-dark-secondary;
+        @apply inline-flex items-center rounded-full bg-black/[.05] px-2.5 py-0.5 text-footnote font-medium text-ink-secondary dark:bg-white/[.1] dark:text-ink-dark-secondary;
     }
     .badge-ink {
         @apply badge bg-ink text-white dark:bg-ink-dark dark:text-ink;
     }
     .badge-brand {
-        @apply badge bg-brand-500/10 text-brand-800 dark:bg-brand-500/15 dark:text-brand-300;
+        @apply badge bg-brand-50 text-brand-700 dark:bg-brand-900 dark:text-brand-400;
     }
 }
 
@@ -178,7 +162,7 @@
     /* One focus-ring treatment for every interactive element (WCAG 2.2 AA).
        Only shows for keyboard focus, never on a mouse/touch click. */
     .focus-ring {
-        @apply outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-surface-page dark:focus-visible:ring-offset-surface-page-dark;
+        @apply outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2 focus-visible:ring-offset-surface-page dark:focus-visible:ring-brand-400 dark:focus-visible:ring-offset-surface-page-dark;
     }
 }
 
@@ -187,46 +171,21 @@
     display: none !important;
 }
 
-/* Printing (e.g. the shopping list): no grey page background, no page header bar. */
+/* Printing (e.g. the shopping list): no grey page background. */
 @media print {
     body,
     .min-h-screen {
         background: white !important;
     }
-    header {
-        box-shadow: none !important;
-    }
 }
 
-/*
- * Motion (FE-13): short, ease-out, never over 300 ms.
- * Page changes cross-fade with the View Transitions API where supported
- * (other browsers simply navigate); the floating bars stay put.
- */
+/* Motion: only a short fade between pages and for sheets. */
 @view-transition {
     navigation: auto;
 }
 ::view-transition-old(root),
 ::view-transition-new(root) {
-    animation-duration: 250ms;
-    animation-timing-function: cubic-bezier(.25, .1, .25, 1);
-}
-#top-bar {
-    view-transition-name: top-bar;
-}
-nav[aria-label="Primary"] {
-    view-transition-name: tab-bar;
-}
-
-/* Sheets slide up a little as they appear. */
-@keyframes sheet-in {
-    from {
-        opacity: 0;
-        transform: translateY(16px);
-    }
-}
-.sheet {
-    animation: sheet-in 250ms cubic-bezier(.25, .1, .25, 1);
+    animation-duration: 150ms;
 }
 /* Respect the user's OS-level motion setting everywhere. */
 @media (prefers-reduced-motion: reduce) {

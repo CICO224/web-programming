@@ -38,7 +38,7 @@
                                     @method('PATCH')
                                     <label class="sr-only" for="role-{{ $user->id }}">Role for {{ $user->name }}</label>
                                     <select id="role-{{ $user->id }}" name="role" @change="$el.form.submit()"
-                                            class="field-pill w-auto cursor-pointer pe-9">
+                                            class="field w-auto cursor-pointer pe-9">
                                         @foreach (\App\Enums\Role::cases() as $role)
                                             <option value="{{ $role->value }}" @selected($user->role === $role)>{{ $role->label() }}</option>
                                         @endforeach

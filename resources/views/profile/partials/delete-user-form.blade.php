@@ -1,5 +1,5 @@
 <section aria-labelledby="delete-heading">
-    <h2 id="delete-heading" class="group-caption">{{ __('Delete Account') }}</h2>
+    <h2 id="delete-heading" class="section-title mb-2">{{ __('Delete Account') }}</h2>
 
     <div class="card p-5 sm:p-6">
         <p class="text-callout text-ink-secondary dark:text-ink-dark-secondary">

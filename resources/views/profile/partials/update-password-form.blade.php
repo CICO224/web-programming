@@ -1,5 +1,5 @@
 <section aria-labelledby="password-heading">
-    <h2 id="password-heading" class="group-caption">{{ __('Update Password') }}</h2>
+    <h2 id="password-heading" class="section-title mb-2">{{ __('Update Password') }}</h2>
 
     <div class="card p-5 sm:p-6">
         <p class="text-callout text-ink-secondary dark:text-ink-dark-secondary">
@@ -29,7 +29,7 @@
             </div>
 
             <div class="flex items-center gap-4">
-                <x-primary-button>{{ __('Save') }}</x-primary-button>
+                <button type="submit" class="btn-ink">{{ __('Save') }}</button>
 
                 @if (session('status') === 'password-updated')
                     <p

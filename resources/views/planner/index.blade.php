@@ -4,8 +4,8 @@
     <x-slot name="header">
         <div class="flex flex-wrap items-end justify-between gap-4">
             <div>
-                <p class="eyebrow">Step 2 · Plan</p>
-                <h1 class="mt-1 text-large-title tracking-tight text-ink dark:text-ink-dark">Meal planner</h1>
+                <h1 class="page-title">Meal planner</h1>
+                <p class="mt-1 text-callout text-ink-secondary dark:text-ink-dark-secondary">Pick lunch and dinner for the week and your shopping list builds itself.</p>
             </div>
             <x-week-switcher route="planner.index" :week-start="$weekStart" :label="$weekLabel" />
         </div>
@@ -19,22 +19,22 @@
     @endphp
 
     <div class="py-6" x-data="mealPicker(@js($pickerRecipes))" @keydown.escape.window="open = false">
-        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
             {{-- Progress & actions toolbar --}}
             <div class="card p-4 sm:p-5">
                 <div class="flex flex-wrap items-center justify-between gap-4">
-                    <div class="min-w-0 flex-1">
+                    <div class="min-w-[12rem] flex-1">
                         <p class="text-headline text-ink dark:text-ink-dark">
                             {{ $mealCount }} of {{ $totalSlots }} meals planned
                         </p>
                         <div class="mt-2 h-1.5 max-w-xs overflow-hidden rounded-full bg-black/[.08] dark:bg-white/[.12]"
                              role="progressbar" aria-label="Meals planned this week" aria-valuemin="0" aria-valuemax="{{ $totalSlots }}" aria-valuenow="{{ min($mealCount, $totalSlots) }}">
-                            <div class="h-full rounded-full bg-brand-700 transition-all duration-250 ease-apple dark:bg-brand-400"
+                            <div class="h-full rounded-full bg-brand-600 transition-all duration-150 dark:bg-brand-400"
                                  style="width: {{ $plannedPct }}%"></div>
                         </div>
                     </div>
 
-                    <div class="flex flex-wrap items-center gap-2">
+                    <div class="flex flex-wrap items-center gap-3">
                         @if ($mealCount)
                             {{-- Clear week confirmation sheet --}}
                             <div x-data="{ confirmClear: false, closeClear() { this.confirmClear = false; this.$refs.clearTrigger.focus() } }" @keydown.escape.window="if (confirmClear) closeClear()">
@@ -61,8 +61,8 @@
                             </div>
                         @endif
 
-                        <a href="{{ route('shopping-list.index', ['week' => $weekStart->toDateString()]) }}" class="btn-primary">
-                            <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M1 1.75A.75.75 0 0 1 1.75 1h1.63c.7 0 1.3.48 1.46 1.16l.17.7h11.24c.73 0 1.27.68 1.1 1.4l-1.33 5.6a1.75 1.75 0 0 1-1.7 1.35H6.32l.25 1.04c.08.33.38.57.73.57h8.95a.75.75 0 0 1 0 1.5H7.3a2.25 2.25 0 0 1-2.19-1.73L3.38 2.5H1.75A.75.75 0 0 1 1 1.75ZM6 17.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0ZM15.5 19a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Z"/></svg>
+                        <a href="{{ route('shopping-list.index', ['week' => $weekStart->toDateString()]) }}"
+                           class="{{ $mealCount > 0 ? 'btn-primary' : 'btn-ink' }}">
                             Shopping list
                         </a>
                     </div>
@@ -71,11 +71,9 @@
 
             {{-- Friendly empty state hint when no meals are planned yet --}}
             @if ($mealCount === 0)
-                <div class="glass mt-6 flex flex-col items-center rounded-sheet px-6 py-10 text-center">
-                    <span class="flex h-12 w-12 items-center justify-center rounded-full bg-ink text-white dark:bg-ink-dark dark:text-ink" aria-hidden="true">
-                        <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3.75 8.25h16.5M4.5 5.25h15a.75.75 0 0 1 .75.75v13.5a.75.75 0 0 1-.75.75h-15a.75.75 0 0 1-.75-.75V6a.75.75 0 0 1 .75-.75Z"/></svg>
-                    </span>
-                    <h2 class="mt-4 text-headline text-ink dark:text-ink-dark">Nothing planned for this week yet</h2>
+                <div class="card mt-6 flex flex-col items-center px-6 py-10 text-center">
+                    <span class="text-3xl" aria-hidden="true">📅</span>
+                    <h2 class="mt-3 text-headline text-ink dark:text-ink-dark">Nothing planned for this week yet</h2>
                     <p class="mt-1 max-w-md text-callout text-ink-secondary dark:text-ink-dark-secondary">Pick a recipe for any lunch or dinner slot below and your shopping list will build itself.</p>
                     <button type="button"
                             @click="show(@js($defaultDay->toDateString()), @js($defaultMeal->value), @js($defaultDay->format('l').' '.$defaultMeal->value))"
@@ -85,28 +83,23 @@
                 </div>
             @endif
 
-            {{-- 7-day grid: stacked day cards on mobile, 2 cols on sm, 4 on lg, 7 on xl --}}
-            <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-7">
+            {{-- 7 days as inset grouped lists --}}
+            <div class="mt-6 space-y-6">
                 @foreach ($days as $day)
-                    <section @class(['card min-w-0 p-3', 'ring-2 ring-ink dark:ring-ink-dark' => $day->isToday()])
-                             aria-labelledby="day-{{ $day->toDateString() }}">
-                        <div class="flex items-center justify-between gap-2 px-1 pb-3 pt-1">
-                            <div class="min-w-0">
-                                <h2 id="day-{{ $day->toDateString() }}" class="truncate text-headline tracking-tight text-ink dark:text-ink-dark">{{ $day->format('l') }}</h2>
-                                <p class="flex flex-wrap items-center gap-x-2 gap-y-1 text-footnote text-ink-secondary dark:text-ink-dark-secondary">
-                                    {{ $day->format('j M') }}
-                                    @if ($day->isToday())
-                                        <span class="badge-ink py-0 text-[11px]">Today</span>
-                                    @endif
-                                </p>
-                            </div>
+                    <section aria-labelledby="day-{{ $day->toDateString() }}">
+                        <div class="mb-2 flex items-center justify-between gap-2 px-1">
+                            <h2 id="day-{{ $day->toDateString() }}" class="section-title">
+                                {{ $day->format('l') }}
+                                <span class="font-normal normal-case tracking-normal text-ink-tertiary dark:text-ink-dark-tertiary">· {{ $day->format('j M') }}</span>
+                            </h2>
+                            @if ($day->isToday())
+                                <span class="badge-brand">Today</span>
+                            @endif
                         </div>
-                        <div class="space-y-4">
+
+                        <div @class(['group-inset', 'ring-brand-600 dark:ring-brand-400' => $day->isToday()])>
                             @foreach ($mealTypes as $meal)
-                                <div>
-                                    <p class="eyebrow mb-1.5 px-1">{{ $meal->label() }}</p>
-                                    @include('planner.partials.slot')
-                                </div>
+                                @include('planner.partials.slot')
                             @endforeach
                         </div>
                     </section>
@@ -139,20 +132,20 @@
                     </div>
                     <label for="picker-search" class="sr-only">Search recipes</label>
                     <input id="picker-search" x-ref="search" x-model="search" type="search" placeholder="Search recipes…"
-                           class="field-pill mt-4">
+                           class="field mt-4">
                 </div>
 
                 <ul class="flex-1 divide-y divide-hairline overflow-y-auto dark:divide-hairline-dark" role="listbox" aria-label="Recipes">
                     <template x-for="recipe in filtered" :key="recipe.id">
                         <li>
                             <button type="button" @click="choose(recipe)" role="option" :aria-selected="selected?.id === recipe.id"
-                                    class="focus-ring flex min-h-[64px] w-full items-center gap-3 px-5 py-3 text-left hover:bg-black/[.04] dark:hover:bg-white/[.06]"
-                                    :class="selected?.id === recipe.id && 'bg-black/[.05] dark:bg-white/[.08]'">
+                                    class="focus-ring flex min-h-[60px] w-full items-center gap-3 px-5 py-3 text-left hover:bg-black/[.03] dark:hover:bg-white/[.05]"
+                                    :class="selected?.id === recipe.id && 'bg-brand-50 dark:bg-brand-900'">
                                 <template x-if="recipe.image">
-                                    <img :src="recipe.image" alt="" class="h-12 w-12 shrink-0 rounded-[10px] object-cover">
+                                    <img :src="recipe.image" alt="" class="h-11 w-11 shrink-0 rounded-[10px] object-cover">
                                 </template>
                                 <template x-if="!recipe.image">
-                                    <span class="h-12 w-12 shrink-0 rounded-[10px] bg-gradient-to-br from-neutral-100 to-neutral-300 dark:from-neutral-800 dark:to-black"></span>
+                                    <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-[10px] bg-black/[.05] text-lg dark:bg-white/[.08]" aria-hidden="true">🍽️</span>
                                 </template>
                                 <span class="min-w-0 flex-1">
                                     <span class="block text-callout font-semibold text-ink dark:text-ink-dark" x-text="recipe.title"></span>
@@ -162,7 +155,7 @@
                                         <span x-show="recipe.mine" class="ml-1">Yours</span>
                                     </span>
                                 </span>
-                                <span x-show="selected?.id === recipe.id" class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-ink text-white dark:bg-ink-dark dark:text-ink" aria-hidden="true">
+                                <span x-show="selected?.id === recipe.id" class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand-600 text-white dark:bg-brand-400 dark:text-brand-950" aria-hidden="true">
                                     <svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.7 5.3a1 1 0 0 1 0 1.4l-8 8a1 1 0 0 1-1.4 0l-4-4a1 1 0 1 1 1.4-1.4L8 12.58l7.3-7.3a1 1 0 0 1 1.4 0Z" clip-rule="evenodd"/></svg>
                                 </span>
                             </button>

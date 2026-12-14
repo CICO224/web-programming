@@ -1,7 +1,7 @@
 <x-admin-layout title="Recipes">
     <x-admin-search :value="$search" placeholder="Recipe name…">
         <label class="sr-only" for="admin-category">Category</label>
-        <select id="admin-category" name="category" class="field-pill w-auto cursor-pointer pe-9">
+        <select id="admin-category" name="category" class="field w-auto cursor-pointer pe-9">
             <option value="">All categories</option>
             @foreach ($categories as $c)
                 <option value="{{ $c->slug }}" @selected($category?->is($c))>{{ $c->name }}</option>
@@ -26,7 +26,7 @@
                 @forelse ($recipes as $recipe)
                     <tr>
                         <td>
-                            <a href="{{ route('recipes.show', $recipe) }}" class="focus-ring flex items-center gap-3 rounded-control font-medium hover:text-brand-700 dark:hover:text-brand-400">
+                            <a href="{{ route('recipes.show', $recipe) }}" class="focus-ring flex items-center gap-3 rounded-control font-medium hover:text-brand-600 dark:hover:text-brand-400">
                                 <x-recipe-image :recipe="$recipe" class="h-10 w-12 shrink-0 rounded-control" />
                                 {{ $recipe->title }}
                             </a>

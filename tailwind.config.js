@@ -30,7 +30,19 @@ export default {
             },
             colors: {
                 // The site's main color. Change it here to re-theme every page.
-                brand: colors.orange,
+                brand: {
+                    50: '#EAF7F9',
+                    100: '#E0F3F6',
+                    200: '#B5E5EC',
+                    300: '#86DCE8',
+                    400: '#63D7E8',
+                    500: '#2FB3C9',
+                    600: '#00788F',
+                    700: '#006578',
+                    800: '#0F4F5C',
+                    900: '#0F2E34',
+                    950: '#03232A',
+                },
                 // Text tokens (light / dark), named after the Design System doc.
                 ink: {
                     DEFAULT: '#1D1D1F',
@@ -44,7 +56,7 @@ export default {
                 },
                 // Background surfaces (light / dark).
                 surface: {
-                    page: '#F5F5F7',
+                    page: '#F2F2F7',
                     card: '#FFFFFF',
                     'page-dark': '#000000',
                     'card-dark': '#1C1C1E',
@@ -61,10 +73,7 @@ export default {
                 panel: '28px',
             },
             boxShadow: {
-                card: '0 1px 2px rgba(0, 0, 0, .04), 0 8px 24px rgba(0, 0, 0, .06)',
                 sheet: '0 2px 8px rgba(0, 0, 0, .06), 0 24px 48px rgba(0, 0, 0, .16)',
-                // Floating glass bars (nav, tab bar).
-                float: '0 1px 1px rgba(0, 0, 0, .04), 0 12px 32px rgba(0, 0, 0, .08)',
             },
             fontSize: {
                 'large-title': ['2.125rem', { lineHeight: '2.5625rem', fontWeight: '600' }],
@@ -73,15 +82,6 @@ export default {
                 body: ['1.0625rem', { lineHeight: '1.375rem', fontWeight: '400' }],
                 callout: ['1rem', { lineHeight: '1.375rem', fontWeight: '400' }],
                 footnote: ['0.8125rem', { lineHeight: '1.125rem', fontWeight: '400' }],
-            },
-            transitionTimingFunction: {
-                apple: 'cubic-bezier(.25, .1, .25, 1)',
-            },
-            transitionDuration: {
-                250: '250ms',
-            },
-            scale: {
-                97: '.97',
             },
         },
     },
