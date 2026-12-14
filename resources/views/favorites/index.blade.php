@@ -1,18 +1,19 @@
 <x-app-layout>
     <x-slot name="title">My favorites</x-slot>
+    <x-slot name="width">max-w-5xl</x-slot>
 
     <x-slot name="header">
         <h1 class="page-title">My favorites</h1>
         <p class="mt-1 text-callout text-ink-secondary dark:text-ink-dark-secondary">Recipes you have saved for later.</p>
     </x-slot>
 
-    <div class="py-6">
-        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="py-0">
+        <div class="mx-auto max-w-5xl px-4 pb-28 pt-6 sm:px-6 lg:pb-12">
             @if ($recipes->isEmpty())
                 <div class="card flex flex-col items-center px-6 py-16 text-center">
-                    <span class="text-3xl" aria-hidden="true">❤️</span>
+                    <x-icon-tile name="heart" class="h-14 w-14" icon="h-7 w-7" />
                     <h2 class="mt-4 text-headline text-ink dark:text-ink-dark">No favorites yet</h2>
-                    <p class="mt-1 text-callout text-ink-secondary dark:text-ink-dark-secondary">Tap the ♡ on any recipe to save it here.</p>
+                    <p class="mt-1 text-callout text-ink-secondary dark:text-ink-dark-secondary">Tap the heart on any recipe to save it here.</p>
                     <a href="{{ route('recipes.index') }}" class="btn-primary mt-6">Browse recipes</a>
                 </div>
             @else
@@ -22,7 +23,7 @@
                 </p>
 
                 <h2 class="sr-only">Saved recipes</h2>
-                <div class="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                <div class="mt-5 grid gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
                     @foreach ($recipes as $recipe)
                         <x-recipe-card :recipe="$recipe" />
                     @endforeach

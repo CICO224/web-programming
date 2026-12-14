@@ -12,8 +12,8 @@
         $hasActiveFilters = filled($query) || filled($selectedCategory);
     @endphp
 
-    <div class="py-6" x-data="{ loading: false }" @pageshow.window="loading = false">
-        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div x-data="{ loading: false }" @pageshow.window="loading = false">
+        <div class="mx-auto max-w-5xl px-4 pb-28 pt-6 sm:px-6 lg:pb-12">
             {{-- Search bar --}}
             <form method="GET" action="{{ route('recipes.index') }}" role="search" class="flex items-center gap-2" @submit="loading = true">
                 @if ($selectedCategory)
@@ -22,7 +22,7 @@
 
                 <div class="relative flex-1">
                     <label for="q" class="sr-only">Search recipes</label>
-                    <svg class="pointer-events-none absolute start-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-tertiary dark:text-ink-dark-tertiary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.35-4.35M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z"/></svg>
+                    <x-icon name="search" class="pointer-events-none absolute start-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-tertiary dark:text-ink-dark-tertiary" />
                     <input id="q" type="search" name="q" value="{{ $query }}" placeholder="Search recipes or ingredients…"
                            class="field ps-10 {{ $query !== '' ? 'pe-10' : '' }}">
                     @if ($query !== '')
@@ -38,7 +38,7 @@
 
             {{-- Category segmented filter --}}
             @if ($categories->isNotEmpty())
-                <div class="-mx-4 mt-4 overflow-x-auto px-4 pb-1 sm:mx-0 sm:px-0">
+                <div class="-mx-4 mt-5 overflow-x-auto px-4 pb-1 sm:mx-0 sm:px-0">
                     <nav class="segmented inline-flex" aria-label="Filter by category">
                         <a href="{{ route('recipes.index', array_filter(['q' => $query])) }}"
                            @click="loading = true"
@@ -66,7 +66,7 @@
             @endif
 
             {{-- Result count + clear --}}
-            <div class="mt-6 flex flex-wrap items-center justify-between gap-3">
+            <div class="mt-8 flex flex-wrap items-center justify-between gap-3">
                 <p class="text-callout text-ink-secondary dark:text-ink-dark-secondary" aria-live="polite">
                     @if ($recipes->total() === 0)
                         No recipes found
@@ -83,8 +83,8 @@
             </div>
 
             @if ($recipes->isEmpty())
-                <div class="card mt-6 flex flex-col items-center px-6 py-16 text-center">
-                    <span class="text-3xl" aria-hidden="true">🔍</span>
+                <div class="card mt-5 flex flex-col items-center px-6 py-16 text-center">
+                    <x-icon-tile name="search" class="h-14 w-14" icon="h-7 w-7" />
                     <h2 class="mt-4 text-headline text-ink dark:text-ink-dark">No recipes match that search</h2>
                     <p class="mt-1 text-callout text-ink-secondary dark:text-ink-dark-secondary">Try another dish name or browse every category.</p>
                     <a href="{{ route('recipes.index') }}" class="btn-ink mt-6">See all recipes</a>
@@ -93,10 +93,10 @@
                 <h2 class="sr-only">Recipes</h2>
 
                 {{-- Static placeholder cards while loading --}}
-                <div class="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" x-show="loading" x-cloak aria-hidden="true">
+                <div class="mt-4 grid gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3" x-show="loading" x-cloak aria-hidden="true">
                     @for ($i = 0; $i < min(8, $recipes->count()); $i++)
-                        <div class="card p-2">
-                            <div class="aspect-[4/3] rounded-[12px] bg-black/[.06] dark:bg-white/[.08]"></div>
+                        <div class="card !p-2">
+                            <div class="aspect-[4/3] rounded-xl bg-black/[.06] dark:bg-white/[.08]"></div>
                             <div class="space-y-2.5 px-2 pb-2 pt-3">
                                 <div class="h-4 w-3/4 rounded-full bg-black/[.06] dark:bg-white/[.08]"></div>
                                 <div class="h-3 w-1/3 rounded-full bg-black/[.06] dark:bg-white/[.08]"></div>
@@ -105,13 +105,13 @@
                     @endfor
                 </div>
 
-                <div class="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" x-show="!loading" :aria-busy="loading.toString()">
+                <div class="mt-4 grid gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3" x-show="!loading" :aria-busy="loading.toString()">
                     @foreach ($recipes as $recipe)
                         <x-recipe-card :recipe="$recipe" />
                     @endforeach
                 </div>
 
-                <div class="mt-10" @click="if ($event.target.closest('a[href]')) loading = true">{{ $recipes->links('partials.pagination') }}</div>
+                <div class="mt-8" @click="if ($event.target.closest('a[href]')) loading = true">{{ $recipes->links('partials.pagination') }}</div>
             @endif
         </div>
     </div>

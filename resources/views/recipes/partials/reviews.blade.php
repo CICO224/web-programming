@@ -3,13 +3,13 @@
     $starPath = 'M9.05 2.93c.3-.92 1.6-.92 1.9 0l1.07 3.29a1 1 0 0 0 .95.69h3.46c.97 0 1.37 1.24.59 1.81l-2.8 2.03a1 1 0 0 0-.36 1.12l1.07 3.3c.3.91-.76 1.67-1.54 1.1l-2.8-2.03a1 1 0 0 0-1.18 0l-2.8 2.03c-.78.57-1.84-.19-1.54-1.1l1.07-3.3a1 1 0 0 0-.36-1.12L2.98 8.72c-.78-.57-.38-1.81.59-1.81h3.46a1 1 0 0 0 .95-.69l1.07-3.29Z';
 @endphp
 
-<section id="reviews" class="mt-12 scroll-mt-24" aria-labelledby="reviews-heading">
+<section id="reviews" class="mt-8 scroll-mt-24" aria-labelledby="reviews-heading">
     <h2 id="reviews-heading" class="section-title">Reviews</h2>
 
-    <div class="mt-3 grid gap-6 lg:grid-cols-12 lg:items-start">
+    <div class="grid gap-6 lg:grid-cols-12 lg:items-start">
         {{-- Summary + form --}}
         <div class="min-w-0 space-y-4 lg:col-span-5">
-            <div class="card p-5">
+            <div class="card">
                 @if ($recipe->reviews_count > 0)
                     <div class="flex items-center gap-4">
                         <span class="text-4xl font-semibold leading-none tracking-tight text-ink dark:text-ink-dark">{{ number_format($recipe->reviews_avg_rating, 1) }}</span>
@@ -40,7 +40,7 @@
             @auth
                 @can('review', $recipe)
                     <form method="POST" action="{{ route('reviews.store', $recipe) }}"
-                          class="card p-5"
+                          class="card"
                           x-data="{ rating: {{ (int) old('rating', $myReview?->rating ?? 0) }}, hover: 0 }">
                         @csrf
                         <h3 class="text-headline text-ink dark:text-ink-dark">{{ $myReview ? 'Your review' : 'Leave a review' }}</h3>
@@ -128,8 +128,8 @@
                 </div>
             @else
                 <div class="card flex flex-col items-center px-6 py-12 text-center">
-                    <span class="text-3xl" aria-hidden="true">⭐</span>
-                    <p class="mt-3 text-callout text-ink-secondary dark:text-ink-dark-secondary">No reviews yet.</p>
+                    <x-icon-tile name="star" class="h-14 w-14" icon="h-7 w-7" />
+                    <p class="mt-4 text-callout text-ink-secondary dark:text-ink-dark-secondary">No reviews yet.</p>
                 </div>
             @endif
         </div>

@@ -33,9 +33,9 @@
     <div class="grid gap-8 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start">
         {{-- 1. Basics --}}
         <section aria-labelledby="basics-heading" class="min-w-0 lg:col-start-1 lg:row-start-1">
-            <h2 id="basics-heading" class="section-title mb-2">Basics</h2>
-            <div class="card space-y-5 p-4 sm:p-5">
-                <div class="grid gap-5 sm:grid-cols-3">
+            <h2 id="basics-heading" class="section-title">Basics</h2>
+            <div class="card space-y-4">
+                <div class="grid gap-4 sm:grid-cols-3">
                     <div class="sm:col-span-2">
                         <x-input-label for="title" value="Recipe name" />
                         <x-text-input id="title" name="title" type="text" required maxlength="120"
@@ -84,7 +84,7 @@
         <div class="min-w-0 space-y-8 lg:sticky lg:top-24 lg:col-start-2 lg:row-span-3 lg:row-start-1">
             {{-- 2. Photo --}}
             <section aria-labelledby="photo-heading" x-data="{ preview: null, fileName: '', remove: false }">
-                <h2 id="photo-heading" class="section-title mb-2">Photo</h2>
+                <h2 id="photo-heading" class="section-title">Photo</h2>
                 <div class="group-inset">
                     <div class="relative aspect-[4/3] w-full overflow-hidden">
                         <template x-if="preview">
@@ -95,7 +95,7 @@
                                 <x-recipe-image :recipe="$recipe" class="h-full w-full transition-opacity duration-150" x-bind:class="remove && 'opacity-30'" />
                             @else
                                 <div class="flex h-full w-full flex-col items-center justify-center gap-2 bg-black/[.04] text-ink-tertiary dark:bg-white/[.06] dark:text-ink-dark-tertiary">
-                                    <span class="text-3xl" aria-hidden="true">📷</span>
+                                    <x-icon name="camera" class="h-8 w-8" />
                                     <span class="text-footnote font-medium">No photo yet</span>
                                 </div>
                             @endif
@@ -131,7 +131,7 @@
 
             {{-- 3. Timing & servings --}}
             <section aria-labelledby="timing-heading">
-                <h2 id="timing-heading" class="section-title mb-2">Timing &amp; servings</h2>
+                <h2 id="timing-heading" class="section-title">Timing &amp; servings</h2>
                 <div class="group-inset">
                     @foreach ([
                         ['id' => 'prep_time', 'label' => 'Prep time', 'sr' => '(minutes)', 'suffix' => 'min', 'min' => 0, 'max' => 1440],
@@ -157,7 +157,7 @@
 
         {{-- 4. Ingredients --}}
         <section aria-labelledby="ingredients-heading" class="min-w-0 lg:col-start-1 lg:row-start-2">
-            <h2 id="ingredients-heading" class="section-title mb-2">Ingredients</h2>
+            <h2 id="ingredients-heading" class="section-title">Ingredients</h2>
             <x-input-error :messages="$errors->get('ingredients')" class="mb-2 px-1" />
 
             {{-- Suggestions from the shared ingredient list, so names stay consistent. --}}
@@ -252,7 +252,7 @@
 
         {{-- 5. Steps --}}
         <section aria-labelledby="steps-heading" class="min-w-0 lg:col-start-1 lg:row-start-3">
-            <h2 id="steps-heading" class="section-title mb-2">Steps</h2>
+            <h2 id="steps-heading" class="section-title">Steps</h2>
             <x-input-error :messages="$errors->get('steps')" class="mb-2 px-1" />
 
             <div class="group-inset">

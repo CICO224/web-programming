@@ -1,5 +1,6 @@
 <x-app-layout>
     <x-slot name="title">Shopping list</x-slot>
+    <x-slot name="width">max-w-3xl</x-slot>
 
     <x-slot name="header">
         <div class="flex flex-wrap items-end justify-between gap-4">
@@ -11,11 +12,11 @@
         </div>
     </x-slot>
 
-    <div class="py-6">
-        <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+    <div>
+        <div class="mx-auto max-w-3xl px-4 pb-28 pt-6 sm:px-6 lg:pb-12">
             @if ($items->isEmpty())
                 <div class="card flex flex-col items-center px-6 py-16 text-center">
-                    <span class="text-3xl" aria-hidden="true">🛒</span>
+                    <x-icon-tile name="basket" class="h-14 w-14" icon="h-7 w-7" />
                     <h2 class="mt-4 text-headline text-ink dark:text-ink-dark">No meals planned for this week</h2>
                     <p class="mt-1 text-callout text-ink-secondary dark:text-ink-dark-secondary">Add recipes to your meal planner and every ingredient will be combined here automatically.</p>
                     <a href="{{ route('planner.index', ['week' => $weekStart->toDateString()]) }}" class="btn-primary mt-6">Open meal planner</a>
@@ -28,7 +29,7 @@
                         url: @js(route('shopping-list.toggle')),
                     })">
                     {{-- Summary + progress line --}}
-                    <div class="card p-5">
+                    <div class="card">
                         <div class="flex flex-wrap items-center justify-between gap-4">
                             <div>
                                 <p class="text-headline text-ink dark:text-ink-dark" aria-live="polite">
@@ -56,9 +57,9 @@
                     </div>
 
                     {{-- Group 1: To buy --}}
-                    <section class="mt-6" x-show="remainingItems.length > 0" aria-labelledby="to-buy-heading">
-                        <div class="mb-2 flex items-center justify-between px-1">
-                            <h2 id="to-buy-heading" class="section-title">To buy</h2>
+                    <section class="mt-8" x-show="remainingItems.length > 0" aria-labelledby="to-buy-heading">
+                        <div class="mb-3 flex items-center justify-between px-1">
+                            <h2 id="to-buy-heading" class="section-title !mb-0 !px-0">To buy</h2>
                             <span class="text-footnote text-ink-tertiary dark:text-ink-dark-tertiary" x-text="remainingItems.length + ' left'"></span>
                         </div>
                         <ul class="group-inset">
@@ -84,16 +85,16 @@
                     </section>
 
                     {{-- All done celebration banner --}}
-                    <div x-show="remainingItems.length === 0" x-cloak class="card mt-6 px-6 py-8 text-center print:hidden">
-                        <span class="text-3xl" aria-hidden="true">🎉</span>
-                        <p class="mt-2 text-headline text-ink dark:text-ink-dark">All items in your basket!</p>
+                    <div x-show="remainingItems.length === 0" x-cloak class="card mt-8 px-6 py-8 text-center print:hidden">
+                        <x-icon-tile name="sparkle" class="mx-auto h-14 w-14" icon="h-7 w-7" />
+                        <p class="mt-3 text-headline text-ink dark:text-ink-dark">All items in your basket!</p>
                         <p class="mt-1 text-callout text-ink-secondary dark:text-ink-dark-secondary">You're ready to cook this week's meals.</p>
                     </div>
 
                     {{-- Group 2: In your basket (ticked items struck through and moved to bottom) --}}
-                    <section class="mt-6" x-show="checkedItems.length > 0" x-cloak aria-labelledby="done-heading">
-                        <div class="mb-2 flex items-center justify-between px-1">
-                            <h2 id="done-heading" class="section-title">In your basket</h2>
+                    <section class="mt-8" x-show="checkedItems.length > 0" x-cloak aria-labelledby="done-heading">
+                        <div class="mb-3 flex items-center justify-between px-1">
+                            <h2 id="done-heading" class="section-title !mb-0 !px-0">In your basket</h2>
                             <span class="text-footnote text-ink-tertiary dark:text-ink-dark-tertiary" x-text="checkedItems.length + ' done'"></span>
                         </div>
                         <ul class="group-inset">
@@ -119,7 +120,7 @@
                     </section>
                 </div>
 
-                <details class="card mt-6 p-5 text-callout print:hidden">
+                <details class="card mt-8 text-callout print:hidden">
                     <summary class="focus-ring cursor-pointer rounded-control font-semibold text-ink dark:text-ink-dark">Recipes in this week's plan ({{ $recipeTitles->count() }})</summary>
                     <ul class="mt-3 list-disc space-y-1 pl-5 text-ink-secondary dark:text-ink-dark-secondary">
                         @foreach ($recipeTitles as $title)

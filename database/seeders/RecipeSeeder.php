@@ -30,7 +30,7 @@ class RecipeSeeder extends Seeder
                     'category_id' => $categories[$data['category']] ?? null,
                     'title' => $data['title'],
                     'description' => $data['description'],
-                    'image' => $this->copyImage($data['image'] ?? null),
+                    'image' => self::copyImage($data['image'] ?? null),
                     'prep_time' => $data['prep_time'],
                     'cook_time' => $data['cook_time'],
                     'servings' => $data['servings'],
@@ -61,7 +61,7 @@ class RecipeSeeder extends Seeder
     }
 
     /** Copy a photo from database/seeders/images into public storage. */
-    private function copyImage(?string $file): ?string
+    public static function copyImage(?string $file): ?string
     {
         $source = database_path("seeders/images/{$file}");
 

@@ -34,7 +34,7 @@
                         <td class="!text-ink-secondary dark:!text-ink-dark-secondary">{{ $recipe->user->name }}</td>
                         <td>@if ($recipe->category)<span class="badge">{{ $recipe->category->name }}</span>@else<span class="text-ink-tertiary dark:text-ink-dark-tertiary">—</span>@endif</td>
                         <td class="whitespace-nowrap text-right">
-                            {{ $recipe->reviews_count ? '★ '.number_format($recipe->reviews_avg_rating, 1) : '—' }}
+                            @if ($recipe->reviews_count)<span class="inline-flex items-center gap-1"><x-icon name="star" :solid="true" class="h-3.5 w-3.5 text-brand-600 dark:text-brand-400" />{{ number_format($recipe->reviews_avg_rating, 1) }}</span>@else — @endif
                             <span class="text-ink-tertiary dark:text-ink-dark-tertiary">({{ $recipe->reviews_count }})</span>
                         </td>
                         <td class="text-right">{{ $recipe->favorited_by_count }}</td>

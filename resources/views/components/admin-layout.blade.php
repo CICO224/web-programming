@@ -14,7 +14,8 @@
 @endphp
 
 <x-app-layout>
-    <x-slot name="title">Admin Â· {{ $title }}</x-slot>
+    <x-slot name="width">max-w-7xl</x-slot>
+    <x-slot name="title">Admin · {{ $title }}</x-slot>
 
     <x-slot name="header">
         <div>
@@ -23,8 +24,8 @@
         </div>
     </x-slot>
 
-    <div class="py-6">
-        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:grid lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-8 lg:px-8">
+    <div>
+        <div class="mx-auto max-w-7xl px-4 pb-28 pt-6 sm:px-6 lg:grid lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-8 lg:pb-12">
             {{-- Phones and tablets: one swipeable segmented row. --}}
             <nav class="-mx-4 mb-6 overflow-x-auto px-4 pb-1 sm:mx-0 sm:px-0 lg:hidden" aria-label="Admin sections">
                 <div class="segmented">

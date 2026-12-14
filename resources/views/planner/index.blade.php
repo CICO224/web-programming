@@ -1,5 +1,6 @@
 <x-app-layout>
     <x-slot name="title">Meal planner</x-slot>
+    <x-slot name="width">max-w-3xl</x-slot>
 
     <x-slot name="header">
         <div class="flex flex-wrap items-end justify-between gap-4">
@@ -18,10 +19,10 @@
         $defaultMeal = collect($mealTypes)->last();
     @endphp
 
-    <div class="py-6" x-data="mealPicker(@js($pickerRecipes))" @keydown.escape.window="open = false">
-        <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+    <div x-data="mealPicker(@js($pickerRecipes))" @keydown.escape.window="open = false">
+        <div class="mx-auto max-w-3xl px-4 pb-28 pt-6 sm:px-6 lg:pb-12">
             {{-- Progress & actions toolbar --}}
-            <div class="card p-4 sm:p-5">
+            <div class="card">
                 <div class="flex flex-wrap items-center justify-between gap-4">
                     <div class="min-w-[12rem] flex-1">
                         <p class="text-headline text-ink dark:text-ink-dark">
@@ -71,9 +72,9 @@
 
             {{-- Friendly empty state hint when no meals are planned yet --}}
             @if ($mealCount === 0)
-                <div class="card mt-6 flex flex-col items-center px-6 py-10 text-center">
-                    <span class="text-3xl" aria-hidden="true">📅</span>
-                    <h2 class="mt-3 text-headline text-ink dark:text-ink-dark">Nothing planned for this week yet</h2>
+                <div class="card mt-8 flex flex-col items-center px-6 py-10 text-center">
+                    <x-icon-tile name="calendar" class="h-14 w-14" icon="h-7 w-7" />
+                    <h2 class="mt-4 text-headline text-ink dark:text-ink-dark">Nothing planned for this week yet</h2>
                     <p class="mt-1 max-w-md text-callout text-ink-secondary dark:text-ink-dark-secondary">Pick a recipe for any lunch or dinner slot below and your shopping list will build itself.</p>
                     <button type="button"
                             @click="show(@js($defaultDay->toDateString()), @js($defaultMeal->value), @js($defaultDay->format('l').' '.$defaultMeal->value))"
@@ -84,11 +85,11 @@
             @endif
 
             {{-- 7 days as inset grouped lists --}}
-            <div class="mt-6 space-y-6">
+            <div class="mt-8 space-y-8">
                 @foreach ($days as $day)
                     <section aria-labelledby="day-{{ $day->toDateString() }}">
-                        <div class="mb-2 flex items-center justify-between gap-2 px-1">
-                            <h2 id="day-{{ $day->toDateString() }}" class="section-title">
+                        <div class="mb-3 flex items-center justify-between gap-2 px-1">
+                            <h2 id="day-{{ $day->toDateString() }}" class="section-title !mb-0 !px-0">
                                 {{ $day->format('l') }}
                                 <span class="font-normal normal-case tracking-normal text-ink-tertiary dark:text-ink-dark-tertiary">· {{ $day->format('j M') }}</span>
                             </h2>
@@ -145,13 +146,13 @@
                                     <img :src="recipe.image" alt="" class="h-11 w-11 shrink-0 rounded-[10px] object-cover">
                                 </template>
                                 <template x-if="!recipe.image">
-                                    <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-[10px] bg-black/[.05] text-lg dark:bg-white/[.08]" aria-hidden="true">🍽️</span>
+                                    <x-icon-tile name="utensils" class="!h-11 !w-11" />
                                 </template>
                                 <span class="min-w-0 flex-1">
                                     <span class="block text-callout font-semibold text-ink dark:text-ink-dark" x-text="recipe.title"></span>
                                     <span class="block text-footnote text-ink-secondary dark:text-ink-dark-secondary">
                                         <span x-text="recipe.time + ' min'"></span>
-                                        <span x-show="recipe.favorite" class="ml-1">♥ Favorite</span>
+                                        <span x-show="recipe.favorite" class="ml-1 inline-flex items-center gap-1 text-brand-700 dark:text-brand-400"><x-icon name="heart" :solid="true" class="h-3.5 w-3.5" />Favorite</span>
                                         <span x-show="recipe.mine" class="ml-1">Yours</span>
                                     </span>
                                 </span>

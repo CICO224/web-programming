@@ -6,8 +6,8 @@
         <p class="mt-1 text-callout text-ink-secondary dark:text-ink-dark-secondary">Share a dish with the community.</p>
     </x-slot>
 
-    <div class="py-6">
-        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div>
+        <div class="mx-auto max-w-5xl px-4 pb-28 pt-6 sm:px-6 lg:pb-12">
             @include('recipes.partials.form', ['action' => route('recipes.store')])
         </div>
     </div>
