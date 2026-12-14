@@ -44,6 +44,11 @@ if [ "${SEED_DEMO_DATA:-false}" = "true" ]; then
     php artisan mealmate:seed-demo
 fi
 
+# Keep admin@mealmate.test in step with DEMO_PASSWORD (creates it if missing).
+if [ -n "${DEMO_PASSWORD:-}" ]; then
+    php artisan mealmate:sync-admin || echo "Admin account not updated (see the message above)."
+fi
+
 # The commands above ran as root; hand the files back to the web server user.
 chown -R www-data:www-data storage bootstrap/cache
 
