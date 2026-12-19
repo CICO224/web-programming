@@ -14,36 +14,36 @@
         <div class="sheet relative max-w-md px-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-5 sm:p-7"
              x-show="open" x-transition>
             <div class="flex items-center justify-between gap-3">
-                <p class="eyebrow">Welcome to {{ config('app.name') }}</p>
+                <p class="eyebrow">{{ __('Welcome to :app', ['app' => config('app.name')]) }}</p>
                 <button type="button" @click="finish()" class="focus-ring inline-flex min-h-[44px] items-center rounded-control px-3 text-callout font-medium text-ink-secondary hover:text-ink dark:text-ink-dark-secondary dark:hover:text-ink-dark">
-                    Skip
+                    {{ __('Skip') }}
                 </button>
             </div>
 
             {{-- Step 1 --}}
             <div x-show="step === 1" class="mt-4 text-center">
                 <x-icon-tile name="search" class="mx-auto h-16 w-16 !rounded-[16px]" icon="h-8 w-8" />
-                <h2 id="onboarding-title" class="mt-5 text-title font-bold tracking-tight text-ink dark:text-ink-dark">1. Find recipes you like</h2>
+                <h2 id="onboarding-title" class="mt-5 text-title font-bold tracking-tight text-ink dark:text-ink-dark">{{ __('1. Find recipes you like') }}</h2>
                 <p class="mt-2 text-callout text-ink-secondary dark:text-ink-dark-secondary">
-                    Search by dish or category, scale servings to fit your table, and tap the heart to save your favorites.
+                    {{ __('Search by dish or category, scale servings to fit your table, and tap the heart to save your favorites.') }}
                 </p>
             </div>
 
             {{-- Step 2 --}}
             <div x-show="step === 2" x-cloak class="mt-4 text-center">
                 <x-icon-tile name="calendar" class="mx-auto h-16 w-16 !rounded-[16px]" icon="h-8 w-8" />
-                <h2 class="mt-5 text-title font-bold tracking-tight text-ink dark:text-ink-dark">2. Add them to your week</h2>
+                <h2 class="mt-5 text-title font-bold tracking-tight text-ink dark:text-ink-dark">{{ __('2. Add them to your week') }}</h2>
                 <p class="mt-2 text-callout text-ink-secondary dark:text-ink-dark-secondary">
-                    Fill lunch and dinner slots across all 7 days so you always know what’s cooking next.
+                    {{ __('Fill lunch and dinner slots across all 7 days so you always know what’s cooking next.') }}
                 </p>
             </div>
 
             {{-- Step 3 --}}
             <div x-show="step === 3" x-cloak class="mt-4 text-center">
                 <x-icon-tile name="basket" class="mx-auto h-16 w-16 !rounded-[16px]" icon="h-8 w-8" />
-                <h2 class="mt-5 text-title font-bold tracking-tight text-ink dark:text-ink-dark">3. Your shopping list builds itself</h2>
+                <h2 class="mt-5 text-title font-bold tracking-tight text-ink dark:text-ink-dark">{{ __('3. Your shopping list builds itself') }}</h2>
                 <p class="mt-2 text-callout text-ink-secondary dark:text-ink-dark-secondary">
-                    Every ingredient from your weekly plan is combined automatically. Just tick items off as you shop.
+                    {{ __('Every ingredient from your weekly plan is combined automatically. Just tick items off as you shop.') }}
                 </p>
             </div>
 
@@ -56,8 +56,8 @@
             </div>
 
             <div class="mt-6 flex items-center gap-3">
-                <button type="button" x-show="step > 1" @click="step--" class="btn-ghost flex-1">Back</button>
-                <button type="button" @click="next()" class="btn-primary flex-1" x-text="step < 3 ? 'Next' : 'Get started'">Next</button>
+                <button type="button" x-show="step > 1" @click="step--" class="btn-ghost flex-1">{{ __('Back') }}</button>
+                <button type="button" @click="next()" class="btn-primary flex-1" x-text="step < 3 ? @js(__('Next')) : @js(__('Get started'))">{{ __('Next') }}</button>
             </div>
         </div>
     </div>

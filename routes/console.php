@@ -89,7 +89,8 @@ Artisan::command('mealmate:sync-admin', function () {
     $admin->forceFill([
         'name' => $admin->name ?: 'MealMate Admin',
         'role' => Role::Admin,
-        'password' => Hash::make($password),
+        // Keep the hash if the password is unchanged: a new hash would log the admin out on every deploy.
+        'password' => $admin->password && Hash::check($password, $admin->password) ? $admin->password : Hash::make($password),
         'email_verified_at' => $admin->email_verified_at ?? now(),
     ])->save();
 

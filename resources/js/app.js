@@ -236,7 +236,7 @@ Alpine.data('mealPicker', (recipes) => ({
  * are still there when the list is opened on another device. Checked items
  * automatically move to the bottom "In your basket" group.
  */
-Alpine.data('shoppingList', ({ week, items, checked, url }) => ({
+Alpine.data('shoppingList', ({ week, items, checked, url, saveError }) => ({
     items,
     checked: Object.fromEntries(checked.map((key) => [key, true])),
 
@@ -247,7 +247,7 @@ Alpine.data('shoppingList', ({ week, items, checked, url }) => ({
             await window.axios.post(url, { week, key, checked: isChecked });
         } catch (error) {
             this.checked[key] = !isChecked;
-            window.dispatchEvent(new CustomEvent('toast', { detail: { type: 'error', message: 'Could not save that tick. Please try again.' } }));
+            window.dispatchEvent(new CustomEvent('toast', { detail: { type: 'error', message: saveError } }));
         }
     },
     get remainingItems() {

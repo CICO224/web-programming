@@ -100,11 +100,11 @@
         <div class="card">
             <span class="logo"><x-application-logo /></span>
             <p class="code">{{ $code }}</p>
-            <h1>{{ $heading }}</h1>
-            <p class="message">{{ $message }}</p>
+            <h1>{{ __($heading) }}</h1>
+            <p class="message">{{ __($message) }}</p>
             <div class="actions">
-                <a href="/" class="btn primary">Go to the home page</a>
-                <a href="{{ $backUrl }}" class="btn secondary">Go back</a>
+                <a href="/" class="btn primary">{{ __('Go to the home page') }}</a>
+                <a href="{{ $backUrl }}" class="btn secondary">{{ __('Go back') }}</a>
             </div>
         </div>
     </main>

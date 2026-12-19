@@ -42,22 +42,22 @@ class RecipeRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'ingredients.required' => 'Add at least one ingredient.',
-            'ingredients.*.name.required' => 'Ingredient :position needs a name.',
-            'ingredients.*.quantity.numeric' => 'The amount of ingredient :position must be a number.',
-            'ingredients.*.quantity.min' => 'The amount of ingredient :position must be more than 0.',
-            'steps.required' => 'Add at least one step.',
-            'steps.*.required' => 'Step :position cannot be empty.',
-            'image.max' => 'The photo must be 2 MB or smaller.',
+            'ingredients.required' => __('Add at least one ingredient.'),
+            'ingredients.*.name.required' => __('Ingredient :position needs a name.'),
+            'ingredients.*.quantity.numeric' => __('The amount of ingredient :position must be a number.'),
+            'ingredients.*.quantity.min' => __('The amount of ingredient :position must be more than 0.'),
+            'steps.required' => __('Add at least one step.'),
+            'steps.*.required' => __('Step :position cannot be empty.'),
+            'image.max' => __('The photo must be 2 MB or smaller.'),
         ];
     }
 
     public function attributes(): array
     {
         return [
-            'category_id' => 'category',
-            'prep_time' => 'prep time',
-            'cook_time' => 'cook time',
+            'category_id' => __('category'),
+            'prep_time' => __('prep time'),
+            'cook_time' => __('cook time'),
         ];
     }
 }

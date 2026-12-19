@@ -9,10 +9,10 @@ use Throwable;
 class Week
 {
     /** Monday of the week in ?week=2026-11-16, or of this week if missing or invalid. */
-    public static function start(?string $value): CarbonImmutable
+    public static function start(mixed $value): CarbonImmutable
     {
         try {
-            $date = $value ? CarbonImmutable::createFromFormat('!Y-m-d', $value) : null;
+            $date = is_string($value) && $value !== '' ? CarbonImmutable::createFromFormat('!Y-m-d', $value) : null;
         } catch (Throwable) {
             $date = null;
         }
@@ -26,7 +26,7 @@ class Week
         $end = $start->addDays(6);
 
         return $start->month === $end->month
-            ? $start->format('j').' – '.$end->format('j M Y')
-            : $start->format('j M').' – '.$end->format('j M Y');
+            ? $start->format('j').' – '.$end->translatedFormat('j M Y')
+            : $start->translatedFormat('j M').' – '.$end->translatedFormat('j M Y');
     }
 }

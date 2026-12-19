@@ -2,6 +2,7 @@
 
 use App\Http\Middleware\EnsureUserIsAdmin;
 use App\Http\Middleware\SecurityHeaders;
+use App\Http\Middleware\SetLocale;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -20,6 +21,11 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->alias([
             'admin' => EnsureUserIsAdmin::class,
         ]);
+
+        $middleware->web(append: [SetLocale::class]);
+
+        // Changing your password logs out every other device.
+        $middleware->authenticateSessions();
 
         // Global (not just the web group) so it also covers 404s, /up, auth redirects and 429s,
         // which short-circuit before the web group's middleware ever runs.

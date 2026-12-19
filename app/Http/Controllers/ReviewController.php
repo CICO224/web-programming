@@ -19,7 +19,7 @@ class ReviewController extends Controller
             'rating' => ['required', 'integer', 'min:1', 'max:5'],
             'comment' => ['nullable', 'string', 'max:1000'],
         ], [
-            'rating.required' => 'Pick a star rating from 1 to 5.',
+            'rating.required' => __('Pick a star rating from 1 to 5.'),
         ]);
 
         $review = $recipe->reviews()->where('user_id', $request->user()->id)->first()
@@ -30,7 +30,7 @@ class ReviewController extends Controller
         $review->fill($data)->save();
 
         return redirect(route('recipes.show', $recipe).'#reviews')
-            ->with('success', $isNew ? 'Thanks for your review!' : 'Your review has been updated.');
+            ->with('success', $isNew ? __('Thanks for your review!') : __('Your review has been updated.'));
     }
 
     public function destroy(Review $review): RedirectResponse
@@ -39,6 +39,6 @@ class ReviewController extends Controller
         $review->delete();
 
         return redirect(route('recipes.show', $recipe).'#reviews')
-            ->with('success', 'Review deleted.');
+            ->with('success', __('Review deleted.'));
     }
 }

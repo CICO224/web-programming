@@ -80,6 +80,9 @@ return [
 
     'locale' => env('APP_LOCALE', 'en'),
 
+    // Languages in the switcher: code => name. Texts are in lang/<code>.json and lang/<code>/.
+    'supported_locales' => ['en' => 'English', 'id' => 'Bahasa Indonesia'],
+
     'fallback_locale' => env('APP_FALLBACK_LOCALE', 'en'),
 
     'faker_locale' => env('APP_FAKER_LOCALE', 'en_US'),

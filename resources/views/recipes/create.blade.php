@@ -1,9 +1,9 @@
 <x-app-layout>
-    <x-slot name="title">New recipe</x-slot>
+    <x-slot name="title">{{ __('New recipe') }}</x-slot>
 
     <x-slot name="header">
-        <h1 class="page-title">New recipe</h1>
-        <p class="mt-1 text-callout text-ink-secondary dark:text-ink-dark-secondary">Share a dish with the community.</p>
+        <h1 class="page-title">{{ __('New recipe') }}</h1>
+        <p class="mt-1 text-callout text-ink-secondary dark:text-ink-dark-secondary">{{ __('Share a dish with the community.') }}</p>
     </x-slot>
 
     <div>

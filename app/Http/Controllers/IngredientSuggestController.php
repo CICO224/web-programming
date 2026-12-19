@@ -19,7 +19,7 @@ class IngredientSuggestController extends Controller
 
     public function __invoke(Request $request): JsonResponse
     {
-        $term = trim((string) $request->query('q', ''));
+        $term = $this->queryText($request, 'q');
         $request->merge(['q' => $term]);
         $request->validate(['q' => ['required', 'string', 'min:1', 'max:50']]);
 

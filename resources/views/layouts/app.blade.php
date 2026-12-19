@@ -4,7 +4,7 @@
         @include('layouts.partials.head')
     </head>
     <body class="font-sans antialiased">
-        <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-control focus:bg-surface-card focus:px-4 focus:py-2 focus:ring-2 focus:ring-brand-600">Skip to content</a>
+        <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-control focus:bg-surface-card focus:px-4 focus:py-2 focus:ring-2 focus:ring-brand-600">{{ __('Skip to content') }}</a>
 
         <div class="flex min-h-screen flex-col">
             @include('layouts.navigation')

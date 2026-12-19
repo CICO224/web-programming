@@ -6,12 +6,12 @@
     $meActive = request()->routeIs('profile.*', 'recipes.mine', 'recipes.create', 'recipes.edit', 'favorites.*', 'admin.*');
 @endphp
 
-<nav id="top-bar" aria-label="Main" class="sticky top-0 z-30 border-b border-hairline bg-surface-page dark:border-hairline-dark dark:bg-surface-page-dark print:hidden">
+<nav id="top-bar" aria-label="{{ __('Main') }}" class="sticky top-0 z-30 border-b border-hairline bg-surface-page dark:border-hairline-dark dark:bg-surface-page-dark print:hidden">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div class="flex h-14 items-center justify-between gap-3">
             <div class="flex min-w-0 items-center gap-4">
                 <!-- Logo -->
-                <a href="{{ route('home') }}" class="focus-ring flex min-h-[44px] shrink-0 items-center gap-2 rounded-control pe-1" aria-label="{{ config('app.name') }} home">
+                <a href="{{ route('home') }}" class="focus-ring flex min-h-[44px] shrink-0 items-center gap-2 rounded-control pe-1" aria-label="{{ __(':app home', ['app' => config('app.name')]) }}">
                     <x-app-icon class="h-8 w-8" />
                     <span class="text-headline text-ink dark:text-ink-dark">{{ config('app.name') }}</span>
                 </a>
@@ -33,6 +33,8 @@
             <div class="flex items-center gap-2">
                 <!-- Light / dark switch -->
                 <x-theme-toggle />
+                {{-- On phones the language switch is in the "Me" sheet and on the home and login pages. --}}
+                <x-language-switcher class="hidden lg:block" />
 
                 {{-- Mobile quick action --}}
                 <div class="flex items-center lg:hidden">

@@ -29,7 +29,7 @@
          @keydown.escape.window="hide()">
         <button type="button" x-ref="trigger" @click="show()" aria-expanded="false" :aria-expanded="open.toString()" aria-haspopup="dialog" aria-controls="add-to-plan" class="btn-primary">
             <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.75 2a.75.75 0 0 1 .75.75V4h7V2.75a.75.75 0 0 1 1.5 0V4h.25A2.75 2.75 0 0 1 18 6.75v8.5A2.75 2.75 0 0 1 15.25 18H4.75A2.75 2.75 0 0 1 2 15.25v-8.5A2.75 2.75 0 0 1 4.75 4H5V2.75A.75.75 0 0 1 5.75 2Zm-1 5.5c-.69 0-1.25.56-1.25 1.25v6.5c0 .69.56 1.25 1.25 1.25h10.5c.69 0 1.25-.56 1.25-1.25v-6.5c0-.69-.56-1.25-1.25-1.25H4.75Z" clip-rule="evenodd"/></svg>
-            Add to meal plan
+            {{ __('Add to meal plan') }}
         </button>
 
         <div x-show="open" x-cloak class="fixed inset-0 z-50 flex items-end justify-center sm:items-center sm:p-6">
@@ -45,10 +45,10 @@
 
                 <div class="flex items-start justify-between gap-3">
                     <div class="min-w-0">
-                        <h2 id="add-to-plan-title" class="text-headline text-ink dark:text-ink-dark">Add to meal plan</h2>
+                        <h2 id="add-to-plan-title" class="text-headline text-ink dark:text-ink-dark">{{ __('Add to meal plan') }}</h2>
                         <p class="mt-0.5 truncate text-footnote text-ink-secondary dark:text-ink-dark-secondary">{{ $recipe->title }}</p>
                     </div>
-                    <button type="button" @click="hide()" class="icon-btn -mr-1 -mt-1 bg-black/[.05] text-ink hover:bg-black/10 dark:bg-white/[.08] dark:text-ink-dark dark:hover:bg-white/15" aria-label="Close">
+                    <button type="button" @click="hide()" class="icon-btn -mr-1 -mt-1 bg-black/[.05] text-ink hover:bg-black/10 dark:bg-white/[.08] dark:text-ink-dark dark:hover:bg-white/15" aria-label="{{ __('Close') }}">
                         <svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M6.28 5.22a.75.75 0 0 0-1.06 1.06L8.94 10l-3.72 3.72a.75.75 0 1 0 1.06 1.06L10 11.06l3.72 3.72a.75.75 0 1 0 1.06-1.06L11.06 10l3.72-3.72a.75.75 0 0 0-1.06-1.06L10 8.94 6.28 5.22Z"/></svg>
                     </button>
                 </div>
@@ -58,12 +58,12 @@
                     <input type="hidden" name="recipe_id" value="{{ $recipe->id }}">
 
                     <div>
-                        <label for="plan-date" class="field-label">Day</label>
+                        <label for="plan-date" class="field-label">{{ __('Day') }}</label>
                         <select id="plan-date" name="date" x-ref="date" class="field cursor-pointer pe-10">
                             @foreach (range(0, 13) as $offset)
                                 @php($day = $today->copy()->addDays($offset))
                                 <option value="{{ $day->toDateString() }}">
-                                    {{ match ($offset) { 0 => 'Today', 1 => 'Tomorrow', default => $day->format('l') } }}, {{ $day->format('j M') }}
+                                    {{ match ($offset) { 0 => __('Today'), 1 => __('Tomorrow'), default => $day->translatedFormat('l') } }}, {{ $day->translatedFormat('j M') }}
                                 </option>
                             @endforeach
                         </select>
@@ -71,7 +71,7 @@
 
                     <div class="grid grid-cols-2 gap-3">
                         <div class="min-w-0">
-                            <label for="plan-meal" class="field-label">Meal</label>
+                            <label for="plan-meal" class="field-label">{{ __('Meal') }}</label>
                             <select id="plan-meal" name="meal_type" class="field cursor-pointer pe-10">
                                 @foreach (\App\Enums\MealType::cases() as $meal)
                                     <option value="{{ $meal->value }}" @selected($meal === \App\Enums\MealType::Dinner)>{{ $meal->label() }}</option>
@@ -80,13 +80,13 @@
                         </div>
 
                         <div class="min-w-0">
-                            <label for="plan-servings" class="field-label">Servings</label>
+                            <label for="plan-servings" class="field-label">{{ __('Servings') }}</label>
                             <input id="plan-servings" type="number" name="servings" value="{{ $recipe->servings }}" min="1" max="50" inputmode="numeric"
                                    class="field">
                         </div>
                     </div>
 
-                    <button type="submit" class="btn-primary w-full">Add</button>
+                    <button type="submit" class="btn-primary w-full">{{ __('Add') }}</button>
                 </form>
             </div>
         </div>
@@ -94,6 +94,6 @@
 @else
     <a href="{{ route('login') }}" class="btn-primary">
         <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.75 2a.75.75 0 0 1 .75.75V4h7V2.75a.75.75 0 0 1 1.5 0V4h.25A2.75 2.75 0 0 1 18 6.75v8.5A2.75 2.75 0 0 1 15.25 18H4.75A2.75 2.75 0 0 1 2 15.25v-8.5A2.75 2.75 0 0 1 4.75 4H5V2.75A.75.75 0 0 1 5.75 2Zm-1 5.5c-.69 0-1.25.56-1.25 1.25v6.5c0 .69.56 1.25 1.25 1.25h10.5c.69 0 1.25-.56 1.25-1.25v-6.5c0-.69-.56-1.25-1.25-1.25H4.75Z" clip-rule="evenodd"/></svg>
-        Log in to plan this meal
+        {{ __('Log in to plan this meal') }}
     </a>
 @endauth

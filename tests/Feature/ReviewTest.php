@@ -59,7 +59,7 @@ class ReviewTest extends TestCase
             ->post(route('reviews.store', $recipe), ['rating' => 5])
             ->assertForbidden();
 
-        $this->get(route('recipes.show', $recipe))->assertSee("This is your recipe, so you can't review it.", false);
+        $this->get(route('recipes.show', $recipe))->assertSee("This is your recipe, so you can't review it.");
     }
 
     public function test_guests_cannot_review(): void

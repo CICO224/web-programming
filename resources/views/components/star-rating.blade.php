@@ -12,8 +12,8 @@
         </span>
         <span class="font-semibold text-ink dark:text-ink-dark">{{ number_format($rating, 1) }}</span>
         <span class="text-ink-tertiary dark:text-ink-dark-tertiary">({{ $count }})</span>
-        <span class="sr-only">Rated {{ number_format($rating, 1) }} out of 5 from {{ $count }} reviews</span>
+        <span class="sr-only">{{ __('Rated :rating out of 5 from :count reviews', ['rating' => number_format($rating, 1), 'count' => $count]) }}</span>
     @else
-        <span class="text-ink-tertiary dark:text-ink-dark-tertiary">No reviews yet</span>
+        <span class="text-ink-tertiary dark:text-ink-dark-tertiary">{{ __('No reviews yet') }}</span>
     @endif
 </div>

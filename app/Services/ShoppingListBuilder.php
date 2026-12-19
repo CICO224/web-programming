@@ -108,7 +108,7 @@ class ShoppingListBuilder
         return array_merge($item, [
             'quantity' => $quantity,
             'unit' => $unit,
-            'amount' => $quantity === null ? 'to taste' : Quantity::format($quantity, $unit),
+            'amount' => $quantity === null ? __('to taste') : Quantity::format($quantity, $unit),
             'recipes' => array_values($item['recipes']),
         ]);
     }

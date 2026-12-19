@@ -31,6 +31,8 @@
             {{ __('Log in') }}
         </x-primary-button>
 
+        <x-github-button />
+
         @if (Route::has('password.request'))
             <p class="text-center">
                 <a class="text-link inline-flex min-h-[44px] items-center text-callout" href="{{ route('password.request') }}">

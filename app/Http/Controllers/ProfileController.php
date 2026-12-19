@@ -7,6 +7,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Redirect;
+use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
 class ProfileController extends Controller
@@ -44,7 +45,12 @@ class ProfileController extends Controller
     public function destroy(Request $request): RedirectResponse
     {
         $request->validateWithBag('userDeletion', [
-            'password' => ['required', 'current_password'],
+            // GitHub-only accounts have no password, so they type their email instead.
+            'password' => filled($request->user()->password)
+                ? ['required', 'current_password']
+                : ['required', 'string', Rule::in([$request->user()->email])],
+        ], [
+            'password.in' => __('That is not the email address of this account.'),
         ]);
 
         $user = $request->user();

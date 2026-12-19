@@ -111,6 +111,18 @@ would otherwise cause the `429` for the wrong reason. Requests 1–5 should answ
 - `SEED_DEMO_DATA=true` adds the demo recipes and users **only when the database is empty**, so
   it's safe to leave on.
 
+- Login cookies are HTTPS-only automatically when `APP_ENV=production`.
+- **Password reset emails** are only sent if you add mail settings (`MAIL_MAILER=smtp`, `MAIL_HOST`,
+  `MAIL_PORT`, `MAIL_USERNAME`, `MAIL_PASSWORD`, `MAIL_FROM_ADDRESS`). Without them the email is only
+  written to the log.
+
+### Optional: GitHub login
+
+1. Go to <https://github.com/settings/developers> → **New OAuth App**.
+2. Set the homepage to your `APP_URL` and the callback URL to `https://<your-app>.up.railway.app/auth/github/callback`.
+3. Add `GITHUB_CLIENT_ID` and `GITHUB_CLIENT_SECRET` to the app's variables and redeploy. The button
+   then appears on the login and register pages.
+
 ## 5. Get a web address
 
 App service → **Settings → Networking → Generate Domain**. If it asks for a port, use `8080`.

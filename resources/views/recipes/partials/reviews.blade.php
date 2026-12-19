@@ -4,7 +4,7 @@
 @endphp
 
 <section id="reviews" class="mt-8 scroll-mt-24" aria-labelledby="reviews-heading">
-    <h2 id="reviews-heading" class="section-title">Reviews</h2>
+    <h2 id="reviews-heading" class="section-title">{{ __('Reviews') }}</h2>
 
     <div class="grid gap-6 lg:grid-cols-12 lg:items-start">
         {{-- Summary + form --}}
@@ -15,13 +15,13 @@
                         <span class="text-4xl font-semibold leading-none tracking-tight text-ink dark:text-ink-dark">{{ number_format($recipe->reviews_avg_rating, 1) }}</span>
                         <div>
                             <x-star-rating :rating="$recipe->reviews_avg_rating" :count="$recipe->reviews_count" />
-                            <p class="mt-1 text-footnote text-ink-tertiary dark:text-ink-dark-tertiary">out of 5</p>
+                            <p class="mt-1 text-footnote text-ink-tertiary dark:text-ink-dark-tertiary">{{ __('out of 5') }}</p>
                         </div>
                     </div>
                     <dl class="mt-4 space-y-2" x-data>
                         @foreach ($ratingBreakdown as $stars => $count)
                             <div class="flex items-center gap-3 text-footnote">
-                                <dt class="w-12 shrink-0 text-ink-secondary dark:text-ink-dark-secondary">{{ $stars }} star</dt>
+                                <dt class="w-12 shrink-0 text-ink-secondary dark:text-ink-dark-secondary">{{ __(':count star', ['count' => $stars]) }}</dt>
                                 <dd class="flex flex-1 items-center gap-3">
                                     <span class="h-1.5 flex-1 overflow-hidden rounded-full bg-black/[.06] dark:bg-white/10" aria-hidden="true">
                                         <span class="block h-full w-0 rounded-full bg-brand-600 dark:bg-brand-400"
@@ -33,7 +33,7 @@
                         @endforeach
                     </dl>
                 @else
-                    <p class="text-callout text-ink-secondary dark:text-ink-dark-secondary">No reviews yet. Tried it? Be the first to say how it went.</p>
+                    <p class="text-callout text-ink-secondary dark:text-ink-dark-secondary">{{ __('No reviews yet. Tried it? Be the first to say how it went.') }}</p>
                 @endif
             </div>
 
@@ -43,11 +43,11 @@
                           class="card"
                           x-data="{ rating: {{ (int) old('rating', $myReview?->rating ?? 0) }}, hover: 0 }">
                         @csrf
-                        <h3 class="text-headline text-ink dark:text-ink-dark">{{ $myReview ? 'Your review' : 'Leave a review' }}</h3>
+                        <h3 class="text-headline text-ink dark:text-ink-dark">{{ $myReview ? __('Your review') : __('Leave a review') }}</h3>
 
                         {{-- Star picker: real radio buttons, styled as stars. --}}
                         <fieldset class="mt-3 min-w-0">
-                            <legend class="sr-only">Your rating</legend>
+                            <legend class="sr-only">{{ __('Your rating') }}</legend>
                             <div class="-ml-1.5 flex" @mouseleave="hover = 0">
                                 @for ($i = 1; $i <= 5; $i++)
                                     <label class="cursor-pointer p-1.5" @mouseenter="hover = {{ $i }}">
@@ -58,29 +58,29 @@
                                              viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
                                             <path d="{{ $starPath }}"/>
                                         </svg>
-                                        <span class="sr-only">{{ $i }} {{ Str::plural('star', $i) }}</span>
+                                        <span class="sr-only">{{ trans_choice(':count star|:count stars', $i) }}</span>
                                     </label>
                                 @endfor
                             </div>
                         </fieldset>
                         <x-input-error :messages="$errors->get('rating')" class="mt-2" />
 
-                        <label for="comment" class="field-label mt-4">Comment (optional)</label>
+                        <label for="comment" class="field-label mt-4">{{ __('Comment (optional)') }}</label>
                         <textarea id="comment" name="comment" rows="3" maxlength="1000"
-                                  placeholder="How did it turn out? Any tips?"
+                                  placeholder="{{ __('How did it turn out? Any tips?') }}"
                                   class="field">{{ old('comment', $myReview?->comment) }}</textarea>
                         <x-input-error :messages="$errors->get('comment')" class="mt-2" />
 
                         <button type="submit" class="btn-ink mt-4">
-                            {{ $myReview ? 'Update review' : 'Post review' }}
+                            {{ $myReview ? __('Update review') : __('Post review') }}
                         </button>
                     </form>
                 @else
-                    <p class="card p-4 text-callout text-ink-secondary dark:text-ink-dark-secondary">This is your recipe, so you can't review it. Reviews from other cooks will appear here.</p>
+                    <p class="card p-4 text-callout text-ink-secondary dark:text-ink-dark-secondary">{{ __('This is your recipe, so you can\'t review it. Reviews from other cooks will appear here.') }}</p>
                 @endcan
             @else
                 <p class="card p-4 text-callout text-ink-secondary dark:text-ink-dark-secondary">
-                    <a href="{{ route('login') }}" class="text-link">Log in</a> to rate this recipe.
+                    <a href="{{ route('login') }}" class="text-link">{{ __('Log in') }}</a> {{ __('to rate this recipe.') }}
                 </p>
             @endauth
         </div>
@@ -98,12 +98,12 @@
                                         <div class="flex flex-wrap items-center gap-2">
                                             <span class="text-callout font-semibold text-ink dark:text-ink-dark">{{ $review->user->name }}</span>
                                             @if ($review->user_id === auth()->id())
-                                                <span class="badge-brand">You</span>
+                                                <span class="badge-brand">{{ __('You') }}</span>
                                             @endif
                                         </div>
                                         <p class="text-footnote text-ink-tertiary dark:text-ink-dark-tertiary">{{ $review->created_at->diffForHumans() }}</p>
                                     </div>
-                                    <span class="flex text-brand-600 dark:text-brand-400" role="img" aria-label="{{ $review->rating }} out of 5 stars">
+                                    <span class="flex text-brand-600 dark:text-brand-400" role="img" aria-label="{{ __(':rating out of 5 stars', ['rating' => $review->rating]) }}">
                                         @for ($i = 1; $i <= 5; $i++)
                                             <svg class="h-4 w-4 {{ $i <= $review->rating ? '' : 'text-black/15 dark:text-white/20' }}" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
                                                 <path d="{{ $starPath }}"/>
@@ -116,10 +116,10 @@
                                 @endif
                                 @can('delete', $review)
                                     <form method="POST" action="{{ route('reviews.destroy', $review) }}" class="mt-2"
-                                          @submit="if (!confirm('Delete this review?')) $event.preventDefault()">
+                                          @submit="if (!confirm(@js(__('Delete this review?')))) $event.preventDefault()">
                                         @csrf
                                         @method('DELETE')
-                                        <button type="submit" class="text-footnote font-semibold text-red-600 hover:underline dark:text-red-400">Delete review</button>
+                                        <button type="submit" class="text-footnote font-semibold text-red-600 hover:underline dark:text-red-400">{{ __('Delete review') }}</button>
                                     </form>
                                 @endcan
                             </div>
@@ -129,7 +129,7 @@
             @else
                 <div class="card flex flex-col items-center px-6 py-12 text-center">
                     <x-icon-tile name="star" class="h-14 w-14" icon="h-7 w-7" />
-                    <p class="mt-4 text-callout text-ink-secondary dark:text-ink-dark-secondary">No reviews yet.</p>
+                    <p class="mt-4 text-callout text-ink-secondary dark:text-ink-dark-secondary">{{ __('No reviews yet.') }}</p>
                 </div>
             @endif
         </div>

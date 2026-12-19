@@ -33,20 +33,20 @@
     <div class="grid gap-8 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start">
         {{-- 1. Basics --}}
         <section aria-labelledby="basics-heading" class="min-w-0 lg:col-start-1 lg:row-start-1">
-            <h2 id="basics-heading" class="section-title">Basics</h2>
+            <h2 id="basics-heading" class="section-title">{{ __('Basics') }}</h2>
             <div class="card space-y-4">
                 <div class="grid gap-4 sm:grid-cols-3">
                     <div class="sm:col-span-2">
-                        <x-input-label for="title" value="Recipe name" />
+                        <x-input-label for="title" value="{{ __('Recipe name') }}" />
                         <x-text-input id="title" name="title" type="text" required maxlength="120"
-                                      :value="old('title', $recipe->title)" placeholder="e.g. Nasi Goreng Kampung" />
+                                      :value="old('title', $recipe->title)" placeholder="{{ __('e.g. Nasi Goreng Kampung') }}" />
                         <x-input-error :messages="$errors->get('title')" />
                     </div>
 
                     <div>
-                        <x-input-label for="category_id" value="Category" />
+                        <x-input-label for="category_id" value="{{ __('Category') }}" />
                         <select id="category_id" name="category_id" required class="field cursor-pointer pe-10">
-                            <option value="">Choose…</option>
+                            <option value="">{{ __('Choose…') }}</option>
                             @foreach ($categories as $category)
                                 <option value="{{ $category->id }}" @selected(old('category_id', $recipe->category_id) == $category->id)>{{ $category->name }}</option>
                             @endforeach
@@ -56,14 +56,14 @@
                 </div>
 
                 <div>
-                    <x-input-label for="description" value="Short description" />
+                    <x-input-label for="description" value="{{ __('Short description') }}" />
                     <textarea id="description" name="description" rows="3" required maxlength="1000" class="field"
-                              placeholder="What makes this dish special?">{{ old('description', $recipe->description) }}</textarea>
+                              placeholder="{{ __('What makes this dish special?') }}">{{ old('description', $recipe->description) }}</textarea>
                     <x-input-error :messages="$errors->get('description')" />
                 </div>
 
                 <fieldset class="min-w-0">
-                    <legend class="field-label">Difficulty</legend>
+                    <legend class="field-label">{{ __('Difficulty') }}</legend>
                     <div class="segmented flex w-full">
                         @foreach ($difficulties as $difficulty)
                             <label class="relative flex-1">
@@ -84,11 +84,11 @@
         <div class="min-w-0 space-y-8 lg:sticky lg:top-24 lg:col-start-2 lg:row-span-3 lg:row-start-1">
             {{-- 2. Photo --}}
             <section aria-labelledby="photo-heading" x-data="{ preview: null, fileName: '', remove: false }">
-                <h2 id="photo-heading" class="section-title">Photo</h2>
+                <h2 id="photo-heading" class="section-title">{{ __('Photo') }}</h2>
                 <div class="group-inset">
                     <div class="relative aspect-[4/3] w-full overflow-hidden">
                         <template x-if="preview">
-                            <img :src="preview" alt="New photo preview" class="h-full w-full object-cover">
+                            <img :src="preview" alt="{{ __('New photo preview') }}" class="h-full w-full object-cover">
                         </template>
                         <template x-if="!preview">
                             @if ($recipe->image_url)
@@ -96,12 +96,12 @@
                             @else
                                 <div class="flex h-full w-full flex-col items-center justify-center gap-2 bg-black/[.04] text-ink-tertiary dark:bg-white/[.06] dark:text-ink-dark-tertiary">
                                     <x-icon name="camera" class="h-8 w-8" />
-                                    <span class="text-footnote font-medium">No photo yet</span>
+                                    <span class="text-footnote font-medium">{{ __('No photo yet') }}</span>
                                 </div>
                             @endif
                         </template>
-                        <span x-show="preview" x-cloak class="badge-brand absolute start-3 top-3">New photo</span>
-                        <span x-show="remove && !preview" x-cloak class="badge-ink absolute start-3 top-3">Will be removed</span>
+                        <span x-show="preview" x-cloak class="badge-brand absolute start-3 top-3">{{ __('New photo') }}</span>
+                        <span x-show="remove && !preview" x-cloak class="badge-ink absolute start-3 top-3">{{ __('Will be removed') }}</span>
                     </div>
 
                     <div class="group-row flex-wrap">
@@ -109,10 +109,10 @@
                                @change="if (preview) URL.revokeObjectURL(preview); const file = $event.target.files[0]; preview = file ? URL.createObjectURL(file) : null; fileName = file ? file.name : ''">
                         <label for="image"
                                class="btn-ink cursor-pointer peer-focus-visible:ring-2 peer-focus-visible:ring-brand-600 dark:peer-focus-visible:ring-brand-400">
-                            {{ $recipe->image_url ? 'Replace photo' : 'Choose photo' }}
+                            {{ $recipe->image_url ? __('Replace photo') : __('Choose photo') }}
                         </label>
                         <span class="min-w-0 flex-1 truncate text-footnote text-ink-secondary dark:text-ink-dark-secondary" x-text="fileName"></span>
-                        <button type="button" x-show="preview" x-cloak class="{{ $removeButton }}" aria-label="Clear the new photo"
+                        <button type="button" x-show="preview" x-cloak class="{{ $removeButton }}" aria-label="{{ __('Clear the new photo') }}"
                                 @click="URL.revokeObjectURL(preview); preview = null; fileName = ''; $refs.photo.value = ''">
                             <svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M6.28 5.22a.75.75 0 0 0-1.06 1.06L8.94 10l-3.72 3.72a.75.75 0 1 0 1.06 1.06L10 11.06l3.72 3.72a.75.75 0 1 0 1.06-1.06L11.06 10l3.72-3.72a.75.75 0 0 0-1.06-1.06L10 8.94 6.28 5.22Z"/></svg>
                         </button>
@@ -121,22 +121,22 @@
                     @if ($recipe->image)
                         <label class="group-row cursor-pointer text-callout text-ink dark:text-ink-dark">
                             <input type="checkbox" name="remove_image" value="1" x-model="remove" class="check">
-                            Remove the current photo
+                            {{ __('Remove the current photo') }}
                         </label>
                     @endif
                 </div>
-                <p class="{{ $hint }}">JPG, PNG or WebP, up to 2 MB. A landscape photo looks best.</p>
+                <p class="{{ $hint }}">{{ __('JPG, PNG or WebP, up to 2 MB. A landscape photo looks best.') }}</p>
                 <x-input-error :messages="$errors->get('image')" class="px-1" />
             </section>
 
             {{-- 3. Timing & servings --}}
             <section aria-labelledby="timing-heading">
-                <h2 id="timing-heading" class="section-title">Timing &amp; servings</h2>
+                <h2 id="timing-heading" class="section-title">{{ __('Timing & servings') }}</h2>
                 <div class="group-inset">
                     @foreach ([
-                        ['id' => 'prep_time', 'label' => 'Prep time', 'sr' => '(minutes)', 'suffix' => 'min', 'min' => 0, 'max' => 1440],
-                        ['id' => 'cook_time', 'label' => 'Cook time', 'sr' => '(minutes)', 'suffix' => 'min', 'min' => 0, 'max' => 1440],
-                        ['id' => 'servings', 'label' => 'Servings', 'sr' => '', 'suffix' => '', 'min' => 1, 'max' => 50],
+                        ['id' => 'prep_time', 'label' => __('Prep time'), 'sr' => __('(minutes)'), 'suffix' => __('min'), 'min' => 0, 'max' => 1440],
+                        ['id' => 'cook_time', 'label' => __('Cook time'), 'sr' => __('(minutes)'), 'suffix' => __('min'), 'min' => 0, 'max' => 1440],
+                        ['id' => 'servings', 'label' => __('Servings'), 'sr' => '', 'suffix' => '', 'min' => 1, 'max' => 50],
                     ] as $row)
                         <div class="group-row flex-wrap">
                             <label for="{{ $row['id'] }}" class="flex-1 text-body text-ink dark:text-ink-dark">
@@ -157,7 +157,7 @@
 
         {{-- 4. Ingredients --}}
         <section aria-labelledby="ingredients-heading" class="min-w-0 lg:col-start-1 lg:row-start-2">
-            <h2 id="ingredients-heading" class="section-title">Ingredients</h2>
+            <h2 id="ingredients-heading" class="section-title">{{ __('Ingredients') }}</h2>
             <x-input-error :messages="$errors->get('ingredients')" class="mb-2 px-1" />
 
             {{-- Suggestions from the shared ingredient list, so names stay consistent. --}}
@@ -167,10 +167,10 @@
                 <div class="hidden items-center gap-3 border-b border-hairline px-4 py-2.5 text-footnote font-semibold uppercase tracking-[.08em] text-ink-tertiary dark:border-hairline-dark dark:text-ink-dark-tertiary md:flex" aria-hidden="true">
                     <span class="w-6 shrink-0"></span>
                     <div class="grid flex-1 grid-cols-[minmax(0,1.5fr)_4.5rem_11.5rem_minmax(0,1fr)] gap-2">
-                        <span>Ingredient</span>
-                        <span>Amount</span>
-                        <span>Unit</span>
-                        <span>Note (optional)</span>
+                        <span>{{ __('Ingredient') }}</span>
+                        <span>{{ __('Amount') }}</span>
+                        <span>{{ __('Unit') }}</span>
+                        <span>{{ __('Note (optional)') }}</span>
                     </div>
                     <span class="w-[8.5rem] shrink-0"></span>
                 </div>
@@ -180,54 +180,54 @@
                         <li class="px-4 py-3 transition-colors duration-150 {{ $rowDivider }}"
                             :class="dragging === row.key ? 'bg-black/[.04] dark:bg-white/[.06]' : ''">
                             <div class="flex flex-wrap items-center gap-x-3 gap-y-2 md:flex-nowrap">
-                                <button type="button" tabindex="-1" aria-hidden="true" title="Drag to reorder"
+                                <button type="button" tabindex="-1" aria-hidden="true" title="{{ __('Drag to reorder') }}"
                                         class="focus-ring -ms-1 hidden h-11 w-6 shrink-0 cursor-grab touch-none items-center justify-center rounded-control text-ink-tertiary hover:text-ink active:cursor-grabbing dark:text-ink-dark-tertiary dark:hover:text-ink-dark sm:flex"
                                         @pointerdown="startDrag('ingredients', index, $event)">
                                     <svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path d="M7 4a1.25 1.25 0 1 1-2.5 0A1.25 1.25 0 0 1 7 4Zm0 6a1.25 1.25 0 1 1-2.5 0A1.25 1.25 0 0 1 7 10Zm-1.25 7.25a1.25 1.25 0 1 0 0-2.5 1.25 1.25 0 0 0 0 2.5ZM15.5 4A1.25 1.25 0 1 1 13 4a1.25 1.25 0 0 1 2.5 0Zm-1.25 7.25a1.25 1.25 0 1 0 0-2.5 1.25 1.25 0 0 0 0 2.5ZM15.5 16a1.25 1.25 0 1 1-2.5 0 1.25 1.25 0 0 1 2.5 0Z"/></svg>
                                 </button>
                                 <div class="grid min-w-0 basis-full grid-cols-[5rem_minmax(0,1fr)] gap-2 md:flex-1 md:basis-0 md:grid-cols-[minmax(0,1.5fr)_4.5rem_11.5rem_minmax(0,1fr)]">
                                     <div class="col-span-2 md:col-span-1">
-                                        <label class="sr-only" :for="'ing-name-' + index" x-text="'Ingredient ' + (index + 1)"></label>
+                                        <label class="sr-only" :for="'ing-name-' + index" x-text="@js(__('Ingredient :number')).replace(':number', index + 1)"></label>
                                         <input type="text" :id="'ing-name-' + index" :name="`ingredients[${index}][name]`" x-model="row.name"
-                                               list="ingredient-names" data-suggest="{{ route('ingredients.suggest') }}" required maxlength="80" placeholder="e.g. Garlic" class="field">
+                                               list="ingredient-names" data-suggest="{{ route('ingredients.suggest') }}" required maxlength="80" placeholder="{{ __('e.g. Garlic') }}" class="field">
                                     </div>
                                     <div>
-                                        <label class="sr-only" :for="'ing-qty-' + index">Amount</label>
+                                        <label class="sr-only" :for="'ing-qty-' + index">{{ __('Amount') }}</label>
                                         <input type="number" :id="'ing-qty-' + index" :name="`ingredients[${index}][quantity]`" x-model="row.quantity"
                                                step="any" min="0" inputmode="decimal" placeholder="3" class="field">
                                     </div>
                                     <div class="min-w-0">
-                                        <label class="sr-only" :for="'ing-unit-' + index">Unit</label>
+                                        <label class="sr-only" :for="'ing-unit-' + index">{{ __('Unit') }}</label>
                                         <select :id="'ing-unit-' + index" :name="`ingredients[${index}][unit]`" x-model="row.unit"
                                                 class="field cursor-pointer truncate pe-8">
-                                            <option value="">(none)</option>
+                                            <option value="">{{ __('(none)') }}</option>
                                             @foreach ($units as $unit)
                                                 <option value="{{ $unit->value }}">{{ $unit->label() }}</option>
                                             @endforeach
                                         </select>
                                     </div>
                                     <div class="col-span-2 md:col-span-1">
-                                        <label class="sr-only" :for="'ing-note-' + index">Note</label>
+                                        <label class="sr-only" :for="'ing-note-' + index">{{ __('Note') }}</label>
                                         <input type="text" :id="'ing-note-' + index" :name="`ingredients[${index}][note]`" x-model="row.note"
-                                               maxlength="100" placeholder="minced" class="field">
+                                               maxlength="100" placeholder="{{ __('minced') }}" class="field">
                                     </div>
                                 </div>
 
                                 <span class="flex-1 text-footnote font-semibold text-ink-tertiary dark:text-ink-dark-tertiary md:hidden"
-                                      x-text="'Ingredient ' + (index + 1)" aria-hidden="true"></span>
+                                      x-text="@js(__('Ingredient :number')).replace(':number', index + 1)" aria-hidden="true"></span>
                                 <div class="flex shrink-0 items-center justify-end gap-1 md:w-[8.5rem]">
                                     <button type="button" class="{{ $rowButton }}" :disabled="index === 0"
                                             @click="moveIngredient(index, -1)"
-                                            :aria-label="'Move ingredient ' + (index + 1) + ' up'">
+                                            :aria-label="@js(__('Move ingredient :number up')).replace(':number', index + 1)">
                                         <svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M14.77 12.79a.75.75 0 0 1-1.06-.02L10 8.83l-3.71 3.94a.75.75 0 1 1-1.08-1.04l4.25-4.5a.75.75 0 0 1 1.08 0l4.25 4.5a.75.75 0 0 1-.02 1.06Z" clip-rule="evenodd"/></svg>
                                     </button>
                                     <button type="button" class="{{ $rowButton }}" :disabled="index === ingredients.length - 1"
                                             @click="moveIngredient(index, 1)"
-                                            :aria-label="'Move ingredient ' + (index + 1) + ' down'">
+                                            :aria-label="@js(__('Move ingredient :number down')).replace(':number', index + 1)">
                                         <svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 0 1 1.06.02L10 11.17l3.71-3.94a.75.75 0 1 1 1.08 1.04l-4.25 4.5a.75.75 0 0 1-1.08 0l-4.25-4.5a.75.75 0 0 1 .02-1.06Z" clip-rule="evenodd"/></svg>
                                     </button>
                                     <button type="button" class="{{ $removeButton }}" @click="removeIngredient(index)" x-show="ingredients.length > 1"
-                                            :aria-label="'Remove ingredient ' + (index + 1)">
+                                            :aria-label="@js(__('Remove ingredient :number')).replace(':number', index + 1)">
                                         <svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M8.75 1A2.75 2.75 0 0 0 6 3.75v.44c-.8.08-1.57.18-2.34.3a.75.75 0 1 0 .23 1.49l.15-.02.84 10.52A2.75 2.75 0 0 0 7.62 19h4.76a2.75 2.75 0 0 0 2.74-2.52l.84-10.52.15.02a.75.75 0 0 0 .23-1.49A41 41 0 0 0 14 4.19v-.44A2.75 2.75 0 0 0 11.25 1h-2.5ZM10 4c.84 0 1.67.03 2.5.08v-.33c0-.69-.56-1.25-1.25-1.25h-2.5c-.69 0-1.25.56-1.25 1.25v.33C8.33 4.03 9.16 4 10 4ZM8.58 7.72a.75.75 0 0 0-1.5.06l.3 7.5a.75.75 0 1 0 1.5-.06l-.3-7.5Zm4.34.06a.75.75 0 1 0-1.5-.06l-.3 7.5a.75.75 0 1 0 1.5.06l.3-7.5Z" clip-rule="evenodd"/></svg>
                                     </button>
                                 </div>
@@ -244,15 +244,15 @@
                     <span class="{{ $addIcon }}" aria-hidden="true">
                         <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor"><path d="M10.75 4.75a.75.75 0 0 0-1.5 0v4.5h-4.5a.75.75 0 0 0 0 1.5h4.5v4.5a.75.75 0 0 0 1.5 0v-4.5h4.5a.75.75 0 0 0 0-1.5h-4.5v-4.5Z"/></svg>
                     </span>
-                    Add ingredient
+                    {{ __('Add ingredient') }}
                 </button>
             </div>
-            <p class="{{ $hint }}">Leave the amount empty for things like "salt, to taste".</p>
+            <p class="{{ $hint }}">{{ __('Leave the amount empty for things like "salt, to taste".') }}</p>
         </section>
 
         {{-- 5. Steps --}}
         <section aria-labelledby="steps-heading" class="min-w-0 lg:col-start-1 lg:row-start-3">
-            <h2 id="steps-heading" class="section-title">Steps</h2>
+            <h2 id="steps-heading" class="section-title">{{ __('Steps') }}</h2>
             <x-input-error :messages="$errors->get('steps')" class="mb-2 px-1" />
 
             <div class="group-inset">
@@ -261,7 +261,7 @@
                         <li class="px-4 py-3 transition-colors duration-150 {{ $rowDivider }}"
                             :class="dragging === step.key ? 'bg-black/[.04] dark:bg-white/[.06]' : ''">
                             <div class="flex flex-wrap items-start gap-x-3 gap-y-2 md:flex-nowrap">
-                                <button type="button" tabindex="-1" aria-hidden="true" title="Drag to reorder"
+                                <button type="button" tabindex="-1" aria-hidden="true" title="{{ __('Drag to reorder') }}"
                                         class="focus-ring -ms-1 mt-1 hidden h-11 w-6 shrink-0 cursor-grab touch-none items-center justify-center rounded-control text-ink-tertiary hover:text-ink active:cursor-grabbing dark:text-ink-dark-tertiary dark:hover:text-ink-dark sm:flex"
                                         @pointerdown="startDrag('steps', index, $event)">
                                     <svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path d="M7 4a1.25 1.25 0 1 1-2.5 0A1.25 1.25 0 0 1 7 4Zm0 6a1.25 1.25 0 1 1-2.5 0A1.25 1.25 0 0 1 7 10Zm-1.25 7.25a1.25 1.25 0 1 0 0-2.5 1.25 1.25 0 0 0 0 2.5ZM15.5 4A1.25 1.25 0 1 1 13 4a1.25 1.25 0 0 1 2.5 0Zm-1.25 7.25a1.25 1.25 0 1 0 0-2.5 1.25 1.25 0 0 0 0 2.5ZM15.5 16a1.25 1.25 0 1 1-2.5 0 1.25 1.25 0 0 1 2.5 0Z"/></svg>
@@ -269,22 +269,22 @@
                                 <span class="mt-2.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand-50 text-footnote font-semibold text-brand-700 dark:bg-brand-900 dark:text-brand-400"
                                       x-text="index + 1" aria-hidden="true"></span>
                                 <div class="min-w-0 flex-1 basis-[calc(100%-2.5rem)] md:basis-0">
-                                    <label class="sr-only" :for="'step-' + index" x-text="'Step ' + (index + 1)"></label>
+                                    <label class="sr-only" :for="'step-' + index" x-text="@js(__('Step :number')).replace(':number', index + 1)"></label>
                                     <textarea :id="'step-' + index" :name="`steps[${index}]`" x-model="step.text" rows="2" required maxlength="1000"
-                                              placeholder="Describe this step…" class="field"></textarea>
+                                              placeholder="{{ __('Describe this step…') }}" class="field"></textarea>
                                     <p class="field-error" x-show="error(`steps.${index}`)" x-text="error(`steps.${index}`)"></p>
                                 </div>
                                 <div class="ms-auto flex shrink-0 items-center gap-1 md:ms-0 md:mt-0.5">
                                     <button type="button" class="{{ $rowButton }}" @click="moveStep(index, -1)" :disabled="index === 0"
-                                            :aria-label="'Move step ' + (index + 1) + ' up'">
+                                            :aria-label="@js(__('Move step :number up')).replace(':number', index + 1)">
                                         <svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M14.77 12.79a.75.75 0 0 1-1.06-.02L10 8.83l-3.71 3.94a.75.75 0 1 1-1.08-1.04l4.25-4.5a.75.75 0 0 1 1.08 0l4.25 4.5a.75.75 0 0 1-.02 1.06Z" clip-rule="evenodd"/></svg>
                                     </button>
                                     <button type="button" class="{{ $rowButton }}" @click="moveStep(index, 1)" :disabled="index === steps.length - 1"
-                                            :aria-label="'Move step ' + (index + 1) + ' down'">
+                                            :aria-label="@js(__('Move step :number down')).replace(':number', index + 1)">
                                         <svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 0 1 1.06.02L10 11.17l3.71-3.94a.75.75 0 1 1 1.08 1.04l-4.25 4.5a.75.75 0 0 1-1.08 0l-4.25-4.5a.75.75 0 0 1 .02-1.06Z" clip-rule="evenodd"/></svg>
                                     </button>
                                     <button type="button" class="{{ $removeButton }}" @click="removeStep(index)" x-show="steps.length > 1"
-                                            :aria-label="'Remove step ' + (index + 1)">
+                                            :aria-label="@js(__('Remove step :number')).replace(':number', index + 1)">
                                         <svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M8.75 1A2.75 2.75 0 0 0 6 3.75v.44c-.8.08-1.57.18-2.34.3a.75.75 0 1 0 .23 1.49l.15-.02.84 10.52A2.75 2.75 0 0 0 7.62 19h4.76a2.75 2.75 0 0 0 2.74-2.52l.84-10.52.15.02a.75.75 0 0 0 .23-1.49A41 41 0 0 0 14 4.19v-.44A2.75 2.75 0 0 0 11.25 1h-2.5ZM10 4c.84 0 1.67.03 2.5.08v-.33c0-.69-.56-1.25-1.25-1.25h-2.5c-.69 0-1.25.56-1.25 1.25v.33C8.33 4.03 9.16 4 10 4ZM8.58 7.72a.75.75 0 0 0-1.5.06l.3 7.5a.75.75 0 1 0 1.5-.06l-.3-7.5Zm4.34.06a.75.75 0 1 0-1.5-.06l-.3 7.5a.75.75 0 1 0 1.5.06l.3-7.5Z" clip-rule="evenodd"/></svg>
                                     </button>
                                 </div>
@@ -297,19 +297,19 @@
                     <span class="{{ $addIcon }}" aria-hidden="true">
                         <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor"><path d="M10.75 4.75a.75.75 0 0 0-1.5 0v4.5h-4.5a.75.75 0 0 0 0 1.5h4.5v4.5a.75.75 0 0 0 1.5 0v-4.5h4.5a.75.75 0 0 0 0-1.5h-4.5v-4.5Z"/></svg>
                     </span>
-                    Add step
+                    {{ __('Add step') }}
                 </button>
             </div>
-            <p class="{{ $hint }}">One action per step works best.</p>
+            <p class="{{ $hint }}">{{ __('One action per step works best.') }}</p>
         </section>
     </div>
 
     {{-- Action bar: sits above the tab bar on phones, under the form on desktop. --}}
     <div class="card sticky bottom-[calc(4.5rem+max(.75rem,env(safe-area-inset-bottom)))] z-20 mt-8 flex items-center gap-2 p-2 sm:justify-end lg:bottom-6">
         <a href="{{ $recipe->exists ? route('recipes.show', $recipe) : route('recipes.mine') }}"
-           class="btn-ghost flex-1 sm:flex-none">Cancel</a>
+           class="btn-ghost flex-1 sm:flex-none">{{ __('Cancel') }}</a>
         <button type="submit" class="btn-primary flex-1 sm:flex-none">
-            {{ $recipe->exists ? 'Save changes' : 'Publish recipe' }}
+            {{ $recipe->exists ? __('Save changes') : __('Publish recipe') }}
         </button>
     </div>
 </form>

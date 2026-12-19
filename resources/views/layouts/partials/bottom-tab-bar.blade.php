@@ -12,27 +12,27 @@
 @endphp
 
 <div x-data="{ meOpen: false }" @keydown.escape.window="meOpen = false" class="print:hidden lg:hidden">
-    <nav aria-label="Primary" class="fixed inset-x-0 bottom-0 z-30 border-t border-hairline bg-surface-card pb-[env(safe-area-inset-bottom)] dark:border-hairline-dark dark:bg-surface-card-dark">
+    <nav aria-label="{{ __('Primary') }}" class="fixed inset-x-0 bottom-0 z-30 border-t border-hairline bg-surface-card pb-[env(safe-area-inset-bottom)] dark:border-hairline-dark dark:bg-surface-card-dark">
         <div class="mx-auto flex max-w-md justify-between px-2 pt-1">
             <a href="{{ route('recipes.index') }}"
                @if ($discoverActive) aria-current="page" @endif
                class="{{ $tabBase }} {{ $discoverActive ? $tabOn : $tabOff }}">
                 <x-nav-icon name="discover" :active="$discoverActive" />
-                Discover
+                {{ __('Discover') }}
             </a>
 
             <a href="{{ route('planner.index') }}"
                @if ($plannerActive) aria-current="page" @endif
                class="{{ $tabBase }} {{ $plannerActive ? $tabOn : $tabOff }}">
                 <x-nav-icon name="planner" :active="$plannerActive" />
-                Planner
+                {{ __('Planner') }}
             </a>
 
             <a href="{{ route('shopping-list.index') }}"
                @if ($shoppingActive) aria-current="page" @endif
                class="{{ $tabBase }} {{ $shoppingActive ? $tabOn : $tabOff }}">
                 <x-nav-icon name="shopping" :active="$shoppingActive" />
-                Shopping
+                {{ __('Shopping') }}
             </a>
 
             @auth
@@ -44,14 +44,14 @@
                         class="{{ $tabBase }} {{ $meActive ? $tabOn : $tabOff }}"
                         :class="meOpen && '{{ $tabOn }}'">
                     <x-nav-icon name="me" :active="$meActive" />
-                    Me
+                    {{ __('Me') }}
                 </button>
             @else
                 <a href="{{ route('login') }}"
                    @if ($loginActive) aria-current="page" @endif
                    class="{{ $tabBase }} {{ $loginActive ? $tabOn : $tabOff }}">
                     <x-nav-icon name="me" :active="$loginActive" />
-                    Me
+                    {{ __('Me') }}
                 </a>
             @endauth
         </div>
@@ -73,7 +73,7 @@
                             <p class="truncate text-footnote text-ink-secondary dark:text-ink-dark-secondary">{{ Auth::user()->email }}</p>
                         </div>
                     </div>
-                    <button type="button" @click="meOpen = false" class="icon-btn bg-black/[.05] text-ink hover:bg-black/10 dark:bg-white/[.1] dark:text-ink-dark" aria-label="Close">
+                    <button type="button" @click="meOpen = false" class="icon-btn bg-black/[.05] text-ink hover:bg-black/10 dark:bg-white/[.1] dark:text-ink-dark" aria-label="{{ __('Close') }}">
                         <svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M6.28 5.22a.75.75 0 0 0-1.06 1.06L8.94 10l-3.72 3.72a.75.75 0 1 0 1.06 1.06L10 11.06l3.72 3.72a.75.75 0 1 0 1.06-1.06L11.06 10l3.72-3.72a.75.75 0 0 0-1.06-1.06L10 8.94 6.28 5.22Z"/></svg>
                     </button>
                 </div>
@@ -99,6 +99,10 @@
                 </div>
 
                 <div class="mt-3 border-t border-hairline pt-3 dark:border-hairline-dark">
+                    <div class="flex items-center justify-between gap-3 px-4 pb-2">
+                        <span class="text-callout text-ink dark:text-ink-dark">{{ __('Language') }}</span>
+                        <x-language-switcher />
+                    </div>
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf
                         <button type="submit" class="focus-ring flex min-h-[44px] w-full items-center rounded-control px-4 text-left text-callout font-semibold text-red-600 transition duration-150 hover:bg-red-500/10 dark:text-red-400">

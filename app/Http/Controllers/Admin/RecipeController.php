@@ -14,7 +14,7 @@ class RecipeController extends Controller
 {
     public function index(Request $request): View
     {
-        $search = trim((string) $request->query('q'));
+        $search = $this->queryText($request, 'q');
         $categories = Category::orderBy('name')->get();
         $category = $categories->firstWhere('slug', $request->query('category'));
 

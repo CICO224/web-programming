@@ -4,15 +4,15 @@
             <x-app-icon class="h-7 w-7 rounded-[8px]" />
             {{ config('app.name') }}
         </a>
-        <nav class="flex flex-wrap gap-x-6 gap-y-2" aria-label="Footer">
-            <a href="{{ route('recipes.index') }}" class="focus-ring rounded-control hover:text-ink dark:hover:text-ink-dark">Discover recipes</a>
+        <nav class="flex flex-wrap gap-x-6 gap-y-2" aria-label="{{ __('Footer') }}">
+            <a href="{{ route('recipes.index') }}" class="focus-ring rounded-control hover:text-ink dark:hover:text-ink-dark">{{ __('Discover recipes') }}</a>
             @auth
-                <a href="{{ route('planner.index') }}" class="focus-ring rounded-control hover:text-ink dark:hover:text-ink-dark">Meal planner</a>
-                <a href="{{ route('shopping-list.index') }}" class="focus-ring rounded-control hover:text-ink dark:hover:text-ink-dark">Shopping list</a>
+                <a href="{{ route('planner.index') }}" class="focus-ring rounded-control hover:text-ink dark:hover:text-ink-dark">{{ __('Meal planner') }}</a>
+                <a href="{{ route('shopping-list.index') }}" class="focus-ring rounded-control hover:text-ink dark:hover:text-ink-dark">{{ __('Shopping list') }}</a>
             @else
-                <a href="{{ route('register') }}" class="focus-ring rounded-control hover:text-ink dark:hover:text-ink-dark">Create an account</a>
+                <a href="{{ route('register') }}" class="focus-ring rounded-control hover:text-ink dark:hover:text-ink-dark">{{ __('Create an account') }}</a>
             @endauth
         </nav>
-        <p>&copy; {{ now()->year }} {{ config('app.name') }} · COMP6821 Web Programming project</p>
+        <p>&copy; {{ now()->year }} {{ config('app.name') }} · {{ __('COMP6821 Web Programming project') }}</p>
     </div>
 </footer>

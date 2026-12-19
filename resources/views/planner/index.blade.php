@@ -1,12 +1,12 @@
 <x-app-layout>
-    <x-slot name="title">Meal planner</x-slot>
+    <x-slot name="title">{{ __('Meal planner') }}</x-slot>
     <x-slot name="width">max-w-3xl</x-slot>
 
     <x-slot name="header">
         <div class="flex flex-wrap items-end justify-between gap-4">
             <div>
-                <h1 class="page-title">Meal planner</h1>
-                <p class="mt-1 text-callout text-ink-secondary dark:text-ink-dark-secondary">Pick lunch and dinner for the week and your shopping list builds itself.</p>
+                <h1 class="page-title">{{ __('Meal planner') }}</h1>
+                <p class="mt-1 text-callout text-ink-secondary dark:text-ink-dark-secondary">{{ __('Pick lunch and dinner for the week and your shopping list builds itself.') }}</p>
             </div>
             <x-week-switcher route="planner.index" :week-start="$weekStart" :label="$weekLabel" />
         </div>
@@ -26,10 +26,10 @@
                 <div class="flex flex-wrap items-center justify-between gap-4">
                     <div class="min-w-[12rem] flex-1">
                         <p class="text-headline text-ink dark:text-ink-dark">
-                            {{ $mealCount }} of {{ $totalSlots }} meals planned
+                            {{ __(':planned of :total meals planned', ['planned' => $mealCount, 'total' => $totalSlots]) }}
                         </p>
                         <div class="mt-2 h-1.5 max-w-xs overflow-hidden rounded-full bg-black/[.08] dark:bg-white/[.12]"
-                             role="progressbar" aria-label="Meals planned this week" aria-valuemin="0" aria-valuemax="{{ $totalSlots }}" aria-valuenow="{{ min($mealCount, $totalSlots) }}">
+                             role="progressbar" aria-label="{{ __('Meals planned this week') }}" aria-valuemin="0" aria-valuemax="{{ $totalSlots }}" aria-valuenow="{{ min($mealCount, $totalSlots) }}">
                             <div class="h-full rounded-full bg-brand-600 transition-all duration-150 dark:bg-brand-400"
                                  style="width: {{ $plannedPct }}%"></div>
                         </div>
@@ -40,7 +40,7 @@
                             {{-- Clear week confirmation sheet --}}
                             <div x-data="{ confirmClear: false, closeClear() { this.confirmClear = false; this.$refs.clearTrigger.focus() } }" @keydown.escape.window="if (confirmClear) closeClear()">
                                 <button type="button" class="btn-ghost" x-ref="clearTrigger" @click="confirmClear = true; $nextTick(() => $refs.clearCancel.focus())"
-                                        aria-haspopup="dialog">Clear week</button>
+                                        aria-haspopup="dialog">{{ __('Clear week') }}</button>
 
                                 <div x-show="confirmClear" x-cloak class="fixed inset-0 z-50 flex items-end justify-center p-0 sm:items-center sm:p-4"
                                      role="alertdialog" aria-modal="true" aria-labelledby="clear-title" aria-describedby="clear-desc"
@@ -51,11 +51,11 @@
                                           class="sheet relative p-6 sm:max-w-sm">
                                         @csrf
                                         <input type="hidden" name="week" value="{{ $weekStart->toDateString() }}">
-                                        <h2 id="clear-title" class="text-title tracking-tight text-ink dark:text-ink-dark">Clear this week?</h2>
-                                        <p id="clear-desc" class="mt-2 text-callout text-ink-secondary dark:text-ink-dark-secondary">Remove every planned meal from this week?</p>
+                                        <h2 id="clear-title" class="text-title tracking-tight text-ink dark:text-ink-dark">{{ __('Clear this week?') }}</h2>
+                                        <p id="clear-desc" class="mt-2 text-callout text-ink-secondary dark:text-ink-dark-secondary">{{ __('Remove every planned meal from this week?') }}</p>
                                         <div class="mt-6 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
-                                            <button type="button" class="btn-ghost" x-ref="clearCancel" @click="closeClear()">Cancel</button>
-                                            <button type="submit" class="btn-ink" x-ref="clearConfirm">Clear week</button>
+                                            <button type="button" class="btn-ghost" x-ref="clearCancel" @click="closeClear()">{{ __('Cancel') }}</button>
+                                            <button type="submit" class="btn-ink" x-ref="clearConfirm">{{ __('Clear week') }}</button>
                                         </div>
                                     </form>
                                 </div>
@@ -64,7 +64,7 @@
 
                         <a href="{{ route('shopping-list.index', ['week' => $weekStart->toDateString()]) }}"
                            class="{{ $mealCount > 0 ? 'btn-primary' : 'btn-ink' }}">
-                            Shopping list
+                            {{ __('Shopping list') }}
                         </a>
                     </div>
                 </div>
@@ -74,12 +74,12 @@
             @if ($mealCount === 0)
                 <div class="card mt-8 flex flex-col items-center px-6 py-10 text-center">
                     <x-icon-tile name="calendar" class="h-14 w-14" icon="h-7 w-7" />
-                    <h2 class="mt-4 text-headline text-ink dark:text-ink-dark">Nothing planned for this week yet</h2>
-                    <p class="mt-1 max-w-md text-callout text-ink-secondary dark:text-ink-dark-secondary">Pick a recipe for any lunch or dinner slot below and your shopping list will build itself.</p>
+                    <h2 class="mt-4 text-headline text-ink dark:text-ink-dark">{{ __('Nothing planned for this week yet') }}</h2>
+                    <p class="mt-1 max-w-md text-callout text-ink-secondary dark:text-ink-dark-secondary">{{ __('Pick a recipe for any lunch or dinner slot below and your shopping list will build itself.') }}</p>
                     <button type="button"
-                            @click="show(@js($defaultDay->toDateString()), @js($defaultMeal->value), @js($defaultDay->format('l').' '.$defaultMeal->value))"
+                            @click="show(@js($defaultDay->toDateString()), @js($defaultMeal->value), @js($defaultDay->translatedFormat('l').' '.Str::lower($defaultMeal->label())))"
                             class="btn-primary mt-5">
-                        + Plan your first meal
+                        + {{ __('Plan your first meal') }}
                     </button>
                 </div>
             @endif
@@ -90,11 +90,11 @@
                     <section aria-labelledby="day-{{ $day->toDateString() }}">
                         <div class="mb-3 flex items-center justify-between gap-2 px-1">
                             <h2 id="day-{{ $day->toDateString() }}" class="section-title !mb-0 !px-0">
-                                {{ $day->format('l') }}
-                                <span class="font-normal normal-case tracking-normal text-ink-tertiary dark:text-ink-dark-tertiary">· {{ $day->format('j M') }}</span>
+                                {{ $day->translatedFormat('l') }}
+                                <span class="font-normal normal-case tracking-normal text-ink-tertiary dark:text-ink-dark-tertiary">· {{ $day->translatedFormat('j M') }}</span>
                             </h2>
                             @if ($day->isToday())
-                                <span class="badge-brand">Today</span>
+                                <span class="badge-brand">{{ __('Today') }}</span>
                             @endif
                         </div>
 
@@ -123,20 +123,20 @@
                 <div class="border-b border-hairline p-5 dark:border-hairline-dark">
                     <div class="flex items-start justify-between gap-4">
                         <div>
-                            <h2 id="picker-title" class="text-title tracking-tight text-ink dark:text-ink-dark">Add a recipe</h2>
+                            <h2 id="picker-title" class="text-title tracking-tight text-ink dark:text-ink-dark">{{ __('Add a recipe') }}</h2>
                             <p class="text-callout capitalize text-ink-secondary dark:text-ink-dark-secondary" x-text="slotLabel"></p>
                         </div>
                         <button type="button" @click="open = false"
-                                class="icon-btn bg-black/[.05] text-ink hover:bg-black/10 dark:bg-white/[.08] dark:text-ink-dark dark:hover:bg-white/15" aria-label="Close">
+                                class="icon-btn bg-black/[.05] text-ink hover:bg-black/10 dark:bg-white/[.08] dark:text-ink-dark dark:hover:bg-white/15" aria-label="{{ __('Close') }}">
                             <svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M6.28 5.22a.75.75 0 0 0-1.06 1.06L8.94 10l-3.72 3.72a.75.75 0 1 0 1.06 1.06L10 11.06l3.72 3.72a.75.75 0 1 0 1.06-1.06L11.06 10l3.72-3.72a.75.75 0 0 0-1.06-1.06L10 8.94 6.28 5.22Z"/></svg>
                         </button>
                     </div>
-                    <label for="picker-search" class="sr-only">Search recipes</label>
-                    <input id="picker-search" x-ref="search" x-model="search" type="search" placeholder="Search recipes…"
+                    <label for="picker-search" class="sr-only">{{ __('Search recipes') }}</label>
+                    <input id="picker-search" x-ref="search" x-model="search" type="search" placeholder="{{ __('Search recipes…') }}"
                            class="field mt-4">
                 </div>
 
-                <ul class="flex-1 divide-y divide-hairline overflow-y-auto dark:divide-hairline-dark" role="listbox" aria-label="Recipes">
+                <ul class="flex-1 divide-y divide-hairline overflow-y-auto dark:divide-hairline-dark" role="listbox" aria-label="{{ __('Recipes') }}">
                     <template x-for="recipe in filtered" :key="recipe.id">
                         <li>
                             <button type="button" @click="choose(recipe)" role="option" :aria-selected="selected?.id === recipe.id"
@@ -152,8 +152,8 @@
                                     <span class="block text-callout font-semibold text-ink dark:text-ink-dark" x-text="recipe.title"></span>
                                     <span class="block text-footnote text-ink-secondary dark:text-ink-dark-secondary">
                                         <span x-text="recipe.time + ' min'"></span>
-                                        <span x-show="recipe.favorite" class="ml-1 inline-flex items-center gap-1 text-brand-700 dark:text-brand-400"><x-icon name="heart" :solid="true" class="h-3.5 w-3.5" />Favorite</span>
-                                        <span x-show="recipe.mine" class="ml-1">Yours</span>
+                                        <span x-show="recipe.favorite" class="ml-1 inline-flex items-center gap-1 text-brand-700 dark:text-brand-400"><x-icon name="heart" :solid="true" class="h-3.5 w-3.5" />{{ __('Favorite') }}</span>
+                                        <span x-show="recipe.mine" class="ml-1">{{ __('Yours') }}</span>
                                     </span>
                                 </span>
                                 <span x-show="selected?.id === recipe.id" class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand-600 text-white dark:bg-brand-400 dark:text-brand-950" aria-hidden="true">
@@ -162,15 +162,15 @@
                             </button>
                         </li>
                     </template>
-                    <li x-show="filtered.length === 0" class="px-5 py-8 text-center text-callout text-ink-secondary dark:text-ink-dark-secondary">No recipes match “<span x-text="search"></span>”.</li>
+                    <li x-show="filtered.length === 0" class="px-5 py-8 text-center text-callout text-ink-secondary dark:text-ink-dark-secondary">{{ __('No recipes match') }} “<span x-text="search"></span>”.</li>
                 </ul>
 
                 <div class="flex items-center justify-between gap-4 border-t border-hairline p-5 dark:border-hairline-dark">
                     <label class="flex items-center gap-2 text-callout text-ink-secondary dark:text-ink-dark-secondary">
-                        Servings
+                        {{ __('Servings') }}
                         <input type="number" name="servings" x-model.number="servings" min="1" max="50" class="field w-20 py-2">
                     </label>
-                    <button type="submit" :disabled="!selected" class="btn-primary">Add to plan</button>
+                    <button type="submit" :disabled="!selected" class="btn-primary">{{ __('Add to plan') }}</button>
                 </div>
             </form>
         </div>

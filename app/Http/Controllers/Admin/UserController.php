@@ -14,7 +14,7 @@ class UserController extends Controller
 {
     public function index(Request $request): View
     {
-        $search = trim((string) $request->query('q'));
+        $search = $this->queryText($request, 'q');
 
         $users = User::query()
             ->withCount(['recipes', 'reviews'])

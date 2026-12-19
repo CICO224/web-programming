@@ -9,6 +9,7 @@
         "php": "^8.4",
         "fakerphp/faker": "^1.23",
         "laravel/framework": "^12.71",
+        "laravel/socialite": "^5.33",
         "laravel/tinker": "^2.9"
     },
     "require-dev": {

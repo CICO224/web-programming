@@ -5,15 +5,15 @@
         $end = min($paginator->lastPage(), $paginator->currentPage() + 2);
     @endphp
 
-    <nav role="navigation" aria-label="Pagination" class="flex items-center justify-between gap-3">
+    <nav role="navigation" aria-label="{{ __('Page navigation') }}" class="flex items-center justify-between gap-3">
         @if ($paginator->onFirstPage())
-            <span class="btn-ghost pointer-events-none opacity-40" aria-disabled="true">Previous</span>
+            <span class="btn-ghost pointer-events-none opacity-40" aria-disabled="true">{{ __('Previous') }}</span>
         @else
-            <a href="{{ $paginator->previousPageUrl() }}" rel="prev" class="btn-ghost">Previous</a>
+            <a href="{{ $paginator->previousPageUrl() }}" rel="prev" class="btn-ghost">{{ __('Previous') }}</a>
         @endif
 
         <p class="text-callout text-ink-secondary dark:text-ink-dark-secondary sm:hidden">
-            Page {{ $paginator->currentPage() }} of {{ $paginator->lastPage() }}
+            {{ __('Page :page of :total', ['page' => $paginator->currentPage(), 'total' => $paginator->lastPage()]) }}
         </p>
 
         <div class="segmented hidden sm:inline-flex">
@@ -21,15 +21,15 @@
                 @if ($page === $paginator->currentPage())
                     <span class="segment segment-active" aria-current="page">{{ $page }}</span>
                 @else
-                    <a href="{{ $url }}" class="segment" aria-label="Go to page {{ $page }}">{{ $page }}</a>
+                    <a href="{{ $url }}" class="segment" aria-label="{{ __('Go to page :page', ['page' => $page]) }}">{{ $page }}</a>
                 @endif
             @endforeach
         </div>
 
         @if ($paginator->hasMorePages())
-            <a href="{{ $paginator->nextPageUrl() }}" rel="next" class="btn-ink">Next</a>
+            <a href="{{ $paginator->nextPageUrl() }}" rel="next" class="btn-ink">{{ __('Next') }}</a>
         @else
-            <span class="btn-ink pointer-events-none opacity-40" aria-disabled="true">Next</span>
+            <span class="btn-ink pointer-events-none opacity-40" aria-disabled="true">{{ __('Next') }}</span>
         @endif
     </nav>
 @endif

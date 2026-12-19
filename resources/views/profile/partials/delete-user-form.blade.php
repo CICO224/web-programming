@@ -1,3 +1,6 @@
+{{-- People who signed up with GitHub have no password, so they confirm with their email. --}}
+@php($hasPassword = filled(auth()->user()->password))
+
 <section aria-labelledby="delete-heading">
     <h2 id="delete-heading" class="section-title mb-2">{{ __('Delete Account') }}</h2>
 
@@ -23,17 +26,19 @@
             </h2>
 
             <p class="mt-2 text-callout text-ink-secondary dark:text-ink-dark-secondary">
-                {{ __('Once your account is deleted, all of its resources and data will be permanently deleted. Please enter your password to confirm you would like to permanently delete your account.') }}
+                {{ $hasPassword
+                    ? __('Once your account is deleted, all of its resources and data will be permanently deleted. Please enter your password to confirm you would like to permanently delete your account.')
+                    : __('This permanently deletes your account and all its data. Type your email address to confirm.') }}
             </p>
 
             <div class="mt-5">
-                <x-input-label for="password" value="{{ __('Password') }}" class="sr-only" />
+                <x-input-label for="password" value="{{ $hasPassword ? __('Password') : __('Email') }}" class="sr-only" />
 
                 <x-text-input
                     id="password"
                     name="password"
-                    type="password"
-                    placeholder="{{ __('Password') }}"
+                    type="{{ $hasPassword ? 'password' : 'email' }}"
+                    placeholder="{{ $hasPassword ? __('Password') : __('Email') }}"
                 />
 
                 <x-input-error :messages="$errors->userDeletion->get('password')" />

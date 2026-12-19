@@ -10,11 +10,13 @@
             @csrf
             @method('put')
 
+            @if (filled(auth()->user()->password))
             <div>
                 <x-input-label for="update_password_current_password" :value="__('Current Password')" />
                 <x-text-input id="update_password_current_password" name="current_password" type="password" autocomplete="current-password" />
                 <x-input-error :messages="$errors->updatePassword->get('current_password')" />
             </div>
+            @endif
 
             <div>
                 <x-input-label for="update_password_password" :value="__('New Password')" />

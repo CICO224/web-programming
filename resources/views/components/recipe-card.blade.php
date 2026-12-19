@@ -6,7 +6,7 @@
 @props(['recipe'])
 
 @php
-    $meta = [$recipe->total_time.' min', $recipe->servings.' '.Str::plural('serving', $recipe->servings)];
+    $meta = [$recipe->total_time.' '.__('min'), trans_choice(':count serving|:count servings', $recipe->servings)];
     $rated = ($recipe->reviews_count ?? 0) > 0;
 @endphp
 

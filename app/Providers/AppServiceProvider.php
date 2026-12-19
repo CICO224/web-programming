@@ -50,7 +50,8 @@ class AppServiceProvider extends ServiceProvider
             $limits = [Limit::perMinute(5)->by($this->clientKey($request))];
 
             // Also cap per target address, so many IPs cannot mail-bomb one inbox.
-            $email = Str::lower(trim((string) $request->input('email')));
+            $email = $request->input('email');
+            $email = is_string($email) ? Str::lower(trim($email)) : '';
             if ($email !== '') {
                 $limits[] = Limit::perHour(5)->by('email:'.$email);
             }

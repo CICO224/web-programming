@@ -24,7 +24,7 @@ class RecipeController extends Controller
         $category = $categories->firstWhere('slug', $request->query('category'));
 
         $filters = [
-            'q' => Str::limit(trim((string) $request->query('q')), 100, ''),
+            'q' => Str::limit($this->queryText($request, 'q'), 100, ''),
             'category' => $category?->slug,
         ];
 
@@ -100,7 +100,7 @@ class RecipeController extends Controller
         $saveRecipe->handle($recipe, $request->validated(), $request->file('image'));
 
         return redirect()->route('recipes.show', $recipe)
-            ->with('success', 'Your recipe has been published!');
+            ->with('success', __('Your recipe has been published!'));
     }
 
     public function edit(Recipe $recipe): View
@@ -120,7 +120,7 @@ class RecipeController extends Controller
         );
 
         return redirect()->route('recipes.show', $recipe)
-            ->with('success', 'Recipe updated.');
+            ->with('success', __('Recipe updated.'));
     }
 
     public function destroy(Recipe $recipe): RedirectResponse
@@ -128,7 +128,7 @@ class RecipeController extends Controller
         $recipe->delete(); // also deletes the photo file (see Recipe::booted)
 
         return redirect()->route('recipes.mine')
-            ->with('success', "\"{$recipe->title}\" was deleted.");
+            ->with('success', __('":title" was deleted.', ['title' => $recipe->title]));
     }
 
     /** Everything the create/edit form needs. */

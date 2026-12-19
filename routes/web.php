@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin;
 use App\Http\Controllers\FavoriteController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\IngredientSuggestController;
+use App\Http\Controllers\LocaleController;
 use App\Http\Controllers\MealPlanController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\RecipeController;
@@ -17,6 +18,9 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', HomeController::class)->name('home');
 Route::get('/recipes', [RecipeController::class, 'index'])->name('recipes.index');
 Route::get('/ingredients/suggest', IngredientSuggestController::class)->name('ingredients.suggest')->middleware('throttle:ingredients-suggest');
+
+// Language switcher (English / Bahasa Indonesia).
+Route::post('/locale', LocaleController::class)->name('locale.update');
 
 // Breeze sends people to "dashboard" after logging in; for now that is the home page.
 Route::redirect('/dashboard', '/')->name('dashboard');

@@ -8,6 +8,7 @@ use App\Models\Recipe;
 use App\Support\Week;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
@@ -64,7 +65,7 @@ class MealPlanController extends Controller
             'meal_type' => ['required', Rule::enum(MealType::class)],
             'servings' => ['required', 'integer', 'min:1', 'max:50'],
         ], [
-            'recipe_id.required' => 'Choose a recipe first.',
+            'recipe_id.required' => __('Choose a recipe first.'),
         ]);
 
         $plan = $request->user()->mealPlans()->create($data);
@@ -72,7 +73,11 @@ class MealPlanController extends Controller
 
         return redirect()
             ->route('planner.index', ['week' => Week::start($data['date'])->toDateString()])
-            ->with('success', "Added {$plan->recipe->title} to {$plan->date->format('l')} {$plan->meal_type->value}.");
+            ->with('success', __('Added :recipe to :day :meal.', [
+                'recipe' => $plan->recipe->title,
+                'day' => $plan->date->translatedFormat('l'),
+                'meal' => Str::lower($plan->meal_type->label()),
+            ]));
     }
 
     /** Change the number of servings for one planned meal. */
@@ -102,6 +107,6 @@ class MealPlanController extends Controller
             ->delete();
 
         return redirect()->route('planner.index', ['week' => $weekStart->toDateString()])
-            ->with('success', "Cleared {$deleted} ".str('meal')->plural($deleted).' from this week.');
+            ->with('success', trans_choice('Cleared :count meal from this week.|Cleared :count meals from this week.', $deleted));
     }
 }

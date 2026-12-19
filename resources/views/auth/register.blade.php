@@ -36,6 +36,8 @@
             {{ __('Register') }}
         </x-primary-button>
 
+        <x-github-button />
+
         <p class="text-center">
             <a class="text-link inline-flex min-h-[44px] items-center text-callout" href="{{ route('login') }}">
                 {{ __('Already registered?') }}

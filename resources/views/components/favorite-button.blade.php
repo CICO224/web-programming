@@ -24,8 +24,8 @@
         <button type="submit" class="{{ $variant === 'full' ? $fullClasses : $iconClasses }}"
                 :aria-pressed="favorited.toString()"
                 @if ($variant !== 'full')
-                    :aria-label="favorited ? 'Remove from favorites' : 'Save to favorites'"
-                    aria-label="{{ $favorited ? 'Remove from favorites' : 'Save to favorites' }}"
+                    :aria-label="favorited ? @js(__('Remove from favorites')) : @js(__('Save to favorites'))"
+                    aria-label="{{ $favorited ? __('Remove from favorites') : __('Save to favorites') }}"
                 @endif>
             <svg class="h-5 w-5" viewBox="0 0 20 20" stroke-width="1.6"
                  :class="favorited ? 'fill-brand-600 stroke-brand-600 dark:fill-brand-400 dark:stroke-brand-400' : 'fill-none stroke-ink dark:stroke-ink-dark'"
@@ -34,25 +34,25 @@
                 <path stroke-linejoin="round" d="{{ $heart }}"/>
             </svg>
             @if ($variant === 'full')
-                <span x-text="favorited ? 'Saved' : 'Save'">{{ $favorited ? 'Saved' : 'Save' }}</span>
+                <span x-text="favorited ? @js(__('Saved')) : @js(__('Save'))">{{ $favorited ? __('Saved') : __('Save') }}</span>
                 @if ($count !== null)
                     <span class="chip-count" x-text="count" aria-hidden="true">{{ $count }}</span>
-                    <span class="sr-only">, saved by <span x-text="count">{{ $count }}</span></span>
+                    <span class="sr-only">, {{ __('saved by') }} <span x-text="count">{{ $count }}</span></span>
                 @endif
             @endif
         </button>
     </form>
 @else
-    <a href="{{ route('login') }}" aria-label="Log in to save this recipe"
+    <a href="{{ route('login') }}" aria-label="{{ __('Log in to save this recipe') }}"
        {{ $attributes->merge(['class' => $variant === 'full' ? $fullClasses : $iconClasses]) }}>
         <svg class="h-5 w-5 fill-none stroke-ink dark:stroke-ink-dark" viewBox="0 0 20 20" stroke-width="1.6" aria-hidden="true">
             <path stroke-linejoin="round" d="{{ $heart }}"/>
         </svg>
         @if ($variant === 'full')
-            <span>Save</span>
+            <span>{{ __('Save') }}</span>
             @if ($count !== null)
                 <span class="chip-count" aria-hidden="true">{{ $count }}</span>
-                <span class="sr-only">, saved by {{ $count }}</span>
+                <span class="sr-only">, {{ __('saved by') }} {{ $count }}</span>
             @endif
         @endif
     </a>

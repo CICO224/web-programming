@@ -1,0 +1,57 @@
+<?php
+
+/* Only the rules this app uses. Anything missing falls back to Laravel's English text. */
+
+return [
+    'after_or_equal' => ':Attribute harus tanggal :date atau setelahnya.',
+    'array' => ':Attribute harus berupa daftar.',
+    'before_or_equal' => ':Attribute harus tanggal :date atau sebelumnya.',
+    'boolean' => ':Attribute harus bernilai ya atau tidak.',
+    'confirmed' => 'Konfirmasi :attribute tidak cocok.',
+    'current_password' => 'Kata sandi salah.',
+    'date_format' => 'Format :attribute tidak valid.',
+    'email' => ':Attribute harus berupa alamat email yang valid.',
+    'enum' => ':Attribute yang dipilih tidak valid.',
+    'exists' => ':Attribute yang dipilih tidak valid.',
+    'image' => ':Attribute harus berupa gambar.',
+    'in' => ':Attribute yang dipilih tidak valid.',
+    'integer' => ':Attribute harus berupa bilangan bulat.',
+    'lowercase' => ':Attribute harus huruf kecil semua.',
+    'max' => [
+        'array' => ':Attribute maksimal :max item.',
+        'file' => 'Ukuran :attribute maksimal :max KB.',
+        'numeric' => ':Attribute maksimal :max.',
+        'string' => ':Attribute maksimal :max karakter.',
+    ],
+    'mimes' => ':Attribute harus berjenis: :values.',
+    'min' => [
+        'array' => ':Attribute minimal :min item.',
+        'file' => 'Ukuran :attribute minimal :min KB.',
+        'numeric' => ':Attribute minimal :min.',
+        'string' => ':Attribute minimal :min karakter.',
+    ],
+    'not_regex' => 'Format :attribute tidak valid.',
+    'numeric' => ':Attribute harus berupa angka.',
+    'regex' => 'Format :attribute tidak valid.',
+    'required' => ':Attribute wajib diisi.',
+    'string' => ':Attribute harus berupa teks.',
+    'unique' => ':Attribute sudah dipakai.',
+    'uploaded' => ':Attribute gagal diunggah.',
+
+    'attributes' => [
+        'comment' => 'komentar',
+        'current_password' => 'kata sandi saat ini',
+        'date' => 'tanggal',
+        'description' => 'deskripsi',
+        'difficulty' => 'tingkat kesulitan',
+        'email' => 'email',
+        'image' => 'foto',
+        'meal_type' => 'waktu makan',
+        'name' => 'nama',
+        'password' => 'kata sandi',
+        'rating' => 'penilaian',
+        'recipe_id' => 'resep',
+        'servings' => 'porsi',
+        'title' => 'nama resep',
+    ],
+];

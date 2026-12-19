@@ -23,7 +23,7 @@ class ProfileUpdateRequest extends FormRequest
                 'string',
                 'lowercase',
                 'email',
-                'not_regex:/[\r\n]/', // Laravel 11 security patch: no line breaks in emails
+                'not_regex:/[\r\n]/', // no line breaks in emails
                 'max:255',
                 Rule::unique(User::class)->ignore($this->user()->id),
             ],
