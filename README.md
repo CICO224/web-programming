@@ -1,7 +1,3 @@
-<div align="center">
-
-<img src="public/favicon.svg" width="72" height="72" alt="MealMate logo">
-
 # MealMate
 
 **Find a recipe. Plan your week. Your shopping list builds itself.**
